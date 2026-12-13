@@ -19,11 +19,11 @@ diagnose or treat anything.
 
 The user should feel like they are opening a beautifully organised notebook:
 
-- cream paper background and crisp white cards;
-- colour-coded sections with a stable meaning (pink emotion, blue media,
-  green positive/completed, orange important, purple reflection, yellow dates,
-  teal audio);
-- hand-drawn ribbon labels, marker strokes, sticky notes and small illustrations;
+- light white background and crisp white cards with navy ink;
+- three-colour GTD palette with stable meaning (yellow dates/primary,
+  orange emotion/important, blue media/info, navy reflection);
+- solid colour-coded section labels, marker strokes, sticky notes and small
+  illustrations;
 - a compact floating tab bar that never looks like a dark corporate dock;
 - generous spacing and a clear content hierarchy on narrow screens.
 
@@ -190,7 +190,7 @@ The user should feel like they are opening a beautifully organised notebook:
 | Area | Status |
 |---|---|
 | Native Mini Program, TypeScript, WXML/WXSS | Done |
-| Paper/pastel design across all screens | Done |
+| Light-white + yellow/orange/blue GTD palette across all screens | Done |
 | Four custom tabs + safe-area navigation | Done |
 | Calendar (week, month, swipe, Today) | Done |
 | Create/edit/detail/drafts | Done |

@@ -140,7 +140,7 @@ Static project checks
   ok - WXML uses no method calls and all tr.* keys exist
   ok - All static translation keys exist
   ok - Every WXML event handler exists in its page/component
-  ok - Mini Program package is under 2 MB (0.78 MB)
+  ok - Mini Program package is under 2 MB (0.79 MB)
 
 Static checks complete
 All checks passed.

@@ -2,22 +2,27 @@
 
 ## 1. Reference analysis
 
-The supplied **colour-coded study notes** image is the visual source of truth.
-The following cues were translated into a diary, not copied as an infographic:
+The layout began with the supplied **colour-coded study notes** reference; the
+**current colour system follows the supplied GTD infographic**. The result is a
+diary, not a copied infographic:
 
 | Reference cue | Remora implementation |
 |---|---|
-| Warm cream page, white paper cards | `#FFFDF8` page, white cards, warm-grey hairline borders |
-| Bright pastel palette with stable meanings | Rose, sky, leaf, apricot, lavender, butter, teal tokens |
-| Big expressive headings with selected words highlighted | 44–52rpx ink headings; marker-gradient highlight under names/phrases |
-| Hand-drawn section labels, ribbons and tabs | Pastel ribbon pills, card tabs, sticky-note prompts, dashed accents |
-| Friendly line illustrations | Locally rendered PNGs generated from a coherent hand-drawn SVG source set |
+| Light white page, white cards | `#FFFFFF` page, white cards, cool `#D3DCE6` hairlines |
+| Three-colour editorial palette | Navy ink, bright yellow, orange and blue only |
+| Big expressive headings with selected words highlighted | 44–52rpx navy headings; bright yellow marker under names/dates |
+| Colour-coded section labels | Solid yellow/orange/blue pills with navy text |
+| Friendly line illustrations | Local Icons8/Iconsax utility icons + custom mood faces/illustrations |
 | Generous spacing despite many colours | 28rpx outer padding, 20–30rpx card padding, clear vertical rhythm |
 | A colour key with consistent meaning | Documented semantic mapping reused across Diary, Mood, Insights and Profile |
-| Notebook details | Faint ruled writing area, spiral/tape motifs on selected cards, small doodles |
+| Notebook details | Faint ruled writing area, tape motifs and sticky-note prompts |
 
-The result must stay a usable diary, not a static poster or school worksheet.
-Decoration never reduces content width or legibility.
+The final palette follows the supplied GTD reference and the user's explicit
+three-colour direction: **light white `#FFFFFF`**, navy ink `#0B2C50`, bright
+yellow `#FFD020`, orange `#F88838` and blue `#4A9FF5` (pale blue `#C8E8FF` for
+tints). Earlier green and red-orange accents were folded into blue and orange so
+the whole app stays on those three accents. The result stays a usable diary, not
+a static poster; decoration never reduces legibility.
 
 ## 2. Design principles
 
@@ -37,35 +42,34 @@ Tokens live in `miniprogram/app.wxss`:
 
 | Role | HEX | Soft tint | Deep text | Typical use |
 |---|---|---|---|---|
-| Rose pink | `#F28BA8` | `#FDE7EC` | `#B94C6B` | Emotion, favourite, primary CTA |
-| Sky blue | `#78CBE2` | `#E6F6FB` | `#2F839B` | Photos/media, key info, selected controls |
-| Leaf green | `#91C978` | `#EDF7E8` | `#4F7F3B` | Positive/completed, wellbeing tab |
-| Apricot orange | `#F4A64A` | `#FDF0DF` | `#A96114` | Important moments, insights tab |
-| Lavender | `#A98BD2` | `#F2EBFA` | `#6D4F99` | AI/reflection, profile tab, prompts |
-| Butter yellow | `#F5D65E` | `#FEF8DC` | `#8C7510` | Dates, milestones, sticky notes |
-| Teal | `#65C8BE` | `#E3F6F3` | `#267D74` | Voice/audio, breathing, labels |
-| Peach | `#F3B37C` | `#FDEBDB` | `#A65C1E` | Anxious tone |
-| Deeper sky | `#6FA9D8` | `#E5F0FA` | `#356C99` | Sad tone |
-| Blush | `#E58BA8` | `#FAE3EA` | `#A94A68` | Frustrated tone |
-| Paper | `#FFFDF8` | — | — | Page background |
-| Card | `#FFFFFF` | — | — | Content surfaces |
-| Ink | `#292B36` | — | — | Primary text/icons |
-| Muted | `#777783` | — | — | Secondary text/metadata |
-| Outline | `#E8E3DC` | — | — | Borders/dividers |
+| Navy ink | `#0B2C50` | `#E8EEF5` | `#0B2C50` | Text, icons, reflection |
+| Bright yellow | `#FFD020` | `#FFF8D8` | `#0B2C50` | Primary CTA, dates, highlights |
+| Orange | `#F88838` | `#FFF0E4` | `#9C4A12` | Important moments, profile accent |
+| Blue | `#4A9FF5` | `#C8E8FF` | `#1B5E9E` | Media/info, insights accent |
+| Light white | `#FFFFFF` | — | — | Page and card background |
+| Muted | `#5A6B82` | — | — | Secondary text/metadata |
+| Outline | `#D3DCE6` | — | — | Borders/dividers |
+| Pale blue | `#C8E8FF` | — | — | Selected-date / info surfaces |
+
+Legacy tone names (`rose`, `blue`, `green`, `lavender`, `yellow`, `teal`,
+`peach`, `sky`, `blush`) remain in code, but their values resolve to this
+three-colour palette: `teal`/`green` are blue, `lavender` is blue,
+`peach`/`blush` are orange, `sky` is blue, `rose` is orange. Green and
+red-orange no longer appear in the UI; they read as blue and orange.
 
 ### Mood → tone mapping
 
-| Mood | Tone | Why |
+| Mood | Tone (current colour) | Why |
 |---|---|---|
 | happy | yellow | sunshine / milestone |
 | excited | orange | high energy |
-| calm | teal | steady, cool |
-| grateful | rose | warmth/heart |
+| calm | blue (teal alias) | steady, quiet |
+| grateful | orange (rose alias) | warmth/heart |
 | neutral | blue | everyday information |
-| tired | lavender | low-energy, dreamy |
-| anxious | peach | a warm, unsettled alert |
-| sad | deeper sky | cool, quiet |
-| frustrated | blush | friction/heat |
+| tired | pale blue (lavender alias) | low-energy, quiet |
+| anxious | orange (peach alias) | unsettled alert |
+| sad | blue (sky alias) | cool, quiet |
+| frustrated | orange (blush alias) | friction/heat |
 
 The icon itself carries the face/heart/scribble shape; the chip also shows the
 localized mood label.
@@ -87,15 +91,20 @@ localized mood label.
 
 ## 5. Surfaces, cards and details
 
-- Page background: warm `#FFFDF8` with a very soft radial wash (rose/yellow) for
-  life; no dark panels.
-- Cards: white, 1rpx `#E8E3DC` outline, 26–32rpx radius, shadow
-  `0 8rpx 28rpx rgba(41,43,54,.06)`.
+- Page background: flat bright white `#FFFFFF` everywhere; no tinted washes or
+  dark panels.
+- Section borders: 1rpx `#E4EAF1` hairlines under the masthead and section
+  headers, in the clean style of the supplied reference; white cards keep their
+  `#D3DCE6` outline.
+- Cards: white, 1rpx `#D3DCE6` outline, 26–32rpx radius, navy-tinted shadow
+  `0 8rpx 24rpx rgba(11,44,80,.09)`.
 - Selected/featured card accents: a 6–8rpx coloured left bar or top tab.
-- Ribbons: pill with soft tint, coloured border, deep coloured text.
-- Marker highlight: a two-stop background gradient behind a word, not a solid
-  block (`.marker-rose`, `.marker-yellow`, `.marker-blue`, `.marker-green`).
-- Sticky-note elements: yellow/lavender tints, slightly asymmetric radius, tiny
+- Ribbons: **solid** yellow/orange/blue pills with navy text, echoing the GTD
+  section labels.
+- Marker highlight: a bright-yellow two-stop background gradient behind a word
+  (`.marker-yellow`), with pale-blue and pale-orange variants for other
+  categories.
+- Sticky-note elements: pale yellow/blue tints, slightly asymmetric radius, tiny
   "tape" rectangles on draft/recap cards.
 - Ruled paper appears only in the editor and handwriting canvas, not every card.
 - Dividers: 1rpx warm hairline or a 2rpx dashed line for softer separation.
@@ -105,16 +114,25 @@ localized mood label.
 
 ## 6. Iconography and mood art
 
+- **Brand wordmark:** a brush-lettered “Remora” with a white edge and a rough
+  yellow swipe, matching the supplied *Atomic Habits* lettering reference. The
+  header carries no fish or sparkle decoration. It is rendered locally to
+  `miniprogram/assets/brand-wordmark.png` with Caveat Brush (OFL) by
+  `scripts/build-wordmark.cjs`; the app ships only the PNG, with no runtime
+  webfont. Font credit: `design/fonts/ATTRIBUTION.md`.
 - **Utility icons:** Icons8 **Windows 11 Outline** (`fluency-systems-regular`),
   with the matching filled style for play/pause and the favourite heart. They
   are downloaded into `miniprogram/assets/icons/`, recoloured to Remora ink and
   tab accents, and never loaded remotely. Attribution appears in
   Profile → About and `design/icons8/ATTRIBUTION.md`.
-- Navigation icons have a dark idle state and an accent-coloured active state
-  (rose/green/orange/lavender), while active tabs also use a soft tinted pill.
-- **Mood icons:** Remora's custom 9-icon family (generated from hand-drawn SVG
-  sources): pastel fill, dark rounded outlines, simple expressive features,
-  32px display size in a 3×3 grid.
+- **Bottom navigation:** **Iconsax Linear** (MIT) for Diary, Wellbeing,
+  Insights and Profile. The idle icons are ink; the active variants are
+  recoloured to orange/blue/navy and sit in a soft tinted pill.
+  Sources: `design/iconsax-source/`, `design/iconsax/ATTRIBUTION.md`.
+- **Mood icons:** nine custom **monochrome line faces** drawn to match the
+  supplied emoji reference — circular ink outline, simple expressive features,
+  transparent fill, 32px display size in a 3×3 grid. The soft-tinted tile and deep label
+  carry the mood's colour; the faces stay navy like the rest of the icon set.
 - **Illustrations/doodles:** Remora's custom notebook, sparkle, leaf, heart and
   fish art remain for empty states, welcome and accents.
 - No emoji, no clip-art stickers, and no mixing of other utility icon styles.
@@ -124,15 +142,15 @@ Mood concepts:
 
 | Mood | Visual |
 |---|---|
-| Happy | smiling face, closed happy eyes, cheek blush |
-| Excited | bright face, sparkles, open smile |
-| Calm | relaxed closed eyes, small smile, leaf accent |
-| Grateful | heart with a gentle face |
-| Neutral | simple neutral face |
-| Tired | sleepy eyes, small mouth, zzz marks |
-| Anxious | worried brows, wavy mouth, sweat drop |
-| Sad | downturned mouth, tear |
-| Frustrated | angled brows, squiggle mouth |
+| Happy | open dot eyes, simple upward smile |
+| Excited | open dot eyes, wide open grin |
+| Calm | relaxed closed-eye arcs, small smile |
+| Grateful | squinting `> <` eyes, warm smile |
+| Neutral | dot eyes, straight mouth |
+| Tired | closed droopy eyes, yawning oval mouth |
+| Anxious | worried brows, dot eyes, frown, sweat drop |
+| Sad | dot eyes, downturned frown |
+| Frustrated | angled angry brows, dot eyes, frown |
 
 ## 7. Components
 
@@ -140,14 +158,14 @@ Mood concepts:
 
 - Fixed white rounded bar, 1rpx outline, soft shadow, 22rpx side margins.
 - Four equal items, line icons + 20rpx labels.
-- Active item: pastel tinted pill + deep accent label + accent icon.
+- Active item: soft yellow/orange/blue tinted pill + deep accent label and icon.
 - Roots use `reLaunch`; the native home button is hidden.
 - Safe-area padding; content reserves 280–300rpx at the bottom.
 
 ### Calendar panel
 
 - White card, month title + chevron, Today chip, round arrow buttons.
-- Week strip: 7 equal cells, weekday + date, pastel selected pill, entry dot.
+- Week strip: 7 equal cells, weekday + date, yellow selected pill, entry dot.
 - Swipe left/right and arrow navigation move the week.
 - Expanded month: 42-cell Monday-first grid, faded adjacent months, dots, Today
   outline, selected pill, “Back to the week”.
@@ -158,7 +176,7 @@ Mood concepts:
 - 3×3 cards, 31.6% width, 148rpx tall.
 - White unselected; selected uses the mood's soft tint, 2rpx tone border,
   coloured label and a short pop animation.
-- Icon 76rpx; label 22rpx.
+- Icon 64rpx (navy line face); label 22rpx.
 
 ### Diary card
 
@@ -169,21 +187,21 @@ Mood concepts:
 
 ### Buttons
 
-- Primary: pastel accent fill, dark high-contrast text, pill radius, 90rpx min.
+- Primary: bright yellow fill, navy high-contrast text, pill radius, 90rpx min.
 - Secondary: white paper, outline, ink text.
-- Accent: butter/apricot fill with ink text.
+- Accent: orange fill with navy text.
 - Disabled: ~45% opacity, still readable.
 - Touch feedback: subtle 0.98 scale, no bounce loops.
 
 ### Empty states
 
 - Notebook/heart illustration, 30–32rpx title, muted body, optional pill action.
-- Dashed pastel border, never a blank white void.
+- Dashed cool border, never a blank white void.
 
 ### Dialogs and sheets
 
-- Native `wx.showModal` for confirmations, with rose confirm colour for
-  destructive actions.
+- Native `wx.showModal` for confirmations, with deep orange confirm colour
+  for destructive actions.
 - Search filters use a rounded bottom sheet with a dim mask, date pills, mood
   chips, media chips, favourite switch and sticky apply/reset actions.
 - Recording/breathing overlays use a centred paper card with dim mask.
@@ -208,7 +226,7 @@ Mood concepts:
 - 120–260ms ease transitions; active states press down slightly.
 - Calendar month panel slides/fades in.
 - Mood selection pops once.
-- AI processing uses a small lavender spinner.
+- AI processing uses a small blue/navy spinner.
 - Breathing circle scales over 3.8s per phase.
 - Typing indicator uses three bouncing dots.
 - Reduced-motion media query disables the main entrance animations and slows
@@ -223,13 +241,13 @@ Mood concepts:
 - Native time picker remains 24-hour; the adjacent label is localized.
 - The bottom nav and save bars account for the home indicator.
 - Buttons have minimum 66–94rpx heights; important tap targets are ≥76rpx.
-- Icons8 utility icons were checked at 32–96rpx against pastel chips and dark
+- Icons8/Iconsax icons were checked at 32–96rpx against tone chips and dark
   media overlays; the white play mark remains visible on the video badge.
 
 ## 11. Accessibility
 
-- Dark ink on pastel/white for contrast; pale colours are never used for body
-  text.
+- Navy ink on white/soft tints for contrast; pale tints are never used for
+  body text.
 - Mood/color meaning is duplicated with labels/icons.
 - `aria-role`/`aria-label` on key icon-only controls and nav items.
 - Touch targets spaced; destructive actions confirmed.
@@ -241,7 +259,7 @@ Mood concepts:
 
 **Do**
 
-- Keep the cream paper + white card system on every screen.
+- Keep the light-white background + white card system on every screen.
 - Use one accent per card and reserve extra colours for labels/dots.
 - Keep diary content dominant over summaries and decoration.
 - Use the same mood palette in charts, chips and icons.
@@ -251,19 +269,19 @@ Mood concepts:
 
 - Reintroduce a dark navy dashboard, dark hero panels or a dark capsule tab bar.
 - Use emoji as mood/navigation icons.
-- Copy the study-notes biology content or reproduce it as an infographic.
+- Copy the study-notes or GTD infographic content; use only its visual language.
 - Add random stickers, heavy textures or non-stop animations.
-- Use pale pastel text for long copy.
+- Use pale tint text for long copy.
 - Hardcode user-facing strings in WXML.
 
 ## 13. Visual evidence
 
 Screenshots are kept outside the package:
 
-- `design/icons8-final-ui/` — current icon set: home, expanded calendar,
-  profile, editor tools, detail, wellbeing, insights, search, recycle,
-  companion, handwriting, welcome, privacy.
+- `design/theme-v2/` — current GTD-themed UI: home, expanded calendar,
+  profile, editor, detail, wellbeing, insights, search, recycle, welcome,
+  privacy.
+- `design/icons8-final-ui/` — pre-GTD-theme icon/colour screenshots.
 - `design/icons8-final.png` — the complete local icon sheet with filenames.
-- `design/screens/` — early page tour before the icon replacement.
-- `design/e2e/` and `design/final/` — functional/visual evidence from earlier
-  builds; icon styling may differ there.
+- `design/screens/`, `design/e2e/`, `design/final/` — earlier functional/visual
+  evidence; icon and colour styling differ there.

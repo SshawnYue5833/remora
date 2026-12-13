@@ -535,6 +535,7 @@ export const en = {
     about: 'About',
     aboutBody: 'A local-first multimedia diary built for WeChat.',
     iconsCredit: 'Icons by Icons8 · icons8.com',
+    iconsaxCredit: 'Nav icons by Iconsax · iconsax.io',
     version: 'Version {version}',
     searchRow: 'Search pages',
     privacyPage: 'Privacy & local storage',

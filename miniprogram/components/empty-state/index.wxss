@@ -58,8 +58,8 @@
   margin-right: 10rpx;
 }
 
-.tone-rose { --tone: #F28BA8; --tone-soft: #FDE7EC; --tone-line: #F3C3D0; }
-.tone-lavender { --tone: #A98BD2; --tone-soft: #F2EBFA; --tone-line: #DCCDF0; }
-.tone-blue { --tone: #78CBE2; --tone-soft: #E6F6FB; --tone-line: #C2E7F2; }
-.tone-green { --tone: #91C978; --tone-soft: #EDF7E8; --tone-line: #CFE8C2; }
-.tone-orange { --tone: #F4A64A; --tone-soft: #FDF0DF; --tone-line: #F6D5AE; }
+.tone-rose { --tone: #F88838; --tone-soft: #FFF0E4; --tone-line: #F5C9A7; }
+.tone-lavender { --tone: #2F6FA8; --tone-soft: #E8EEF5; --tone-line: #C7D4E2; }
+.tone-blue { --tone: #4A9FF5; --tone-soft: #C8E8FF; --tone-line: #A9D4F5; }
+.tone-green { --tone: #4A9FF5; --tone-soft: #C8E8FF; --tone-line: #A9D4F5; }
+.tone-orange { --tone: #F88838; --tone-soft: #FFF0E4; --tone-line: #F5C9A7; }

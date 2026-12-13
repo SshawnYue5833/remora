@@ -1,54 +1,54 @@
 page {
-  --paper: #FFFDF8;
+  --paper: #FFFFFF;
   --card: #FFFFFF;
-  --ink: #292B36;
-  --muted: #777783;
-  --line: #E8E3DC;
-  --line-soft: #F1ECE5;
+  --ink: #0B2C50;
+  --muted: #5A6B82;
+  --line: #D3DCE6;
+  --line-soft: #E5EBF2;
 
-  --rose: #F28BA8;
-  --rose-soft: #FDE7EC;
-  --rose-deep: #B94C6B;
-  --rose-line: #F3C3D0;
-  --blue: #78CBE2;
-  --blue-soft: #E6F6FB;
-  --blue-deep: #2F839B;
-  --blue-line: #C2E7F2;
-  --green: #91C978;
-  --green-soft: #EDF7E8;
-  --green-deep: #4F7F3B;
-  --green-line: #CFE8C2;
-  --orange: #F4A64A;
-  --orange-soft: #FDF0DF;
-  --orange-deep: #A96114;
-  --orange-line: #F6D5AE;
-  --lavender: #A98BD2;
-  --lavender-soft: #F2EBFA;
-  --lavender-deep: #6D4F99;
-  --lavender-line: #DCCDF0;
-  --yellow: #F5D65E;
-  --yellow-soft: #FEF8DC;
-  --yellow-deep: #8C7510;
-  --yellow-line: #F3E6A6;
-  --teal: #65C8BE;
-  --teal-soft: #E3F6F3;
-  --teal-deep: #267D74;
-  --teal-line: #BEE9E4;
-  --peach: #F3B37C;
-  --peach-soft: #FDEBDB;
-  --peach-deep: #A65C1E;
-  --peach-line: #F5D2B2;
-  --sky: #6FA9D8;
-  --sky-soft: #E5F0FA;
-  --sky-deep: #356C99;
-  --sky-line: #C3DDF1;
-  --blush: #E58BA8;
-  --blush-soft: #FAE3EA;
-  --blush-deep: #A94A68;
-  --blush-line: #F0C3D1;
+  --rose: #F88838;
+  --rose-soft: #FFF0E4;
+  --rose-deep: #9C4A12;
+  --rose-line: #F5C9A7;
+  --blue: #4A9FF5;
+  --blue-soft: #C8E8FF;
+  --blue-deep: #1B5E9E;
+  --blue-line: #A9D4F5;
+  --green: #4A9FF5;
+  --green-soft: #C8E8FF;
+  --green-deep: #1B5E9E;
+  --green-line: #A9D4F5;
+  --orange: #F88838;
+  --orange-soft: #FFF0E4;
+  --orange-deep: #9C4A12;
+  --orange-line: #F5C9A7;
+  --lavender: #4A9FF5;
+  --lavender-soft: #C8E8FF;
+  --lavender-deep: #1B5E9E;
+  --lavender-line: #A9D4F5;
+  --yellow: #FFD020;
+  --yellow-soft: #FFF8D8;
+  --yellow-deep: #0B2C50;
+  --yellow-line: #F2C93B;
+  --teal: #4A9FF5;
+  --teal-soft: #C8E8FF;
+  --teal-deep: #1B5E9E;
+  --teal-line: #A9D4F5;
+  --peach: #F88838;
+  --peach-soft: #FFF0E4;
+  --peach-deep: #9C4A12;
+  --peach-line: #F5C9A7;
+  --sky: #4A9FF5;
+  --sky-soft: #E8F4FF;
+  --sky-deep: #1B5E9E;
+  --sky-line: #B9D9F5;
+  --blush: #F88838;
+  --blush-soft: #FFF0E4;
+  --blush-deep: #9C4A12;
+  --blush-line: #F5C9A7;
 
-  --shadow: 0 8rpx 28rpx rgba(41, 43, 54, 0.06);
-  --shadow-soft: 0 4rpx 14rpx rgba(41, 43, 54, 0.05);
+  --shadow: 0 8rpx 24rpx rgba(11, 44, 80, 0.09);
+  --shadow-soft: 0 4rpx 12rpx rgba(11, 44, 80, 0.06);
   --radius: 32rpx;
   --radius-sm: 22rpx;
 
@@ -86,33 +86,28 @@ button::after {
 }
 
 /* ---------------------------------------------------------------- tones */
-.tone-rose { --tone: var(--rose); --tone-soft: var(--rose-soft); --tone-deep: var(--rose-deep); --tone-line: var(--rose-line); }
-.tone-blue { --tone: var(--blue); --tone-soft: var(--blue-soft); --tone-deep: var(--blue-deep); --tone-line: var(--blue-line); }
-.tone-green { --tone: var(--green); --tone-soft: var(--green-soft); --tone-deep: var(--green-deep); --tone-line: var(--green-line); }
-.tone-orange { --tone: var(--orange); --tone-soft: var(--orange-soft); --tone-deep: var(--orange-deep); --tone-line: var(--orange-line); }
-.tone-lavender { --tone: var(--lavender); --tone-soft: var(--lavender-soft); --tone-deep: var(--lavender-deep); --tone-line: var(--lavender-line); }
-.tone-yellow { --tone: var(--yellow); --tone-soft: var(--yellow-soft); --tone-deep: var(--yellow-deep); --tone-line: var(--yellow-line); }
-.tone-teal { --tone: var(--teal); --tone-soft: var(--teal-soft); --tone-deep: var(--teal-deep); --tone-line: var(--teal-line); }
-.tone-peach { --tone: var(--peach); --tone-soft: var(--peach-soft); --tone-deep: var(--peach-deep); --tone-line: var(--peach-line); }
-.tone-sky { --tone: var(--sky); --tone-soft: var(--sky-soft); --tone-deep: var(--sky-deep); --tone-line: var(--sky-line); }
-.tone-blush { --tone: var(--blush); --tone-soft: var(--blush-soft); --tone-deep: var(--blush-deep); --tone-line: var(--blush-line); }
+.tone-rose { --tone: var(--rose); --tone-soft: var(--rose-soft); --tone-deep: var(--rose-deep); --tone-line: var(--rose-line); --tone-ink: var(--ink); }
+.tone-blue { --tone: var(--blue); --tone-soft: var(--blue-soft); --tone-deep: var(--blue-deep); --tone-line: var(--blue-line); --tone-ink: var(--ink); }
+.tone-green { --tone: var(--green); --tone-soft: var(--green-soft); --tone-deep: var(--green-deep); --tone-line: var(--green-line); --tone-ink: var(--ink); }
+.tone-orange { --tone: var(--orange); --tone-soft: var(--orange-soft); --tone-deep: var(--orange-deep); --tone-line: var(--orange-line); --tone-ink: var(--ink); }
+.tone-lavender { --tone: var(--lavender); --tone-soft: var(--lavender-soft); --tone-deep: var(--lavender-deep); --tone-line: var(--lavender-line); --tone-ink: var(--ink); }
+.tone-yellow { --tone: var(--yellow); --tone-soft: var(--yellow-soft); --tone-deep: var(--yellow-deep); --tone-line: var(--yellow-line); --tone-ink: var(--ink); }
+.tone-teal { --tone: var(--teal); --tone-soft: var(--teal-soft); --tone-deep: var(--teal-deep); --tone-line: var(--teal-line); --tone-ink: var(--ink); }
+.tone-peach { --tone: var(--peach); --tone-soft: var(--peach-soft); --tone-deep: var(--peach-deep); --tone-line: var(--peach-line); --tone-ink: var(--ink); }
+.tone-sky { --tone: var(--sky); --tone-soft: var(--sky-soft); --tone-deep: var(--sky-deep); --tone-line: var(--sky-line); --tone-ink: var(--ink); }
+.tone-blush { --tone: var(--blush); --tone-soft: var(--blush-soft); --tone-deep: var(--blush-deep); --tone-line: var(--blush-line); --tone-ink: var(--ink); }
 
 /* ---------------------------------------------------------------- layout */
 .screen {
   min-height: 100vh;
   padding: 24rpx 28rpx 280rpx;
-  background:
-    radial-gradient(circle at 88% 3%, rgba(245, 214, 94, 0.16), transparent 30%),
-    radial-gradient(circle at 8% 18%, rgba(242, 139, 168, 0.09), transparent 28%),
-    var(--paper);
+  background: var(--paper);
 }
 
 .subscreen {
   min-height: 100vh;
   padding: 24rpx 28rpx 80rpx;
-  background:
-    radial-gradient(circle at 90% 2%, rgba(120, 203, 226, 0.12), transparent 30%),
-    var(--paper);
+  background: var(--paper);
 }
 
 .paper-card {
@@ -208,26 +203,10 @@ button::after {
   color: var(--muted);
 }
 
-.marker-rose { background: linear-gradient(transparent 58%, var(--rose-soft) 58%, var(--rose-soft) 92%, transparent 92%); }
-.marker-yellow { background: linear-gradient(transparent 58%, var(--yellow-soft) 58%, var(--yellow-soft) 92%, transparent 92%); }
-.marker-blue { background: linear-gradient(transparent 58%, var(--blue-soft) 58%, var(--blue-soft) 92%, transparent 92%); }
-.marker-green { background: linear-gradient(transparent 58%, var(--green-soft) 58%, var(--green-soft) 92%, transparent 92%); }
-
-.wordmark {
-  display: flex;
-  align-items: baseline;
-  font-size: 50rpx;
-  font-weight: 800;
-  letter-spacing: -1rpx;
-  line-height: 1;
-}
-
-.wm-r { color: var(--rose-deep); }
-.wm-e { color: var(--orange-deep); }
-.wm-m { color: var(--green-deep); }
-.wm-o { color: var(--blue-deep); }
-.wm-r2 { color: var(--lavender-deep); }
-.wm-a { color: var(--teal-deep); }
+.marker-rose { background: linear-gradient(transparent 56%, var(--rose-soft) 56%, var(--rose-soft) 94%, transparent 94%); }
+.marker-yellow { background: linear-gradient(transparent 56%, var(--yellow) 56%, var(--yellow) 94%, transparent 94%); }
+.marker-blue { background: linear-gradient(transparent 56%, var(--blue-soft) 56%, var(--blue-soft) 94%, transparent 94%); }
+.marker-green { background: linear-gradient(transparent 56%, var(--green-soft) 56%, var(--green-soft) 94%, transparent 94%); }
 
 /* ---------------------------------------------------------------- labels */
 .ribbon {
@@ -235,9 +214,9 @@ button::after {
   align-items: center;
   padding: 6rpx 20rpx;
   border-radius: 999rpx;
-  background: var(--tone-soft);
-  border: 1rpx solid var(--tone-line);
-  color: var(--tone-deep);
+  background: var(--tone);
+  border: 1rpx solid var(--tone);
+  color: var(--tone-ink, #FFFFFF);
   font-size: 20rpx;
   font-weight: 700;
   letter-spacing: 1rpx;
@@ -258,7 +237,7 @@ button::after {
 }
 
 .chip.neutral {
-  background: #F7F4EE;
+  background: #F2F5F9;
   border-color: var(--line);
   color: var(--muted);
 }
@@ -268,7 +247,7 @@ button::after {
   align-items: center;
   padding: 6rpx 18rpx;
   border-radius: 999rpx;
-  background: #F8F5EF;
+  background: #F2F5F9;
   border: 1rpx solid var(--line);
   color: var(--muted);
   font-size: 22rpx;
@@ -307,7 +286,7 @@ button::after {
 
 .icon-btn:active {
   transform: scale(0.96);
-  background: #FBF8F2;
+  background: #F2F5F9;
 }
 
 /* --------------------------------------------------------------- buttons */
@@ -327,13 +306,13 @@ button::after {
   transform: scale(0.98);
 }
 .btn-primary {
-  background: var(--rose-soft);
-  border-color: var(--rose-line);
+  background: var(--yellow);
+  border-color: var(--yellow-line);
   color: var(--ink);
 }
 .btn-accent {
-  background: var(--yellow-soft);
-  border-color: var(--yellow-line);
+  background: var(--orange);
+  border-color: var(--orange-line);
   color: var(--ink);
 }
 .btn-secondary {
@@ -342,8 +321,8 @@ button::after {
   color: var(--ink);
 }
 .btn-lavender {
-  background: var(--lavender-soft);
-  border-color: var(--lavender-line);
+  background: var(--blue-soft);
+  border-color: var(--blue-line);
   color: var(--ink);
 }
 .btn-ghost {
@@ -382,7 +361,7 @@ button::after {
   min-height: 88rpx;
   padding: 20rpx 24rpx;
   border-radius: var(--radius-sm);
-  background: #FFFEFA;
+  background: #FFFFFF;
   border: 1rpx solid var(--line);
   color: var(--ink);
   font-size: 28rpx;
@@ -396,7 +375,7 @@ button::after {
 }
 
 .paper-input::placeholder {
-  color: #A5A1A9;
+  color: #7D8CA3;
 }
 
 .title-input {
@@ -409,7 +388,7 @@ button::after {
 }
 
 .title-input::placeholder {
-  color: #B6B1B9;
+  color: #7D8CA3;
   font-weight: 700;
 }
 
@@ -424,15 +403,15 @@ button::after {
     to bottom,
     transparent 0,
     transparent 55rpx,
-    #EFE9E1 55rpx,
-    #EFE9E1 56rpx
+    #E5EBF2 55rpx,
+    #E5EBF2 56rpx
   );
   word-break: normal;
   overflow-wrap: break-word;
 }
 
 .ruled-textarea::placeholder {
-  color: #A9A4AC;
+  color: #7D8CA3;
 }
 
 .input-wrap {
@@ -442,7 +421,7 @@ button::after {
   padding: 0 22rpx;
   border-radius: var(--radius-sm);
   border: 1rpx solid var(--line);
-  background: #FFFEFA;
+  background: #FFFFFF;
 }
 
 .input-wrap input {
@@ -523,7 +502,7 @@ button::after {
   width: 34rpx;
   height: 34rpx;
   border-radius: 50%;
-  border: 4rpx solid rgba(41, 43, 54, 0.15);
+  border: 4rpx solid rgba(11, 44, 80, 0.15);
   border-top-color: var(--lavender-deep);
   animation: spin 800ms linear infinite;
 }
@@ -566,9 +545,9 @@ button::after {
   height: 96rpx;
   padding: 0 30rpx 0 24rpx;
   border-radius: 999rpx;
-  background: var(--rose-soft);
-  border: 2rpx solid var(--rose-line);
-  box-shadow: 0 10rpx 26rpx rgba(185, 76, 107, 0.18);
+  background: var(--yellow);
+  border: 2rpx solid var(--yellow-line);
+  box-shadow: 0 10rpx 26rpx rgba(11, 44, 80, 0.18);
   color: var(--ink);
   font-size: 26rpx;
   font-weight: 700;

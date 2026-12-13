@@ -7,24 +7,30 @@ video, a voice note or a handwritten sketch, note a mood, and come back to a
 gentle view of your own days. Everything — text, media, moods and AI-style
 reflections — is kept on the device.
 
-![Diary home](design/icons8-final-ui/home.png)
-![Expanded calendar](design/icons8-final-ui/calendar-expanded.png)
-![Insights stat cards with 1.5× icons](design/icons8-final-ui/insights.png)
-![Profile with Icons8 menu icons](design/icons8-final-ui/profile-top.png)
-![AI reflection](design/icons8-final-ui/detail-ai.png)
+![Diary home](design/theme-v2/home.png)
+![Expanded calendar](design/theme-v2/calendar-expanded.png)
+![Insights stat cards with 1.5× icons](design/theme-v2/insights.png)
+![Wellbeing mood picker](design/theme-v2/wellbeing.png)
+![Profile with Icons8 menu icons](design/theme-v2/profile.png)
+![AI reflection](design/theme-v2/detail.png)
 
 Screenshots show the Chinese UI; switch in Profile → Language.
 
 ## Highlights
 
 - **Native WeChat Mini Program** — TypeScript, WXML, WXSS, no WebView app shell.
-- **Paper + pastel design** — cream paper, white cards, colour-coded ribbons,
-  marker highlights and hand-drawn illustrations inspired by the supplied
-  colour-coded notes reference.
-- **Icons8 utility icons** — the Windows 11 Outline family
-  (`fluency-systems-regular`) in a local, recoloured set; the nine custom mood
-  faces and illustrations remain Remora's own. Summary/stat icon tiles are
-  enlarged 1.5× and pinned to the top-right of each card.
+- **Light white + yellow/orange/blue palette** — white paper and cards, navy ink,
+  bright yellow CTAs/highlights, orange and blue accents, solid colour-coded
+  section labels and marker details drawn from the supplied GTD reference.
+- **Brush wordmark** — a hand-brushed “Remora” with a white edge and yellow
+  swipe, styled after the supplied *Atomic Habits* reference and baked to a
+  local PNG (Caveat Brush, OFL); no header decorations.
+- **Icons8 utility icons + Iconsax navigation** — the Windows 11 Outline family
+  (`fluency-systems-regular`) for utility icons, and **Iconsax Linear** for the
+  four bottom-tab icons (MIT). The nine mood faces were redrawn as simple
+  monochrome line emoji in the supplied reference style; illustrations remain
+  Remora's own. Summary/stat icon tiles are enlarged 1.5× and pinned to the
+  top-right of each card.
 - **Four custom tabs** — Diary, Wellbeing, Insights, Profile, with a compact
   floating paper navigation bar.
 - **Compact expandable calendar** — Monday-first week strip, swipe/arrow
@@ -73,6 +79,7 @@ npm run e2e:media        # local photo copy, cleanup, voice/video checks
 npm run e2e              # full UI flow (create, AI, edit, recycle, handwriting…)
 npm run visual           # calendar/FAB screenshots
 npm run icons8           # re-download the local Icons8 utility icon set
+npm run iconsax          # rebuild the four Iconsax Linear tab icons
 ```
 
 Automation requires the project window to be open and automation enabled:
@@ -93,15 +100,25 @@ video** from the local Chrome/Edge + ffmpeg installation. UI utility icons are
 downloaded locally from Icons8 with `npm run icons8`; the asset generator is
 guarded so it will not overwrite them.
 
-### Icons8 attribution
+### Icon attribution
 
 Utility icons are from [Icons8](https://icons8.com/icons/all), Windows 11
-Outline style. They are downloaded into the package and recoloured locally; the
-app never loads icons remotely. Free-license attribution is shown in
-Profile → About as “Icons by Icons8 · icons8.com”. See
-[design/icons8/ATTRIBUTION.md](design/icons8/ATTRIBUTION.md) for the exact
-source list and confirm the appropriate Icons8 license before a commercial
-release.
+Outline style. The four bottom-tab icons are **Iconsax Linear** from
+[Iconsax](https://iconsax.io/) (MIT). Both sets are local PNGs, recoloured in
+Remora colours; the app never loads icons remotely. Credits are shown in
+Profile → About as “Icons by Icons8 · icons8.com” and
+“Nav icons by Iconsax · iconsax.io”. Exact source lists:
+[design/icons8/ATTRIBUTION.md](design/icons8/ATTRIBUTION.md) and
+[design/iconsax/ATTRIBUTION.md](design/iconsax/ATTRIBUTION.md). Confirm the
+appropriate Icons8 license before a commercial release; Iconsax is MIT.
+
+### Wordmark font
+
+The brand PNG is rendered at build time with **Caveat Brush** (SIL Open Font
+License 1.1), used only by `scripts/build-wordmark.cjs`. The app embeds the
+resulting PNG and makes no font request at runtime. Source/licence:
+[design/fonts/ATTRIBUTION.md](design/fonts/ATTRIBUTION.md) and
+[design/fonts/OFL-CaveatBrush.txt](design/fonts/OFL-CaveatBrush.txt).
 
 ## Project structure
 

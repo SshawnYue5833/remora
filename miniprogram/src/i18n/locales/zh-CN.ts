@@ -535,6 +535,7 @@ export const zhCN = {
     about: '关于',
     aboutBody: '为微信打造的本地优先多媒体日记。',
     iconsCredit: '图标来自 Icons8 · icons8.com',
+    iconsaxCredit: '导航图标来自 Iconsax · iconsax.io',
     version: '版本 {version}',
     searchRow: '搜索日记',
     privacyPage: '隐私与本地存储',

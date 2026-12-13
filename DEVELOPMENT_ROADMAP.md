@@ -20,8 +20,8 @@ Developer Tools before moving on to final E2E testing.
 Status: **done**
 
 - TypeScript Mini Program scaffold with `useCompilerPlugins: ["typescript"]`.
-- Remora branding, paper/pastel design tokens, reusable surfaces, ribbons,
-  marker highlights, custom bottom nav.
+- Remora branding, light-white/GTD design tokens, reusable surfaces, solid
+  colour-coded ribbons, marker highlights, custom bottom nav.
 - Localization infrastructure (zh-CN/en), detection, persistence, key parity.
 - Data models, storage adapter, service interfaces/implementations, mock auth.
 - Demo seed (22 pages, media, moods, AI, recycle).
@@ -95,8 +95,8 @@ Status: **done**
 
 Status: **done, with real-device items remaining**
 
-- Visual review against the reference: cream paper, pastel semantics, ribbons,
-  sticky notes, marker highlights, hand-drawn assets, compact nav.
+- Visual review against the references: light-white paper, GTD palette, solid
+  section labels, sticky notes, marker highlights, illustrations, compact nav.
 - Fixed: directory imports causing a blank app, unsupported WXML object literal,
   tab roots/back arrow, native home button, FAB covering expanded calendar,
   locale-aware editor time label, placeholder wrapping.
@@ -108,8 +108,17 @@ Status: **done, with real-device items remaining**
   local audio reference.
 - No runtime console errors in E2E/media/persistence runs.
 - UI utility icon set replaced with **Icons8 Windows 11 Outline** (local PNGs,
-  ink/tab recolouring, visible attribution); custom mood faces and illustrations
-  were intentionally kept.
+  ink/tab recolouring, visible attribution); illustrations were intentionally
+  kept.
+- Mood faces redrawn as **monochrome line emoji** matching the supplied
+  reference; summary/stat icon tiles enlarged 1.5× and moved to the card
+  top-right.
+- Bottom-tab icons replaced with **Iconsax Linear** (MIT) — `book-saved`,
+  `heart`, `chart`, `profile` — recoloured for idle/active states.
+- Colour system switched to the supplied **GTD palette**, finalised as light
+  white `#FFFFFF` plus bright yellow, orange and blue only; earlier green and
+  red-orange accents folded into blue and orange; icons and mood faces
+  recoloured navy; section labels turned solid colour blocks.
 
 ## Known issues / remaining work
 

@@ -22,8 +22,8 @@
         max="5"
         step="1"
         value="{{intensity}}"
-        activeColor="#91C978"
-        backgroundColor="#F1ECE5"
+        activeColor="#F88838"
+        backgroundColor="#E5EBF2"
         block-size="24"
         bindchange="onIntensity"
       />

@@ -55,7 +55,7 @@
         <text class="menu-label">{{tr.profile.notifications}}</text>
         <text class="menu-sub">{{tr.profile.notificationsHint}}</text>
       </view>
-      <switch checked="{{notifications}}" color="#91C978" bindchange="onNotifications" />
+      <switch checked="{{notifications}}" color="#F88838" bindchange="onNotifications" />
     </view>
   </view>
 
@@ -164,7 +164,8 @@
       <text>{{tr.privacy.localNote}}</text>
     </view>
     <view class="about-credit">
-      <text user-select="{{true}}">{{tr.profile.iconsCredit}}</text>
+      <text user-select="{{true}}" class="credit-line">{{tr.profile.iconsCredit}}</text>
+      <text user-select="{{true}}" class="credit-line">{{tr.profile.iconsaxCredit}}</text>
     </view>
   </view>
 

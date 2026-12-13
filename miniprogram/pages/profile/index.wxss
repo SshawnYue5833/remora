@@ -8,9 +8,9 @@
   width: 116rpx;
   height: 116rpx;
   border-radius: 38rpx;
-  background: linear-gradient(145deg, var(--rose-soft), var(--yellow-soft));
+  background: linear-gradient(145deg, var(--yellow-soft), var(--blue-soft));
   border: 3rpx solid #FFFFFF;
-  box-shadow: 0 10rpx 24rpx rgba(185, 76, 107, 0.15);
+  box-shadow: 0 10rpx 24rpx rgba(11, 44, 80, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -22,7 +22,7 @@
 .avatar-big text {
   font-size: 48rpx;
   font-weight: 800;
-  color: var(--rose-deep);
+  color: var(--ink);
 }
 
 .profile-main {
@@ -92,7 +92,7 @@
   background: #FFFFFF;
   border: 1rpx solid var(--line);
   border-radius: 26rpx;
-  box-shadow: 0 4rpx 14rpx rgba(41, 43, 54, 0.04);
+  box-shadow: 0 4rpx 14rpx rgba(11, 44, 80, 0.04);
   overflow: hidden;
 }
 .menu-row {
@@ -106,7 +106,7 @@
   border-bottom: none;
 }
 .menu-row:active {
-  background: #FBF8F2;
+  background: #F5F8FC;
 }
 .m-icon {
   width: 58rpx;
@@ -165,7 +165,7 @@
   flex-shrink: 0;
   padding: 5rpx 14rpx;
   border-radius: 999rpx;
-  background: #F8F5EF;
+  background: #F2F5F9;
   border: 1rpx solid var(--line);
   color: var(--muted);
   font-size: 18rpx;
@@ -196,7 +196,7 @@
   height: 18rpx;
   margin-top: 14rpx;
   border-radius: 999rpx;
-  background: #F1ECE5;
+  background: #E5EBF2;
   overflow: hidden;
 }
 .seg {
@@ -276,7 +276,7 @@
   margin-top: 8rpx;
   font-size: 22rpx;
   line-height: 1.55;
-  color: #6F664F;
+  color: #5A6B82;
 }
 .about-local {
   display: flex;
@@ -298,6 +298,9 @@
   line-height: 1.45;
   color: var(--yellow-deep);
   opacity: 0.72;
+}
+.credit-line {
+  display: block;
 }
 
 .logout-row {

@@ -125,62 +125,40 @@ if (GENERATE_UI_ICONS) {
 }
 
 // ---------------------------------------------------------------- moods
+const MOOD_INK = '#0B2C50'
+const moodFace = (features) => `<g stroke="${MOOD_INK}" stroke-width="4.2" fill="none">
+  <circle cx="32" cy="32" r="26"/>${features}</g>`
+const moodDot = (x, y) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${MOOD_INK}" stroke="none"/>`
 const MOODS_SRC = {
   happy: {
-    fill: '#FEF8DC', ink: '#292B36',
-    body: `<circle cx="32" cy="33" r="22" fill="#F5D65E" stroke="#B89A12" stroke-width="2.6"/>
-      <path d="M23 30c1.6-2.4 5.4-2.4 7 0M36 30c1.6-2.4 5.4-2.4 7 0" stroke="#292B36" stroke-width="2.8" stroke-linecap="round"/>
-      <path d="M21 39c3 5.2 12 5.2 15 0" stroke="#292B36" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-      <circle cx="19" cy="36" r="3" fill="#F28BA8" opacity=".55"/>
-      <circle cx="46" cy="36" r="3" fill="#F28BA8" opacity=".55"/>`,
+    body: moodFace(`${moodDot(23, 27)}${moodDot(41, 27)}<path d="M21 37q11 13 22 0"/>`),
   },
   excited: {
-    body: `<circle cx="32" cy="33" r="22" fill="#FCE4C4" stroke="#BE7520" stroke-width="2.6"/>
-      <path d="M23 27l6 4M41 27l-6 4" stroke="#292B36" stroke-width="2.8" stroke-linecap="round"/>
-      <path d="M20 36c3 8 12 9 16 1" stroke="#292B36" stroke-width="2.8" stroke-linecap="round" fill="#F28BA8"/>
-      <path d="M11 12l1.8 5 5 1.8-5 1.8L11 26l-1.8-5.4-5-1.8 5-1.8z" fill="#F5D65E" stroke="#BE7520" stroke-width="2"/>
-      <path d="M53 17l1.3 3.7 3.7 1.3-3.7 1.3L53 27l-1.3-3.7L48 22l3.7-1.3z" fill="#F28BA8" stroke="#C95677" stroke-width="2"/>`,
+    body: moodFace(`${moodDot(23, 26)}${moodDot(41, 26)}<path d="M19 36h26q-2 16-13 16S21 48 19 36z"/>`),
   },
   calm: {
-    body: `<circle cx="32" cy="33" r="22" fill="#E3F6F3" stroke="#2F9187" stroke-width="2.6"/>
-      <path d="M22 30c2-2 6-2 8 0M34 30c2-2 6-2 8 0" stroke="#292B36" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-      <path d="M24 38c4 3.4 12 3.4 16 0" stroke="#292B36" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-      <path d="M50 12c4 0 6 2 6 6-4 0-6-2-6-6z" fill="#91C978" stroke="#5F924A" stroke-width="1.8"/>`,
+    body: moodFace(`<path d="M20 27q4-4 8 0M36 27q4-4 8 0"/><path d="M24 38q8 7 16 0"/>`),
   },
   grateful: {
-    body: `<path d="M32 54S10 41 10 24.5A11.5 11.5 0 0 1 32 16a11.5 11.5 0 0 1 22 8.5C54 41 32 54 32 54z" fill="#FDE7EC" stroke="#C95677" stroke-width="2.8"/>
-      <path d="M22 27c3-4 7-4 10 0" stroke="#292B36" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-      <path d="M25 35c4 3.6 10 3.6 14 0" stroke="#292B36" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-      <path d="M14 12l1.4 4 4 1.4-4 1.4L14 23l-1.4-4.2-4-1.4 4-1.4z" fill="#F5D65E" stroke="#B89A12" stroke-width="1.6"/>`,
+    body: moodFace(`<path d="M20 25l8 5-8 5M44 25l-8 5 8 5"/><path d="M22 38q10 10 20 0"/>`),
   },
   neutral: {
-    body: `<circle cx="32" cy="33" r="22" fill="#E6F6FB" stroke="#3E93AC" stroke-width="2.6"/>
-      <circle cx="24" cy="29" r="2" fill="#292B36"/><circle cx="40" cy="29" r="2" fill="#292B36"/>
-      <path d="M25 41h14" stroke="#292B36" stroke-width="2.8" stroke-linecap="round"/>`,
+    body: moodFace(`${moodDot(23, 28)}${moodDot(41, 28)}<path d="M22 40h20"/>`),
   },
   tired: {
-    body: `<circle cx="32" cy="33" r="22" fill="#F2EBFA" stroke="#7D61A8" stroke-width="2.6"/>
-      <path d="M21 30c2 2.6 6 2.6 8 0M35 30c2 2.6 6 2.6 8 0" stroke="#292B36" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-      <ellipse cx="32" cy="41" rx="4" ry="3" fill="#292B36"/>
-      <path d="M48 12h8l-8 7h8M52 4h6l-6 5h6" stroke="#7D61A8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    body: moodFace(`<path d="M20 27q4 4 8 0M36 27q4 4 8 0"/><ellipse cx="32" cy="42" rx="5" ry="7"/>`),
   },
   anxious: {
-    body: `<circle cx="32" cy="33" r="22" fill="#FDF0DF" stroke="#BE7520" stroke-width="2.6"/>
-      <path d="M22 26c2-2 5-2 7 0M35 26c2-2 5-2 7 0" stroke="#292B36" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-      <path d="M24 42c2-3 4 3 6 0s4 3 6 0 4 3 6 0" stroke="#292B36" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-      <path d="M51 32c0 4-2 6-4 7 0-4 1-6 4-7z" fill="#78CBE2" stroke="#3E93AC" stroke-width="1.8"/>`,
+    body: moodFace(`<path d="M19 22l8 4M45 22l-8 4"/>${moodDot(23, 31)}${moodDot(41, 31)}
+      <path d="M22 43q10-8 20 0"/>
+      <path d="M49 31c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7z" stroke-width="2.8"/>`),
   },
   sad: {
-    body: `<circle cx="32" cy="33" r="22" fill="#E6F6FB" stroke="#3E93AC" stroke-width="2.6"/>
-      <path d="M21 28c2-2.4 6-2.4 8 0M35 28c2-2.4 6-2.4 8 0" stroke="#292B36" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-      <path d="M25 43c4-4 10-4 14 0" stroke="#292B36" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-      <path d="M45 32c0 4-2 7-4 7s-3-2-3-4c0-2 4-6 7-9z" fill="#78CBE2" stroke="#3E93AC" stroke-width="1.8"/>`,
+    body: moodFace(`${moodDot(23, 28)}${moodDot(41, 28)}<path d="M21 43q11-10 22 0"/>`),
   },
   frustrated: {
-    body: `<circle cx="32" cy="33" r="22" fill="#FDE7EC" stroke="#C95677" stroke-width="2.6"/>
-      <path d="M21 25l8 4M43 25l-8 4" stroke="#292B36" stroke-width="2.8" stroke-linecap="round"/>
-      <circle cx="25" cy="33" r="2" fill="#292B36"/><circle cx="39" cy="33" r="2" fill="#292B36"/>
-      <path d="M24 43c2-3 4 3 6 0s4 3 6 0 4 3 6 0" stroke="#292B36" stroke-width="2.6" stroke-linecap="round" fill="none"/>`,
+    body: moodFace(`<path d="M19 23l9 5M45 23l-9 5"/>${moodDot(24, 32)}${moodDot(40, 32)}
+      <path d="M22 43q10-8 20 0"/>`),
   },
 }
 
@@ -190,36 +168,36 @@ for (const [name, m] of Object.entries(MOODS_SRC)) {
 }
 
 // ---------------------------------------------------------------- illustrations
-const emptyNotebook = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" stroke="#292B36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+const emptyNotebook = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" stroke="#0B2C50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
   <path d="M120 90c40-16 82-10 120 10v190c-38-20-80-26-120-10z" fill="#FFFFFF"/>
   <path d="M360 90c-40-16-82-10-120 10v190c38-20 80-26 120-10z" fill="#FFFFFF"/>
-  <path d="M240 100v190" stroke="#A98BD2" stroke-width="3" stroke-dasharray="2 9"/>
-  <path d="M145 135h65M145 162h55M145 189h65M270 135h60M270 162h45" stroke="#E8E3DC" stroke-width="3"/>
-  <path d="M158 228c14-8 26-8 40 0M158 250c10-6 20-6 30 0" stroke="#78CBE2" stroke-width="3"/>
-  <circle cx="303" cy="238" r="15" fill="#FDF0DF" stroke="#F4A64A" stroke-width="3"/>
-  <path d="M303 229v18M294 238h18" stroke="#F4A64A" stroke-width="3"/>
-  <path d="M86 64l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#F5D65E" stroke="#B89A12" stroke-width="2.6"/>
-  <path d="M398 150l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F28BA8" stroke="#C95677" stroke-width="2.4"/>
-  <path d="M74 260c18-16 40-16 58 0" stroke="#91C978" stroke-width="3"/>
-  <path d="M84 260c0-12 10-20 18-22-2 12-8 18-18 22z" fill="#EDF7E8" stroke="#5F924A" stroke-width="2.6"/>
-  <circle cx="384" cy="72" r="6" fill="#F28BA8" stroke="none"/>
+  <path d="M240 100v190" stroke="#4A9FF5" stroke-width="3" stroke-dasharray="2 9"/>
+  <path d="M145 135h65M145 162h55M145 189h65M270 135h60M270 162h45" stroke="#D3DCE6" stroke-width="3"/>
+  <path d="M158 228c14-8 26-8 40 0M158 250c10-6 20-6 30 0" stroke="#4A9FF5" stroke-width="3"/>
+  <circle cx="303" cy="238" r="15" fill="#FFF0E4" stroke="#F88838" stroke-width="3"/>
+  <path d="M303 229v18M294 238h18" stroke="#F88838" stroke-width="3"/>
+  <path d="M86 64l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#FFD020" stroke="#0B2C50" stroke-width="2.6"/>
+  <path d="M398 150l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F88838" stroke="#9C4A12" stroke-width="2.4"/>
+  <path d="M74 260c18-16 40-16 58 0" stroke="#4A9FF5" stroke-width="3"/>
+  <path d="M84 260c0-12 10-20 18-22-2 12-8 18-18 22z" fill="#C8E8FF" stroke="#1B5E9E" stroke-width="2.6"/>
+  <circle cx="384" cy="72" r="6" fill="#F88838" stroke="none"/>
   <circle cx="414" cy="96" r="4" fill="#65C8BE" stroke="none"/>
 </svg>`
 render(emptyNotebook, join(ILLUS, 'empty-notebook.png'), 480, 360, true)
 
-const leafDoodle = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#5F924A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M20 100C20 52 52 22 102 18c0 50-30 82-82 82z" fill="#EDF7E8"/><path d="M20 100L70 52"/><path d="M48 76l-3-18M60 62l-1-16M72 52l2-14" stroke="#91C978"/></svg>`
+const leafDoodle = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#1B5E9E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 100C20 52 52 22 102 18c0 50-30 82-82 82z" fill="#C8E8FF"/><path d="M20 100L70 52"/><path d="M48 76l-3-18M60 62l-1-16M72 52l2-14" stroke="#4A9FF5"/></svg>`
 render(leafDoodle, join(ILLUS, 'leaf.png'), 144, 144, true)
 
 const sparkleDoodle = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M55 12l7 22 22 7-22 7-7 22-7-22-22-7 22-7z" fill="#FEF8DC" stroke="#B89A12" stroke-width="3"/>
-<path d="M96 62l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#FDE7EC" stroke="#C95677" stroke-width="2.6"/>
-<circle cx="30" cy="98" r="4" fill="#78CBE2"/><circle cx="96" cy="24" r="3" fill="#91C978"/></svg>`
+<path d="M55 12l7 22 22 7-22 7-7 22-7-22-22-7 22-7z" fill="#FFF8D8" stroke="#0B2C50" stroke-width="3"/>
+<path d="M96 62l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#FFF0E4" stroke="#9C4A12" stroke-width="2.6"/>
+<circle cx="30" cy="98" r="4" fill="#4A9FF5"/><circle cx="96" cy="24" r="3" fill="#4A9FF5"/></svg>`
 render(sparkleDoodle, join(ILLUS, 'sparkle.png'), 144, 144, true)
 
 const heartDoodle = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M60 104S16 76 16 42a21 21 0 0 1 44-8 21 21 0 0 1 44 8c0 34-44 62-44 62z" fill="#FDE7EC" stroke="#C95677" stroke-width="3.4"/>
-<path d="M38 42c3-8 9-11 16-11" stroke="#F28BA8" stroke-width="4"/></svg>`
+<path d="M60 104S16 76 16 42a21 21 0 0 1 44-8 21 21 0 0 1 44 8c0 34-44 62-44 62z" fill="#FFF0E4" stroke="#9C4A12" stroke-width="3.4"/>
+<path d="M38 42c3-8 9-11 16-11" stroke="#F88838" stroke-width="4"/></svg>`
 render(heartDoodle, join(ILLUS, 'heart.png'), 144, 144, true)
 
 // ---------------------------------------------------------------- demo photos

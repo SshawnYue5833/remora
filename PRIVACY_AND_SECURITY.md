@@ -30,9 +30,10 @@ storage card.
 
 No analytics SDK, advertising SDK, server URL or API key is present.
 
-Utility icon PNGs (Icons8 Windows 11 Outline) are packaged locally. The app has
-no remote icon fetches; the Icons8 downloader is a build-time script only.
-Attribution is shown in Profile → About.
+Utility icon PNGs (Icons8 Windows 11 Outline) and the four bottom-tab icons
+(Iconsax Linear, MIT) are packaged locally. The app has no remote icon fetches;
+the downloader/build scripts are build-time only. Attribution is shown in
+Profile → About.
 
 ## 3. Prohibited operations
 

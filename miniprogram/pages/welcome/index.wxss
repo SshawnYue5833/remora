@@ -4,24 +4,14 @@
   flex-direction: column;
   align-items: center;
   padding: 40rpx 46rpx calc(40rpx + env(safe-area-inset-bottom));
-  background:
-    radial-gradient(circle at 88% 8%, rgba(245, 214, 94, 0.24), transparent 30%),
-    radial-gradient(circle at 10% 28%, rgba(242, 139, 168, 0.12), transparent 28%),
-    radial-gradient(circle at 84% 72%, rgba(120, 203, 226, 0.12), transparent 30%),
-    var(--paper);
+  background: var(--paper);
 }
 
 .w-brand {
   align-self: flex-start;
-  display: flex;
-  align-items: center;
-  margin-top: 4rpx;
-}
-.w-fish {
-  width: 46rpx;
-  height: 46rpx;
-  margin-left: 10rpx;
-  opacity: 0.8;
+  width: 360rpx;
+  height: 101rpx;
+  margin: -4rpx 0 0 -12rpx;
 }
 
 .w-art {

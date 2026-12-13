@@ -142,7 +142,7 @@
   height: 10rpx;
   margin-left: 5rpx;
   border-radius: 50%;
-  background: #E8E3DC;
+  background: #D3DCE6;
 }
 .mood-dot.on {
   background: var(--green);
@@ -203,7 +203,7 @@
   width: 26rpx;
   height: 128rpx;
   border-radius: 999rpx;
-  background: #F5F0E8;
+  background: #E4EAF1;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -450,7 +450,7 @@
   bottom: 0;
   left: 0;
   z-index: 120;
-  background: rgba(41, 43, 54, 0.38);
+  background: rgba(11, 44, 80, 0.38);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -461,7 +461,7 @@
   border-radius: 36rpx;
   background: var(--paper);
   border: 1rpx solid var(--line);
-  box-shadow: 0 24rpx 70rpx rgba(41, 43, 54, 0.22);
+  box-shadow: 0 24rpx 70rpx rgba(11, 44, 80, 0.22);
   text-align: center;
 }
 .breath-title {
@@ -487,9 +487,9 @@
   width: 240rpx;
   height: 240rpx;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #E8FAF6, var(--teal-soft));
+  background: radial-gradient(circle at 35% 30%, #E8F4FF, var(--teal-soft));
   border: 2rpx solid var(--teal-line);
-  box-shadow: 0 12rpx 40rpx rgba(38, 125, 116, 0.14);
+  box-shadow: 0 12rpx 40rpx rgba(11, 44, 80, 0.14);
   display: flex;
   flex-direction: column;
   align-items: center;

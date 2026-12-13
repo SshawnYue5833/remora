@@ -13,7 +13,7 @@ mkdirSync(SOURCE_DIR, { recursive: true })
 
 const REGULAR = 'fluency-systems-regular'
 const FILLED = 'fluency-systems-filled'
-const INK = '#292B36'
+const INK = '#0B2C50'
 
 // [local filename, Icons8 slug, style, tint]
 const ICONS_MAP = [
@@ -37,7 +37,7 @@ const ICONS_MAP = [
   ['fish', 'clown-fish'],
   ['flower', 'flower'],
   ['heart', 'like'],
-  ['heart-filled', 'like', FILLED, '#C95677'],
+  ['heart-filled', 'like', FILLED, '#F88838'],
   ['heartleaf', 'favorites'],
   ['image', 'image'],
   ['image-off', 'no-image'],
@@ -66,14 +66,7 @@ const ICONS_MAP = [
   ['trash', 'trash'],
   ['video', 'video'],
   ['waveform', 'audio-wave'],
-  ['nav-diary', 'journal'],
-  ['nav-diary-active', 'journal', REGULAR, '#B94C6B'],
-  ['nav-wellbeing', 'heart-with-pulse'],
-  ['nav-wellbeing-active', 'heart-with-pulse', REGULAR, '#4F7F3B'],
-  ['nav-insights', 'statistics'],
-  ['nav-insights-active', 'statistics', REGULAR, '#A96114'],
-  ['nav-profile', 'user'],
-  ['nav-profile-active', 'user', REGULAR, '#6D4F99'],
+  // Bottom-navigation icons are supplied by Iconsax; see build-iconsax-nav.mjs.
   ['persons', 'contacts'],
   ['grid', 'grid'],
 ]

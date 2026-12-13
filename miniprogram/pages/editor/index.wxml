@@ -61,8 +61,8 @@
         max="5"
         step="1"
         value="{{moodIntensity}}"
-        activeColor="#F28BA8"
-        backgroundColor="#F1ECE5"
+        activeColor="#F88838"
+        backgroundColor="#E5EBF2"
         block-size="24"
         bindchange="onIntensity"
       />
@@ -79,7 +79,7 @@
   </view>
   <view class="media-card">
     <view class="media-actions">
-      <view class="media-action tone-rose" bindtap="addPhotos" aria-role="button">
+      <view class="media-action tone-yellow" bindtap="addPhotos" aria-role="button">
         <view class="ma-icon"><image src="/assets/icons/camera.png" mode="aspectFit" /></view>
         <text>{{tr.editor.addPhoto}}</text>
       </view>
@@ -91,7 +91,7 @@
         <view class="ma-icon"><image src="/assets/icons/mic.png" mode="aspectFit" /></view>
         <text>{{tr.editor.recordVoice}}</text>
       </view>
-      <view class="media-action tone-lavender" bindtap="openHandwriting" aria-role="button">
+      <view class="media-action tone-orange" bindtap="openHandwriting" aria-role="button">
         <view class="ma-icon"><image src="/assets/icons/pen.png" mode="aspectFit" /></view>
         <text>{{tr.editor.addHandwriting}}</text>
       </view>

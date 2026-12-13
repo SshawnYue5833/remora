@@ -136,7 +136,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 24rpx;
-  background: #F7F2E9;
+  background: #E4EAF1;
   border: 1rpx solid var(--line);
   margin-bottom: 12rpx;
 }
@@ -168,7 +168,7 @@
   width: 42rpx;
   height: 42rpx;
   border-radius: 12rpx;
-  background: rgba(255, 253, 248, 0.94);
+  background: rgba(255, 255, 248, 0.94);
   border: 1rpx solid var(--line);
   display: flex;
   align-items: center;
@@ -222,7 +222,7 @@
   background: #FFFFFF;
   border: 1rpx solid var(--line);
   border-radius: 26rpx;
-  box-shadow: 0 4rpx 14rpx rgba(41, 43, 54, 0.04);
+  box-shadow: 0 4rpx 14rpx rgba(11, 44, 80, 0.04);
 }
 .audio-row {
   display: flex;
@@ -280,7 +280,7 @@
   border-radius: 30rpx;
   background: var(--lavender-soft);
   border: 1rpx solid var(--lavender-line);
-  box-shadow: 0 8rpx 24rpx rgba(109, 79, 153, 0.07);
+  box-shadow: 0 8rpx 24rpx rgba(11, 44, 80, 0.07);
 }
 
 .ai-head {

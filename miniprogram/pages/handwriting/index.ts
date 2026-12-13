@@ -5,7 +5,7 @@ import { confirmDanger, toastKey } from '../../src/utils/ui'
 interface Point { x: number; y: number }
 interface Stroke { color: string; points: Point[] }
 
-const COLORS = ['#292B36', '#C95677', '#2F839B', '#4F7F3B', '#6D4F99']
+const COLORS = ['#0B2C50', '#F88838', '#4A9FF5', '#B8860B', '#9C4A12']
 
 Page({
   data: {
@@ -114,10 +114,10 @@ Page({
     const ctx = this.ctx
     const w = this._w || 300
     const h = this._h || 400
-    ctx.setFillStyle('#FFFDF8')
+    ctx.setFillStyle('#FFFFFF')
     ctx.fillRect(0, 0, w, h)
 
-    ctx.setStrokeStyle('#E7EEF1')
+    ctx.setStrokeStyle('#DCE5EF')
     ctx.setLineWidth(1)
     for (let y = 52; y < h; y += 44) {
       ctx.beginPath()
@@ -126,7 +126,7 @@ Page({
       ctx.stroke()
     }
     if (w > 300) {
-      ctx.setStrokeStyle('#F3D9E0')
+      ctx.setStrokeStyle('#F5C9A7')
       ctx.beginPath()
       ctx.moveTo(46, 0)
       ctx.lineTo(46, h)

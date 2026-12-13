@@ -117,7 +117,7 @@ Page({
       content: this.data.userName,
       confirmText: tr.profile.saveName,
       cancelText: tr.common.cancel,
-      confirmColor: '#B94C6B',
+      confirmColor: '#9C4A12',
       success: (res: any) => {
         if (!res.confirm) return
         const next = String(res.content || '').trim()

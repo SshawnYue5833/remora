@@ -4,7 +4,7 @@
 
 .comp-intro {
   padding: 22rpx;
-  background: linear-gradient(180deg, #FFFFFF, #FCF8FF);
+  background: linear-gradient(180deg, #FFFFFF, #E8F4FF);
   border-color: var(--lavender-line);
 }
 
@@ -130,11 +130,11 @@
   background: #FFFFFF;
   border: 1rpx solid var(--line);
   border-bottom-left-radius: 8rpx;
-  box-shadow: 0 3rpx 10rpx rgba(41, 43, 54, 0.03);
+  box-shadow: 0 3rpx 10rpx rgba(11, 44, 80, 0.03);
 }
 .user-bubble {
-  background: var(--rose-soft);
-  border: 1rpx solid var(--rose-line);
+  background: var(--yellow-soft);
+  border: 1rpx solid var(--yellow-line);
   border-bottom-right-radius: 8rpx;
 }
 
@@ -203,9 +203,9 @@
   display: flex;
   align-items: center;
   padding: 14rpx 24rpx calc(14rpx + env(safe-area-inset-bottom));
-  background: rgba(255, 253, 248, 0.98);
+  background: rgba(255, 255, 248, 0.98);
   border-top: 1rpx solid var(--line);
-  box-shadow: 0 -6rpx 22rpx rgba(41, 43, 54, 0.04);
+  box-shadow: 0 -6rpx 22rpx rgba(11, 44, 80, 0.04);
 }
 
 .chat-input-wrap {

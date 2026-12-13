@@ -15,10 +15,10 @@
   ],
   "window": {
     "backgroundTextStyle": "dark",
-    "navigationBarBackgroundColor": "#FFFDF8",
+    "navigationBarBackgroundColor": "#FFFFFF",
     "navigationBarTitleText": "Remora",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#FFFDF8"
+    "backgroundColor": "#FFFFFF"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json",

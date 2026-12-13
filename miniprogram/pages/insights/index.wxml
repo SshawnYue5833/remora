@@ -19,12 +19,12 @@
 
   <block wx:else>
     <view class="stat-grid">
-      <view class="stat-card tone-rose">
+      <view class="stat-card tone-yellow">
         <view class="stat-ic"><image src="/assets/icons/notebook.png" mode="aspectFit" /></view>
         <text class="stat-value">{{weekEntryCount}}</text>
         <text class="stat-label">{{tr.insights.weekActivity}}</text>
       </view>
-      <view class="stat-card tone-green">
+      <view class="stat-card tone-orange">
         <view class="stat-ic"><image src="/assets/icons/calendar.png" mode="aspectFit" /></view>
         <text class="stat-value">{{monthDays}}</text>
         <text class="stat-label">{{tr.insights.daysWritten}}</text>
@@ -34,7 +34,7 @@
         <text class="stat-value">{{monthPhotos}}</text>
         <text class="stat-label">{{tr.insights.photosKept}}</text>
       </view>
-      <view class="stat-card tone-lavender">
+      <view class="stat-card tone-orange">
         <view class="stat-ic"><image src="/assets/icons/heart-filled.png" mode="aspectFit" /></view>
         <text class="stat-value">{{monthFavorites}}</text>
         <text class="stat-label">{{tr.insights.favorites}}</text>

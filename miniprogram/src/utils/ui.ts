@@ -23,8 +23,8 @@ export function modal(options: {
       showCancel: options.showCancel !== false,
       confirmText: options.confirmText || t('common.confirm'),
       cancelText: options.cancelText || t('common.cancel'),
-      confirmColor: options.danger ? '#B94C6B' : '#8C7510',
-      cancelColor: '#777783',
+      confirmColor: options.danger ? '#9C4A12' : '#0B2C50',
+      cancelColor: '#5A6B82',
       success: (res: any) => resolve(!!res.confirm),
       fail: () => resolve(false),
     })

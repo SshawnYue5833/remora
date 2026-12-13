@@ -43,7 +43,7 @@
   border-radius: 26rpx;
   background: #FFFFFF;
   border: 1rpx solid var(--line);
-  box-shadow: 0 4rpx 14rpx rgba(41, 43, 54, 0.04);
+  box-shadow: 0 4rpx 14rpx rgba(11, 44, 80, 0.04);
 }
 
 .recycle-main {

@@ -122,7 +122,7 @@
             <image src="/assets/icons/heart.png" mode="aspectFit" />
             <text>{{tr.search.favoritesOnly}}</text>
           </view>
-          <switch checked="{{draftFavoriteOnly}}" color="#F28BA8" bindchange="onDraftFavorite" />
+          <switch checked="{{draftFavoriteOnly}}" color="#F88838" bindchange="onDraftFavorite" />
         </view>
       </scroll-view>
 

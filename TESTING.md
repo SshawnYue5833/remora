@@ -209,13 +209,15 @@ Chinese UI, final tab roots.
 
 Confirmed:
 
-- warm cream paper + white cards;
-- consistent pastel semantic palette;
-- ribbons, marker highlights, sticky notes and hand-drawn illustrations;
-- compact pastel nav with safe area and no native home/back artifact on roots;
-- **Icons8 Windows 11 Outline** utility icons (59 local PNGs) sized correctly at
-  20–52rpx, with ink idle state and rose/green/orange/lavender active tabs;
-- the nine custom mood faces remain the dedicated expressive family;
+- light white paper + white cards with navy ink;
+- consistent three-colour GTD palette (bright yellow, orange, blue);
+- solid section labels, marker highlights, sticky notes and illustrations;
+- compact paper nav with safe area and no native home/back artifact on roots;
+- **Icons8 Windows 11 Outline** utility icons plus **Iconsax Linear** bottom-tab
+  icons (local PNGs) sized correctly at 20–52rpx, with navy idle state and
+  yellow/orange/blue active tabs;
+- the nine mood faces are monochrome line emoji in the supplied reference style;
+  soft-tinted tiles/deep labels carry the mood colour;
 - readable English/Chinese wrapping on the simulator viewport;
 - no emoji interface icons;
 - no dark navy dashboard theme.
@@ -229,12 +231,42 @@ Confirmed:
 - A 15-page simulator tour (home, editor, profile, wellbeing, insights, detail,
   video detail, search, recycle, companion, handwriting, welcome, privacy)
   completed with **no runtime console errors**.
-- Source list and attribution:
-  `design/icons8/ATTRIBUTION.md`; visible credit in Profile → About.
-- Screenshots: `design/icons8-final-ui/`; icon sheet:
-  `design/icons8-final.png`.
+- Source lists and attribution:
+  `design/icons8/ATTRIBUTION.md` (utility) and
+  `design/iconsax/ATTRIBUTION.md` (nav); visible credits in Profile → About.
+- Bottom tabs use Iconsax Linear `book-saved`, `heart`, `chart`, `profile`
+  (MIT), rendered locally in ink/accent states.
+- Mood faces: nine monochrome line emoji were redrawn locally from the supplied
+  expression reference (no stock image copied) and regenerated via
+  `npm run assets`; Pastel tiles/labels still carry mood colour.
+- Screenshots: `design/theme-v2/` (current GTD theme);
+  icon sheet: `design/icons8-final.png`.
 
-Evidence: `design/icons8-final-ui/`, `design/icons8-final.png`,
+### GTD theme verification (2026-12-13)
+
+- Palette from the supplied GTD infographic, finalised per the user's direction
+  to **light white `#FFFFFF` + yellow/orange/blue only**: navy `#0B2C50`, yellow
+  `#FFD020`, orange `#F88838`, blue `#4A9FF5`, pale blue `#C8E8FF`, muted
+  `#5A6B82`. Green and red-orange accents were folded into blue and orange.
+- Applied globally: page/card surfaces, ink/muted/line tokens, solid section
+  labels, yellow primary buttons/markers, active tab tints, calendar selection,
+  inputs, media chips, AI reflection card, initials/credits.
+- Page backdrops are flat bright white (all radial washes removed); the masthead
+  and day-section header use 1rpx `#E4EAF1` hairline borders in the supplied
+  reference style.
+- Brand header rebuilt as a single local PNG: brush-lettered “Remora” with white
+  edge and yellow swipe (Caveat Brush, OFL). The fish mark and sparkle were
+  removed from the header per the final direction. No runtime font request;
+  `scripts/build-wordmark.cjs` reproduces the PNG.
+- Utility icons and mood faces recoloured navy; Iconsax nav icons rebuilt in
+  the new idle/accent colours; welcome/empty-state illustrations recoloured.
+- A 13-screen simulator tour (`home`, `calendar-expanded`, `wellbeing`,
+  `insights`, `profile`, `profile-bottom`, `editor-top`, `editor-tools`,
+  `detail`, `search`, `recycle`, `welcome`, `privacy`) completed with no
+  runtime console errors. Screenshots: `design/theme-v2/`.
+- The existing user-created page was preserved; no reset was run.
+
+Evidence: `design/theme-v2/`, `design/icons8-final.png`,
 `design/icons8/ATTRIBUTION.md`, and earlier flow evidence in `design/e2e/`.
 
 ## 6. Not tested / requires a real device

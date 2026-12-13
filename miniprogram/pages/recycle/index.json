@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Remora",
+  "usingComponents": {
+    "empty-state": "/components/empty-state/index"
+  }
+}

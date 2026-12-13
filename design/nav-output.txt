@@ -1,0 +1,18 @@
+PASS bottom nav exists on pages/diary/index
+PASS bottom nav handler is reachable for wellbeing
+PASS bottom nav opens wellbeing
+PASS tab wellbeing is a root page (no back arrow)
+PASS bottom nav exists on pages/wellbeing/index
+PASS bottom nav handler is reachable for insights
+PASS bottom nav opens insights
+PASS tab insights is a root page (no back arrow)
+PASS bottom nav exists on pages/insights/index
+PASS bottom nav handler is reachable for profile
+PASS bottom nav opens profile
+PASS tab profile is a root page (no back arrow)
+PASS bottom nav exists on pages/profile/index
+PASS bottom nav handler is reachable for diary
+PASS bottom nav opens diary
+PASS tab diary is a root page (no back arrow)
+
+Nav: 0 failed

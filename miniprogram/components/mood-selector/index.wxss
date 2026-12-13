@@ -1,0 +1,63 @@
+.mood-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.mood-cell {
+  width: 31.6%;
+  height: 148rpx;
+  margin-bottom: 14rpx;
+  border-radius: 26rpx;
+  background: #FFFFFF;
+  border: 1rpx solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: background 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.mood-cell:active {
+  transform: scale(0.96);
+}
+
+.mood-cell.selected {
+  background: var(--tone-soft);
+  border: 2rpx solid var(--tone);
+  box-shadow: inset 0 0 0 2rpx rgba(255, 255, 255, 0.55);
+  animation: moodPop 200ms ease;
+}
+
+.mood-icon {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.mood-label {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.mood-cell.selected .mood-label {
+  color: var(--tone-deep);
+  font-weight: 700;
+}
+
+@keyframes moodPop {
+  0% { transform: scale(0.95); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.tone-yellow { --tone: #F5D65E; --tone-soft: #FEF8DC; --tone-deep: #8C7510; }
+.tone-orange { --tone: #F4A64A; --tone-soft: #FDF0DF; --tone-deep: #A96114; }
+.tone-teal { --tone: #65C8BE; --tone-soft: #E3F6F3; --tone-deep: #267D74; }
+.tone-rose { --tone: #F28BA8; --tone-soft: #FDE7EC; --tone-deep: #B94C6B; }
+.tone-blue { --tone: #78CBE2; --tone-soft: #E6F6FB; --tone-deep: #2F839B; }
+.tone-lavender { --tone: #A98BD2; --tone-soft: #F2EBFA; --tone-deep: #6D4F99; }
+.tone-peach { --tone: #F3B37C; --tone-soft: #FDEBDB; --tone-deep: #A65C1E; }
+.tone-sky { --tone: #6FA9D8; --tone-soft: #E5F0FA; --tone-deep: #356C99; }
+.tone-blush { --tone: #E58BA8; --tone-soft: #FAE3EA; --tone-deep: #A94A68; }

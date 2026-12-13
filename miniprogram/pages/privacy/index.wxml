@@ -1,0 +1,56 @@
+<view class="subscreen privacy-screen">
+  <view class="privacy-hero">
+    <view class="hero-lock">
+      <image src="/assets/icons/lock.png" mode="aspectFit" />
+    </view>
+    <view class="hero-main">
+      <view class="hero-title-row">
+        <text class="hero-title">{{tr.privacy.title}}</text>
+        <view class="local-badge">{{tr.privacy.localOnly}}</view>
+      </view>
+      <text class="hero-intro">{{tr.privacy.intro}}</text>
+    </view>
+  </view>
+
+  <view class="privacy-list">
+    <view wx:for="{{sections}}" wx:key="key" class="privacy-card tone-{{item.tone}}">
+      <view class="p-head">
+        <view class="p-icon">
+          <image src="{{item.icon}}" mode="aspectFit" />
+        </view>
+        <text class="p-title">{{item.title}}</text>
+      </view>
+      <text class="p-body">{{item.body}}</text>
+      <button
+        wx:if="{{item.key === 'permission'}}"
+        class="btn btn-secondary btn-sm perm-btn"
+        bindtap="openSettings"
+      >
+        <image class="perm-icon" src="/assets/icons/lock.png" mode="aspectFit" />
+        <text>{{tr.privacy.openSettings}}</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="storage-card paper-card">
+    <view class="p-head">
+      <view class="p-icon tone-blue">
+        <image src="/assets/icons/storage.png" mode="aspectFit" />
+      </view>
+      <text class="p-title">{{tr.privacy.storageTitle}}</text>
+    </view>
+    <view class="storage-row">
+      <text class="s-label">{{tr.privacy.mediaUsage}}</text>
+      <text class="s-value">{{mediaLabel}}</text>
+    </view>
+    <view class="storage-row">
+      <text class="s-label">{{tr.privacy.metadataUsage}}</text>
+      <text class="s-value">{{metaLabel}}</text>
+    </view>
+  </view>
+
+  <view class="privacy-note">
+    <image src="/assets/icons/lock.png" mode="aspectFit" />
+    <text>{{tr.privacy.localNote}}</text>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+PASS app restarts on the diary home
+PASS manual Chinese language survives restart
+PASS restarted UI is in Simplified Chinese
+PASS restart returns the diary to today
+PASS today still shows its three seeded pages
+PASS all demo pages survive restart
+PASS mood history survives restart
+PASS mock session and user persist across restart
+PASS diary content language is unchanged by the UI language
+PASS local voice note reference is still valid after restart
+PASS home labels are localized after restart
+captured restart-zh-home.png
+PASS language can be switched back after restart
+PASS home updates to English after switching
+PASS no runtime errors during restart verification
+
+Persistence: 0 failed

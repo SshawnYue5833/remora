@@ -1,0 +1,176 @@
+<view class="screen">
+  <view class="ins-head">
+    <view class="kick-ribbon tone-orange">
+      <image src="/assets/icons/calendar.png" mode="aspectFit" />
+      <text>{{monthLabelValue}}</text>
+    </view>
+    <text class="ins-title marker-orange">{{tr.nav.insights}}</text>
+    <text class="ins-sub">{{tr.insights.subtitle}}</text>
+  </view>
+
+  <empty-state
+    wx:if="{{!hasEntries}}"
+    title="{{tr.insights.emptyTitle || ''}}"
+    body="{{tr.insights.emptyBody || ''}}"
+    action-label="{{tr.insights.writeFirst || ''}}"
+    tone="blue"
+    bind:action="writeFirst"
+  />
+
+  <block wx:else>
+    <view class="stat-grid">
+      <view class="stat-card tone-rose">
+        <view class="stat-ic"><image src="/assets/icons/notebook.png" mode="aspectFit" /></view>
+        <text class="stat-value">{{weekEntryCount}}</text>
+        <text class="stat-label">{{tr.insights.weekActivity}}</text>
+      </view>
+      <view class="stat-card tone-green">
+        <view class="stat-ic"><image src="/assets/icons/calendar.png" mode="aspectFit" /></view>
+        <text class="stat-value">{{monthDays}}</text>
+        <text class="stat-label">{{tr.insights.daysWritten}}</text>
+      </view>
+      <view class="stat-card tone-blue">
+        <view class="stat-ic"><image src="/assets/icons/camera.png" mode="aspectFit" /></view>
+        <text class="stat-value">{{monthPhotos}}</text>
+        <text class="stat-label">{{tr.insights.photosKept}}</text>
+      </view>
+      <view class="stat-card tone-lavender">
+        <view class="stat-ic"><image src="/assets/icons/heart-filled.png" mode="aspectFit" /></view>
+        <text class="stat-value">{{monthFavorites}}</text>
+        <text class="stat-label">{{tr.insights.favorites}}</text>
+      </view>
+    </view>
+
+    <view class="chart-card paper-card">
+      <view class="chart-head">
+        <view class="ribbon tone-orange">{{tr.insights.weekActivity}}</view>
+        <text class="chart-note">{{weekEntriesLabel}}</text>
+      </view>
+      <view class="week-chart">
+        <view wx:for="{{weekBars}}" wx:key="key" class="bar-col">
+          <text class="bar-count">{{item.count || ''}}</text>
+          <view class="bar-track">
+            <view class="bar-fill tone-{{item.tone}}" style="height: {{item.height}}%"></view>
+          </view>
+          <text class="bar-dow {{item.today ? 'today' : ''}}">{{item.dow}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="mood-card paper-card">
+      <view class="chart-head">
+        <view class="ribbon tone-lavender">{{tr.insights.moodTrend}}</view>
+      </view>
+      <view wx:if="{{dominant}}" class="mood-summary">
+        <view class="dom-avatar tone-{{dominantTone}}">
+          <image src="{{dominantIcon}}" mode="aspectFit" />
+        </view>
+        <view class="dom-main">
+          <text class="dom-label">{{dominantLabel}}</text>
+          <text class="dom-sub">{{tr.insights.mostFelt}}</text>
+        </view>
+      </view>
+      <view wx:if="{{moodChips.length}}" class="mood-chips">
+        <view wx:for="{{moodChips}}" wx:key="id" class="mood-chip tone-{{item.tone}}">
+          <image src="{{item.icon}}" mode="aspectFit" />
+          <text>{{item.label}}</text>
+          <text class="mood-count">{{item.count}}</text>
+        </view>
+      </view>
+      <text wx:else class="hint-line">{{tr.insights.weeklyMoodFallback}}</text>
+    </view>
+
+    <view class="topics-card paper-card">
+      <view class="chart-head">
+        <view class="ribbon tone-green">{{tr.insights.topTopics}}</view>
+      </view>
+      <view wx:if="{{topics.length}}" class="topic-list">
+        <view wx:for="{{topics}}" wx:key="tag" class="topic-row">
+          <text class="topic-tag">#{{item.tag}}</text>
+          <view class="topic-track">
+            <view class="topic-fill" style="width: {{item.percent}}%"></view>
+          </view>
+          <text class="topic-count">{{item.count}}</text>
+        </view>
+      </view>
+      <text wx:else class="hint-line">{{tr.insights.noTopics}}</text>
+    </view>
+
+    <view class="section-head">
+      <view class="ribbon tone-yellow">{{tr.insights.onThisDay}}</view>
+    </view>
+    <view wx:if="{{onThisDayList.length}}" class="mem-list">
+      <view
+        wx:for="{{onThisDayList}}"
+        wx:key="id"
+        class="mem-row"
+        data-id="{{item.id}}"
+        bindtap="openEntry"
+        aria-role="button"
+      >
+        <image wx:if="{{item.icon}}" class="mem-mood" src="{{item.icon}}" mode="aspectFit" />
+        <view class="mem-main">
+          <text class="mem-title">{{item.title}}</text>
+          <text class="mem-meta">{{item.dateLabel}}<text wx:if="{{item.moodLabel}}"> · {{item.moodLabel}}</text></text>
+        </view>
+        <image class="chev" src="/assets/icons/chevron-right.png" mode="aspectFit" />
+      </view>
+    </view>
+    <text wx:else class="hint-card">{{tr.insights.noOnThisDay}}</text>
+
+    <view class="recap-card">
+      <view class="recap-tape"></view>
+      <view class="chart-head">
+        <view class="ribbon tone-rose">{{tr.insights.recapTitle}}</view>
+        <text class="chart-note">{{monthLabelValue}}</text>
+      </view>
+      <view class="recap-stats">
+        <view class="recap-stat">
+          <text class="recap-value">{{monthEntries}}</text>
+          <text class="recap-label">{{tr.insights.entriesShort}}</text>
+        </view>
+        <view class="recap-stat">
+          <text class="recap-value">{{monthPhotos}}</text>
+          <text class="recap-label">{{tr.insights.photosShort}}</text>
+        </view>
+        <view class="recap-stat">
+          <text class="recap-value">{{monthFavorites}}</text>
+          <text class="recap-label">{{tr.insights.favoritesShort}}</text>
+        </view>
+      </view>
+      <view wx:if="{{dominant}}" class="recap-mood">
+        <image src="{{dominantIcon}}" mode="aspectFit" />
+        <text class="recap-mood-label">{{dominantLabel}}</text>
+        <text class="recap-mood-sub">{{tr.insights.mostFelt}}</text>
+      </view>
+    </view>
+
+    <block wx:if="{{favorites.length}}">
+      <view class="section-head">
+        <view class="ribbon tone-blush">{{tr.insights.favoriteMemories}}</view>
+      </view>
+      <view class="fav-list">
+        <view
+          wx:for="{{favorites}}"
+          wx:key="id"
+          class="fav-row"
+          data-id="{{item.id}}"
+          bindtap="openEntry"
+          aria-role="button"
+        >
+          <image wx:if="{{item.thumb}}" class="fav-thumb" src="{{item.thumb}}" mode="aspectFill" lazy-load />
+          <view wx:else class="fav-thumb-fallback">
+            <image src="/assets/icons/heart-filled.png" mode="aspectFit" />
+          </view>
+          <view class="fav-main">
+            <text class="fav-title">{{item.title}}</text>
+            <text class="fav-date">{{item.dateLabel}}</text>
+          </view>
+          <image class="chev" src="/assets/icons/chevron-right.png" mode="aspectFit" />
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <bottom-nav id="bottomNav" current="insights" tr="{{tr}}" />
+</view>

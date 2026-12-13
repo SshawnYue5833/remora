@@ -1,0 +1,7 @@
+node_modules/
+.test-build/
+project.private.config.json
+design/.render/
+design/desktop*.png
+design/mood-probe.png
+*.log

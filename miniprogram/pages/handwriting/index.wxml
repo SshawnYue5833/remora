@@ -1,0 +1,54 @@
+<view class="subscreen hand-screen">
+  <view class="hand-head">
+    <text class="hand-title">{{tr.editor.handwritingTitle}}</text>
+    <text class="hand-hint">{{tr.editor.handwriting.hint}}</text>
+  </view>
+
+  <view class="hand-toolbar">
+    <view class="swatches">
+      <view
+        wx:for="{{colors}}"
+        wx:key="*this"
+        class="swatch {{selectedColor === item ? 'on' : ''}}"
+        style="background: {{item}};"
+        data-color="{{item}}"
+        bindtap="pickColor"
+      ></view>
+    </view>
+    <view class="tools">
+      <view class="tool {{!hasInk ? 'disabled' : ''}}" bindtap="undo" aria-role="button">
+        <image src="/assets/icons/restore.png" mode="aspectFit" />
+        <text>{{tr.editor.handwriting.undo}}</text>
+      </view>
+      <view class="tool {{!hasInk ? 'disabled' : ''}}" bindtap="clear" aria-role="button">
+        <image src="/assets/icons/trash.png" mode="aspectFit" />
+        <text>{{tr.editor.handwriting.clear}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="canvas-card">
+    <canvas
+      id="pad"
+      canvas-id="pad"
+      class="pad"
+      disable-scroll="{{true}}"
+      catchtouchstart="onStart"
+      catchtouchmove="onMove"
+      catchtouchend="onEnd"
+      catchtouchcancel="onEnd"
+    ></canvas>
+  </view>
+
+  <view class="hand-tip">
+    <image src="/assets/icons/lock.png" mode="aspectFit" />
+    <text>{{tr.privacy.localNote}}</text>
+  </view>
+
+  <view class="hand-save-bar">
+    <button class="btn btn-primary hand-save {{!hasInk ? 'is-disabled' : ''}}" bindtap="save">
+      <image class="save-icon" src="/assets/icons/check.png" mode="aspectFit" />
+      <text>{{tr.editor.handwriting.save}}</text>
+    </button>
+  </view>
+</view>

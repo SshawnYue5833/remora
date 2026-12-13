@@ -1,0 +1,45 @@
+<view class="welcome-screen">
+  <view class="w-brand">
+    <view class="wordmark">
+      <text class="wm-r">R</text><text class="wm-e">e</text><text class="wm-m">m</text><text class="wm-o">o</text><text class="wm-r2">r</text><text class="wm-a">a</text>
+    </view>
+    <image class="w-fish" src="/assets/icons/fish.png" mode="aspectFit" />
+  </view>
+
+  <image class="w-art" src="/assets/illustrations/empty-notebook.png" mode="aspectFit" />
+
+  <text class="w-title">{{tr.welcome.title}}</text>
+  <text class="w-sub">{{tr.welcome.subtitle}}</text>
+
+  <view class="w-points">
+    <view class="w-point tone-rose">
+      <view class="w-ic"><image src="/assets/icons/camera.png" mode="aspectFit" /></view>
+      <text>{{tr.welcome.pointOne}}</text>
+    </view>
+    <view class="w-point tone-green">
+      <view class="w-ic"><image src="/assets/icons/heartleaf.png" mode="aspectFit" /></view>
+      <text>{{tr.welcome.pointTwo}}</text>
+    </view>
+    <view class="w-point tone-blue">
+      <view class="w-ic"><image src="/assets/icons/lock.png" mode="aspectFit" /></view>
+      <text>{{tr.welcome.pointThree}}</text>
+    </view>
+  </view>
+
+  <button class="btn btn-primary w-enter" bindtap="enter">
+    <image class="w-enter-icon" src="/assets/icons/pen.png" mode="aspectFit" />
+    <text>{{tr.welcome.enter}}</text>
+  </button>
+
+  <text class="w-foot">{{tr.welcome.footnote}}</text>
+
+  <view class="w-langs">
+    <view class="w-lang {{lang === 'zh-CN' ? 'on' : ''}}" data-lang="zh-CN" bindtap="setLang">
+      {{tr.languages.zhCN}}
+    </view>
+    <text class="w-sep">·</text>
+    <view class="w-lang {{lang === 'en' ? 'on' : ''}}" data-lang="en" bindtap="setLang">
+      {{tr.languages.en}}
+    </view>
+  </view>
+</view>

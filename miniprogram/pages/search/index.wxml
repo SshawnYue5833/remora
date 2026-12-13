@@ -1,0 +1,135 @@
+<view class="subscreen search-screen">
+  <view class="search-head">
+    <view class="search-bar">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit" />
+      <input
+        class="search-input"
+        value="{{query}}"
+        placeholder="{{tr.search.placeholder}}"
+        bindinput="onQuery"
+        confirm-type="search"
+        maxlength="80"
+      />
+      <view wx:if="{{query}}" class="clear-btn" catchtap="clearQuery" aria-role="button">×</view>
+    </view>
+    <view class="filter-btn {{filterCount ? 'on' : ''}}" bindtap="openSheet" aria-role="button" aria-label="{{tr.search.filters}}">
+      <image src="/assets/icons/filter.png" mode="aspectFit" />
+      <view wx:if="{{filterCount}}" class="filter-count">{{filterCount}}</view>
+    </view>
+  </view>
+
+  <view class="search-note">
+    <image src="/assets/icons/lock.png" mode="aspectFit" />
+    <text>{{tr.search.hint}}</text>
+  </view>
+
+  <view wx:if="{{filterCount}}" class="filter-summary">
+    <text class="summary-text">{{filterSummary}}</text>
+    <view class="reset-link" bindtap="resetAll">{{tr.search.resetFilters}}</view>
+  </view>
+
+  <view class="result-head">
+    <text class="result-label">{{tr.search.results}}</text>
+    <text class="result-count">{{resultLabel}}</text>
+  </view>
+
+  <view wx:if="{{results.length}}" class="result-list">
+    <diary-card
+      wx:for="{{results}}"
+      wx:key="id"
+      entry="{{item}}"
+      tr="{{tr}}"
+      bind:open="openEntry"
+    />
+  </view>
+  <empty-state
+    wx:else
+    title="{{tr.search.noResultsTitle || ''}}"
+    body="{{tr.search.noResultsBody || ''}}"
+    action-label="{{tr.search.resetFilters || ''}}"
+    tone="blue"
+    bind:action="clearEmpty"
+  />
+
+  <view wx:if="{{sheetOpen}}" class="sheet-mask" bindtap="closeSheet" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-head">
+        <text class="sheet-title">{{tr.search.filters}}</text>
+        <view class="sheet-close" bindtap="closeSheet" aria-role="button" aria-label="{{tr.common.close}}">
+          <image src="/assets/icons/close.png" mode="aspectFit" />
+        </view>
+      </view>
+
+      <scroll-view scroll-y class="sheet-body">
+        <text class="field-label">{{tr.search.dateRange}}</text>
+        <view class="date-row">
+          <picker mode="date" value="{{draftFrom}}" bindchange="onDraftFrom">
+            <view class="date-pill {{draftFrom ? 'on' : ''}}">
+              <text class="date-cap">{{tr.search.from}}</text>
+              <text class="date-value">{{draftFrom || '—'}}</text>
+              <view wx:if="{{draftFrom}}" class="date-clear" catchtap="clearDraftFrom">×</view>
+            </view>
+          </picker>
+          <picker mode="date" value="{{draftTo}}" bindchange="onDraftTo">
+            <view class="date-pill {{draftTo ? 'on' : ''}}">
+              <text class="date-cap">{{tr.search.to}}</text>
+              <text class="date-value">{{draftTo || '—'}}</text>
+              <view wx:if="{{draftTo}}" class="date-clear" catchtap="clearDraftTo">×</view>
+            </view>
+          </picker>
+        </view>
+
+        <view class="divider dashed"></view>
+
+        <text class="field-label">{{tr.search.mood}}</text>
+        <view class="mood-filter-grid">
+          <view class="mood-filter all {{draftMood === '' ? 'on' : ''}}" data-id="" bindtap="pickDraftMood">
+            {{tr.search.allMoods}}
+          </view>
+          <view
+            wx:for="{{moodFilters}}"
+            wx:key="id"
+            class="mood-filter small tone-{{item.tone}} {{draftMood === item.id ? 'on' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="pickDraftMood"
+          >
+            <image src="{{item.icon}}" mode="aspectFit" />
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+
+        <view class="divider dashed"></view>
+
+        <text class="field-label">{{tr.search.mediaType}}</text>
+        <view class="media-filter-row">
+          <view class="media-filter {{draftMediaTypes.length === 0 ? 'on' : ''}}" bindtap="clearDraftMedia">
+            {{tr.search.mediaAny}}
+          </view>
+          <view
+            wx:for="{{mediaFilters}}"
+            wx:key="type"
+            class="media-filter {{item.on ? 'on' : ''}}"
+            data-type="{{item.type}}"
+            bindtap="toggleDraftMedia"
+          >
+            <image src="{{item.icon}}" mode="aspectFit" />
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+
+        <view class="fav-filter">
+          <view class="fav-filter-main">
+            <image src="/assets/icons/heart.png" mode="aspectFit" />
+            <text>{{tr.search.favoritesOnly}}</text>
+          </view>
+          <switch checked="{{draftFavoriteOnly}}" color="#F28BA8" bindchange="onDraftFavorite" />
+        </view>
+      </scroll-view>
+
+      <view class="sheet-actions">
+        <button class="btn btn-secondary sheet-reset" bindtap="resetDraft">{{tr.search.resetFilters}}</button>
+        <button class="btn btn-primary sheet-apply" bindtap="applyFilters">{{tr.search.applyFilters}}</button>
+      </view>
+    </view>
+  </view>
+</view>

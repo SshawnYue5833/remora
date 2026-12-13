@@ -1,0 +1,51 @@
+<view class="subscreen recycle-screen">
+  <view class="recycle-note">
+    <image src="/assets/icons/info.png" mode="aspectFit" />
+    <text>{{tr.recycle.note}}</text>
+  </view>
+
+  <view wx:if="{{items.length}}" class="recycle-head">
+    <text class="recycle-count">{{countLabel}}</text>
+  </view>
+
+  <view wx:if="{{items.length}}" class="recycle-list">
+    <view wx:for="{{items}}" wx:key="id" class="recycle-card">
+      <view class="recycle-main">
+        <image wx:if="{{item.thumb}}" class="recycle-thumb" src="{{item.thumb}}" mode="aspectFill" lazy-load />
+        <view wx:else class="recycle-thumb-fallback">
+          <image src="/assets/icons/trash.png" mode="aspectFit" />
+        </view>
+        <view class="recycle-info">
+          <text class="recycle-title">{{item.title}}</text>
+          <text wx:if="{{item.preview}}" class="recycle-preview">{{item.preview}}</text>
+          <view class="recycle-meta">
+            <text>{{item.deletedLabel}}</text>
+            <view wx:if="{{item.mediaCount}}" class="media-count">
+              <image src="/assets/icons/image.png" mode="aspectFit" />
+              <text>{{item.mediaCount}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="recycle-actions">
+        <button class="btn btn-secondary btn-sm act-btn" data-id="{{item.id}}" bindtap="restore">
+          <image class="act-icon" src="/assets/icons/restore.png" mode="aspectFit" />
+          <text>{{tr.recycle.restore}}</text>
+        </button>
+        <button class="btn btn-sm danger-btn act-btn" data-id="{{item.id}}" bindtap="deleteForever">
+          <image class="act-icon" src="/assets/icons/trash.png" mode="aspectFit" />
+          <text>{{tr.recycle.deleteForever}}</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <empty-state
+    wx:else
+    title="{{tr.recycle.emptyTitle || ''}}"
+    body="{{tr.recycle.emptyBody || ''}}"
+    action-label="{{tr.recycle.emptyAction || ''}}"
+    tone="blue"
+    bind:action="backToDiary"
+  />
+</view>

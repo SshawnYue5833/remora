@@ -1,0 +1,18 @@
+PASS mock source photo was written to temporary local storage
+PASS mock album photo is attached to the page
+PASS attached photo is stored as a local media item
+PASS photo is copied into persistent user data
+PASS persisted photo is still a valid JPEG
+PASS page with a photo saves locally
+PASS detail page renders the saved photo
+PASS permanent deletion removes the copied photo file
+NOTE Voice recording did not start in the simulator (microphone unavailable or permission denied).
+PASS recording failure is handled without a crash
+PASS recording fallback copy is localized
+PASS demo seed includes a video page
+PASS detail page renders the video player
+NOTE Video playback itself is a native component and was not exercised headlessly.
+PASS media test cleanup restores the demo seed
+PASS no runtime errors during media testing
+
+Media: 0 failed

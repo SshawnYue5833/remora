@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Remora",
+  "usingComponents": {
+    "mood-selector": "/components/mood-selector/index"
+  }
+}

@@ -1,0 +1,14 @@
+<view class="mood-grid">
+  <view
+    wx:for="{{moods}}"
+    wx:key="id"
+    class="mood-cell tone-{{item.tone}} {{value === item.id ? 'selected' : ''}}"
+    data-id="{{item.id}}"
+    bindtap="onPick"
+    aria-role="button"
+    aria-label="{{labels[item.id]}}"
+  >
+    <image class="mood-icon" src="{{item.icon}}" mode="aspectFit" />
+    <text class="mood-label">{{labels[item.id]}}</text>
+  </view>
+</view>

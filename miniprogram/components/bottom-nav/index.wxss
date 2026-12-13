@@ -1,0 +1,68 @@
+.nav-shell {
+  position: fixed;
+  left: 22rpx;
+  right: 22rpx;
+  bottom: calc(16rpx + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  padding: 10rpx;
+  background: #FFFFFF;
+  border: 1rpx solid var(--line);
+  border-radius: 38rpx;
+  box-shadow: 0 12rpx 32rpx rgba(41, 43, 54, 0.10);
+}
+
+.nav-item {
+  flex: 1;
+  min-width: 0;
+  min-height: 98rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28rpx;
+  transition: background 160ms ease;
+}
+
+.nav-item.active {
+  background: var(--tone-soft);
+}
+
+.nav-icon {
+  width: 46rpx;
+  height: 46rpx;
+  opacity: 0.62;
+}
+
+.nav-item.active .nav-icon {
+  opacity: 1;
+  animation: navPop 220ms ease;
+}
+
+.nav-label {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  line-height: 1.2;
+  color: var(--muted);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-item.active .nav-label {
+  color: var(--tone-deep);
+  font-weight: 700;
+}
+
+@keyframes navPop {
+  0% { transform: scale(0.92); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.tone-rose { --tone-soft: #FDE7EC; --tone-deep: #B94C6B; }
+.tone-green { --tone-soft: #EDF7E8; --tone-deep: #4F7F3B; }
+.tone-orange { --tone-soft: #FDF0DF; --tone-deep: #A96114; }
+.tone-lavender { --tone-soft: #F2EBFA; --tone-deep: #6D4F99; }

@@ -1,0 +1,19 @@
+{
+  "name": "remora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remora — native WeChat Mini Program multimedia diary",
+  "scripts": {
+    "assets": "node scripts/generate-assets.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "e2e": "node scripts/e2e.cjs",
+    "e2e:nav": "node scripts/nav-test.cjs",
+    "e2e:media": "node scripts/media-test.cjs",
+    "e2e:persistence": "node scripts/persistence.cjs",
+    "visual": "node scripts/final-visual.cjs"
+  },
+  "devDependencies": {
+    "miniprogram-automator": "^0.12.1",
+    "typescript": "^5.6.0"
+  }
+}

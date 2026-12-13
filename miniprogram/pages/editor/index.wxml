@@ -1,0 +1,231 @@
+<view class="subscreen editor-screen">
+  <view class="editor-meta">
+    <picker class="meta-picker" mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="meta-pill">
+        <image src="/assets/icons/calendar.png" mode="aspectFit" />
+        <text>{{dateLabel}}</text>
+      </view>
+    </picker>
+    <picker class="meta-picker" mode="time" value="{{time}}" bindchange="onTimeChange">
+      <view class="meta-pill">
+        <image src="/assets/icons/clock.png" mode="aspectFit" />
+        <text>{{timeDisplay}}</text>
+      </view>
+    </picker>
+    <view class="fav-toggle {{favorite ? 'on' : ''}}" bindtap="toggleFavorite" aria-role="button">
+      <image src="{{favorite ? '/assets/icons/heart-filled.png' : '/assets/icons/heart.png'}}" mode="aspectFit" />
+      <text>{{favorite ? tr.editor.favorited : tr.editor.favorite}}</text>
+    </view>
+  </view>
+
+  <view class="writing-card">
+    <view class="writing-head">
+      <text class="writing-label">{{tr.editor.bodyLabel}}</text>
+      <view class="writing-tab"></view>
+    </view>
+    <input
+      class="title-input"
+      value="{{title}}"
+      placeholder="{{tr.editor.titlePlaceholder}}"
+      bindinput="onTitle"
+      maxlength="60"
+      aria-label="{{tr.editor.titleLabel}}"
+    />
+    <view class="writing-rule"></view>
+    <textarea
+      class="ruled-textarea"
+      value="{{body}}"
+      placeholder="{{tr.editor.bodyPlaceholder}}"
+      bindinput="onBody"
+      maxlength="10000"
+      auto-height
+      show-confirm-bar="{{false}}"
+      cursor-spacing="48"
+      aria-label="{{tr.editor.bodyLabel}}"
+    />
+  </view>
+
+  <view class="section-head">
+    <view class="ribbon tone-rose">{{tr.editor.moodLabel}}</view>
+    <text wx:if="{{moodId}}" class="clear-link" catchtap="clearMood">{{tr.moods.clear}}</text>
+  </view>
+  <view class="mood-card">
+    <mood-selector id="moodPicker" value="{{moodId}}" labels="{{moodLabels}}" bind:change="onMoodChange" />
+    <view wx:if="{{moodId}}" class="intensity-block">
+      <view class="intensity-top">
+        <text class="intensity-label">{{tr.moods.intensity}}</text>
+        <text class="intensity-value">{{intensityLabel}}</text>
+      </view>
+      <slider
+        min="1"
+        max="5"
+        step="1"
+        value="{{moodIntensity}}"
+        activeColor="#F28BA8"
+        backgroundColor="#F1ECE5"
+        block-size="24"
+        bindchange="onIntensity"
+      />
+      <view class="intensity-ends">
+        <text>{{tr.moods.intensityLow}}</text>
+        <text>{{tr.moods.intensityHigh}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="ribbon tone-blue">{{tr.editor.moments}}</view>
+    <text wx:if="{{media.length}}" class="section-count">{{media.length}}</text>
+  </view>
+  <view class="media-card">
+    <view class="media-actions">
+      <view class="media-action tone-rose" bindtap="addPhotos" aria-role="button">
+        <view class="ma-icon"><image src="/assets/icons/camera.png" mode="aspectFit" /></view>
+        <text>{{tr.editor.addPhoto}}</text>
+      </view>
+      <view class="media-action tone-blue" bindtap="addVideo" aria-role="button">
+        <view class="ma-icon"><image src="/assets/icons/video.png" mode="aspectFit" /></view>
+        <text>{{tr.editor.addVideo}}</text>
+      </view>
+      <view class="media-action tone-teal" bindtap="startRecording" aria-role="button">
+        <view class="ma-icon"><image src="/assets/icons/mic.png" mode="aspectFit" /></view>
+        <text>{{tr.editor.recordVoice}}</text>
+      </view>
+      <view class="media-action tone-lavender" bindtap="openHandwriting" aria-role="button">
+        <view class="ma-icon"><image src="/assets/icons/pen.png" mode="aspectFit" /></view>
+        <text>{{tr.editor.addHandwriting}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{!media.length}}" class="media-hint">
+      <image class="media-hint-icon" src="/assets/icons/image.png" mode="aspectFit" />
+      <text>{{tr.editor.addMediaHint}}</text>
+    </view>
+
+    <view wx:if="{{media.length}}" class="media-grid">
+      <block wx:for="{{media}}" wx:key="id">
+        <view wx:if="{{item.type !== 'audio'}}" class="media-tile">
+          <image
+            wx:if="{{item.type === 'photo' || item.type === 'handwriting'}}"
+            class="media-img"
+            src="{{item.path}}"
+            mode="aspectFill"
+            data-index="{{index}}"
+            bindtap="previewMediaItem"
+            lazy-load
+          />
+          <block wx:elif="{{item.type === 'video'}}">
+            <image
+              wx:if="{{item.thumbPath}}"
+              class="media-img"
+              src="{{item.thumbPath}}"
+              mode="aspectFill"
+              data-index="{{index}}"
+              bindtap="playVideoItem"
+              lazy-load
+            />
+            <view wx:else class="video-fallback" data-index="{{index}}" bindtap="playVideoItem">
+              <image src="/assets/icons/video.png" mode="aspectFit" />
+            </view>
+            <view class="video-play" data-index="{{index}}" catchtap="playVideoItem">
+              <image src="/assets/icons/play-white.png" mode="aspectFit" />
+            </view>
+          </block>
+          <view wx:if="{{item.type === 'handwriting'}}" class="tile-tag">
+            <image src="/assets/icons/pen.png" mode="aspectFit" />
+          </view>
+          <view class="tile-remove" data-index="{{index}}" catchtap="removeMedia" aria-role="button">
+            <text class="tile-x">×</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{audioItems.length}}" class="audio-list">
+      <view wx:for="{{audioItems}}" wx:key="id" class="audio-row">
+        <view class="audio-play" data-index="{{item.index}}" catchtap="toggleAudio" aria-role="button">
+          <image
+            src="{{audioPlayingId === item.id ? '/assets/icons/pause.png' : '/assets/icons/play.png'}}"
+            mode="aspectFit"
+          />
+        </view>
+        <view class="audio-info">
+          <text class="audio-name">{{tr.editor.voiceNote}} · {{item.duration}}</text>
+          <text wx:if="{{item.transcript}}" class="audio-transcript">{{item.transcript}}</text>
+        </view>
+        <view
+          wx:if="{{!item.transcript}}"
+          class="mini-action"
+          data-index="{{item.index}}"
+          catchtap="transcribeAudio"
+        >{{tr.editor.transcribe}}</view>
+        <view class="audio-remove" data-index="{{item.index}}" catchtap="removeMedia" aria-role="button">
+          <image src="/assets/icons/close.png" mode="aspectFit" />
+        </view>
+      </view>
+      <view class="transcript-note">{{tr.editor.transcriptNote}}</view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="ribbon tone-yellow">{{tr.editor.tagsLabel}}</view>
+  </view>
+  <view class="details-card">
+    <view wx:if="{{tags.length}}" class="tag-list">
+      <view wx:for="{{tags}}" wx:key="*this" class="tag-chip">
+        <text>#{{item}}</text>
+        <view class="tag-x" data-tag="{{item}}" catchtap="removeTag">×</view>
+      </view>
+    </view>
+    <view class="input-wrap tag-input-wrap">
+      <input
+        value="{{tagInput}}"
+        placeholder="{{tr.editor.tagPlaceholder}}"
+        bindinput="onTagInput"
+        bindconfirm="addTag"
+        confirm-type="done"
+        maxlength="20"
+      />
+      <view class="tag-add" catchtap="addTag">{{tr.editor.addTag}}</view>
+    </view>
+    <view class="divider dashed"></view>
+    <text class="field-label">{{tr.editor.locationLabel}}</text>
+    <view class="input-wrap">
+      <image class="loc-icon" src="/assets/icons/location.png" mode="aspectFit" />
+      <input
+        value="{{location}}"
+        placeholder="{{tr.editor.locationPlaceholder}}"
+        bindinput="onLocation"
+        maxlength="80"
+      />
+    </view>
+  </view>
+
+  <view class="save-spacer"></view>
+
+  <view class="save-bar">
+    <view class="save-meta">
+      <image src="/assets/icons/lock.png" mode="aspectFit" />
+      <text>{{draftState || tr.editor.photoLimitNote}}</text>
+    </view>
+    <button class="btn btn-primary save-btn {{saving ? 'is-disabled' : ''}}" bindtap="saveEntry">
+      <text>{{saving ? tr.common.saving : tr.editor.saveEntry}}</text>
+    </button>
+  </view>
+
+  <view wx:if="{{recording}}" class="record-mask" catchtap="noop" catchtouchmove="noop">
+    <view class="record-card">
+      <view class="rec-pulse {{recordPaused ? 'paused' : ''}}"></view>
+      <text class="rec-title">{{tr.editor.recording}}</text>
+      <text class="rec-time">{{recordTime}}</text>
+      <text class="rec-hint">{{tr.editor.recordingHint}}</text>
+      <view class="rec-actions">
+        <view class="rec-btn ghost" catchtap="toggleRecordPause">
+          {{recordPaused ? tr.editor.recordResume : tr.editor.recordPause}}
+        </view>
+        <view class="rec-btn stop" catchtap="stopRecording">{{tr.editor.recordStop}}</view>
+      </view>
+      <view class="rec-cancel" catchtap="cancelRecording">{{tr.editor.recordCancel}}</view>
+    </view>
+  </view>
+</view>

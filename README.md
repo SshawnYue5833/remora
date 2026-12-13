@@ -1,0 +1,131 @@
+# Remora
+
+A local-first multimedia diary built as a native WeChat Mini Program.
+
+Remora is a warm, paper-inspired personal notebook: write a page, attach photos,
+video, a voice note or a handwritten sketch, note a mood, and come back to a
+gentle view of your own days. Everything — text, media, moods and AI-style
+reflections — is kept on the device.
+
+![Diary home](design/final/home-en.png)
+![Expanded calendar](design/final/calendar-expanded.png)
+![AI reflection](design/e2e/detail-with-ai.png)
+![Chinese interface](design/e2e/diary-zh.png)
+
+## Highlights
+
+- **Native WeChat Mini Program** — TypeScript, WXML, WXSS, no WebView app shell.
+- **Paper + pastel design** — cream paper, white cards, colour-coded ribbons,
+  marker highlights and hand-drawn illustrations inspired by the supplied
+  colour-coded notes reference.
+- **Four custom tabs** — Diary, Wellbeing, Insights, Profile, with a compact
+  floating paper navigation bar.
+- **Compact expandable calendar** — Monday-first week strip, swipe/arrow
+  navigation, month grid, entry dots and a Today shortcut.
+- **Multimedia, local only** — photos, video, voice and handwriting are copied
+  into persistent Mini Program storage (`wx.env.USER_DATA_PATH`).
+- **Mood and wellbeing** — nine hand-drawn SVG-derived mood icons, intensity,
+  check-ins, mood history, reflection prompts and a 4-4-4-4 breathing exercise.
+- **On-device demo AI** — manually triggered reflection, suggested mood,
+  themes, questions and a refined version; the original text is never replaced
+  without explicit confirmation.
+- **Search and recycle bin** — offline search across titles/text/tags/dates,
+  filters, 30-day soft deletion, restore and permanent deletion.
+- **Simplified Chinese + English** — first-launch detection, fallback to
+  Simplified Chinese, manual selection, immediate switching and persistence.
+  Japanese is intentionally absent.
+- **No uploads, no cloud, no network calls.**
+
+## Run it in WeChat Developer Tools
+
+1. Open WeChat Developer Tools (installed here at `D:\Programs\wechatDevTool`).
+2. Import/open the project folder `D:\Projects_Wechat\remora`.
+   `project.config.json` already points `miniprogramRoot` at `miniprogram/`.
+3. The project is configured with the developer's WeChat **test AppID**
+   `wx1acffb56e0850b81`. Use another test AppID if the project moves to a
+   different WeChat account. No AppSecret or backend is required.
+4. Base library: **3.18.2** (or a recent library that supports
+   `useCompilerPlugins: ["typescript"]`).
+5. Press **Compile**. There is no npm build step for the Mini Program itself.
+
+> The root-level `app.js`, `app.json`, `app.wxss`, `pages/`, `utils/` and
+> `sitemap.json` are DevTools quickstart leftovers outside `miniprogramRoot`.
+> Only `miniprogram/` is compiled and packaged.
+
+### Test tooling
+
+`package.json` is only for local tests and asset generation; it is not packaged
+into the Mini Program.
+
+```bash
+npm install
+npm test                 # TypeScript build + 98 logic assertions + static checks
+npm run e2e:nav          # custom tab roots / navigation (needs DevTools automation)
+npm run e2e:persistence  # manual language + data after restart
+npm run e2e:media        # local photo copy, cleanup, voice/video checks
+npm run e2e              # full UI flow (create, AI, edit, recycle, handwriting…)
+npm run visual           # calendar/FAB screenshots
+```
+
+Automation requires the project window to be open and automation enabled:
+
+```bash
+cd /d/Programs/wechatDevTool
+./cli.bat open --project "D:/Projects_Wechat/remora"
+./cli.bat auto --project "D:/Projects_Wechat/remora" --auto-port 9420 --trust-project
+```
+
+The scripts connect to `ws://127.0.0.1:9420`. See [TESTING.md](TESTING.md) for the
+full report and real-device caveats.
+
+### Regenerating artwork
+
+`npm run assets` regenerates the PNG icon set, mood icons, illustrations and
+demo photos/video from the local Chrome/Edge + ffmpeg installation. The
+generated assets are already committed in `miniprogram/assets/`.
+
+## Project structure
+
+```text
+miniprogram/
+  app.ts / app.json / app.wxss
+  assets/           icons, mood art, illustrations, demo media
+  components/       bottom-nav, calendar-panel, diary-card,
+                    mood-selector, empty-state
+  pages/            diary, editor, detail, wellbeing, companion,
+                    insights, profile, search, recycle, handwriting,
+                    privacy, welcome
+  src/
+    domain/         pure mood, statistics and view-model helpers
+    i18n/           zh-CN/en dictionaries, detection, translate
+    models/         data interfaces and mood/tone maps
+    services/       repositories, local media, mock AI, auth, seed
+    utils/          dates, audio, media pickers, UI helpers
+  typings/
+design/             screenshots and test evidence (not packaged)
+scripts/            asset generator, tests, DevTools E2E scripts
+tests/              pure logic and localization tests
+```
+
+## Data and privacy
+
+- Diary media is written to `${wx.env.USER_DATA_PATH}/remora-media/`.
+- The app never calls `wx.uploadFile`, `wx.cloud`, `wx.request` or any external
+  AI endpoint.
+- Clearing WeChat storage, deleting Mini Program files or changing phones can
+  remove diary content. There is no automatic backup in this version.
+- See [PRIVACY_AND_SECURITY.md](PRIVACY_AND_SECURITY.md) and
+  [LOCAL_STORAGE_DESIGN.md](LOCAL_STORAGE_DESIGN.md).
+
+## Known limitations
+
+- No cloud sync, backup, payments or real AI. Those rows are labelled as future
+  work.
+- Voice recording could not be verified in the simulator (the recorder either
+  failed to start or produced no audio file); it needs real-device verification.
+  Camera/album picker UI, video recording and full-screen native preview also
+  need a real device.
+- Demo media ships with the app as bundled local assets; user media is copied
+  into persistent local storage.
+- The native time picker itself follows the WeChat/system 24-hour UI even when
+  the English display uses a 12-hour label.

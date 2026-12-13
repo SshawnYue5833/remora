@@ -1,0 +1,202 @@
+<view wx:if="{{entry}}" class="subscreen detail-screen">
+  <view class="detail-top">
+    <view class="detail-when">
+      <text class="when-date">{{dateLabel}}</text>
+      <text class="when-time">{{timeLabel}}</text>
+    </view>
+    <view class="top-actions">
+      <view class="icon-btn" bindtap="toggleFavorite" aria-role="button" aria-label="{{tr.detail.favorite}}">
+        <image class="icon" src="{{entry.favorite ? '/assets/icons/heart-filled.png' : '/assets/icons/heart.png'}}" mode="aspectFit" />
+      </view>
+      <view class="icon-btn" bindtap="editEntry" aria-role="button" aria-label="{{tr.detail.edit}}">
+        <image class="icon" src="/assets/icons/pen.png" mode="aspectFit" />
+      </view>
+      <view class="icon-btn danger" bindtap="deleteEntry" aria-role="button" aria-label="{{tr.detail.delete}}">
+        <image class="icon" src="/assets/icons/trash.png" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-head">
+    <view class="head-chips">
+      <view wx:if="{{entry.moodId}}" class="chip tone-{{moodTone}}">
+        <image class="chip-mood" src="{{moodIcon}}" mode="aspectFit" />
+        <text>{{moodLabel}}</text>
+      </view>
+      <view wx:if="{{entry.ai}}" class="chip tone-lavender">
+        <image class="chip-ai" src="/assets/icons/sparkles.png" mode="aspectFit" />
+        <text>AI</text>
+      </view>
+    </view>
+
+    <text class="detail-title">{{entry.title || tr.common.untitled}}</text>
+
+    <view wx:if="{{entry.location}}" class="detail-place">
+      <image src="/assets/icons/location.png" mode="aspectFit" />
+      <text>{{entry.location}}</text>
+    </view>
+
+    <view wx:if="{{entry.tags.length}}" class="detail-tags">
+      <view wx:for="{{entry.tags}}" wx:key="*this" class="tag">#{{item}}</view>
+    </view>
+  </view>
+
+  <view class="paper-card body-card tone-{{moodTone}}">
+    <view class="body-tab"></view>
+    <text class="entry-body" user-select="{{true}}">{{entry.body || tr.detail.noBody}}</text>
+  </view>
+
+  <view wx:if="{{photoItems.length || videoItems.length}}" class="section-head">
+    <view class="ribbon tone-blue">{{tr.detail.moments}}</view>
+  </view>
+
+  <view wx:if="{{photoItems.length}}" class="photo-grid count-{{photoItems.length}}">
+    <view
+      wx:for="{{photoItems}}"
+      wx:key="id"
+      class="photo-tile {{item.missing ? 'missing' : ''}}"
+      data-index="{{index}}"
+      bindtap="previewPhoto"
+    >
+      <image wx:if="{{!item.missing}}" class="photo-img" src="{{item.path}}" mode="aspectFill" lazy-load />
+      <view wx:else class="missing-box">
+        <image src="/assets/icons/image-off.png" mode="aspectFit" />
+        <text>{{tr.detail.missingMedia}}</text>
+      </view>
+      <view wx:if="{{item.type === 'handwriting' && !item.missing}}" class="tile-badge">
+        <image src="/assets/icons/pen.png" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{videoItems.length}}" class="video-list">
+    <view wx:for="{{videoItems}}" wx:key="id" class="video-card">
+      <video
+        wx:if="{{!item.missing}}"
+        class="detail-video"
+        src="{{item.path}}"
+        poster="{{item.thumbPath}}"
+        controls
+        show-center-play-btn
+        enable-play-gesture
+        show-fullscreen-btn
+        object-fit="contain"
+      />
+      <view wx:else class="missing-box video-missing">
+        <image src="/assets/icons/image-off.png" mode="aspectFit" />
+        <text>{{tr.detail.missingMedia}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{audioItems.length}}" class="section-head">
+    <view class="ribbon tone-teal">{{tr.common.audio}}</view>
+  </view>
+  <view wx:if="{{audioItems.length}}" class="audio-card">
+    <view wx:for="{{audioItems}}" wx:key="id" class="audio-row">
+      <view
+        class="audio-play {{item.missing ? 'disabled' : ''}}"
+        data-index="{{index}}"
+        catchtap="toggleAudio"
+        aria-role="button"
+      >
+        <image
+          src="{{item.missing ? '/assets/icons/image-off.png' : (audioPlayingId === item.id ? '/assets/icons/pause.png' : '/assets/icons/play.png')}}"
+          mode="aspectFit"
+        />
+      </view>
+      <view class="audio-info">
+        <text class="audio-name">{{tr.editor.voiceNote}} · {{item.duration}}</text>
+        <text wx:if="{{item.missing}}" class="audio-missing">{{tr.detail.missingMedia}}</text>
+        <text wx:if="{{item.transcript}}" class="audio-transcript">{{item.transcript}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="ai-card">
+    <view class="ai-head">
+      <view class="ai-title">
+        <image class="ai-spark" src="/assets/icons/sparkles.png" mode="aspectFit" />
+        <text>{{tr.detail.aiSection}}</text>
+      </view>
+      <text class="ai-notice">{{tr.detail.aiMockNotice}}</text>
+    </view>
+
+    <view wx:if="{{generating}}" class="ai-processing">
+      <view class="spinner"></view>
+      <text>{{tr.detail.aiProcessing}}</text>
+    </view>
+
+    <view wx:elif="{{!ai}}" class="ai-empty">
+      <text class="ai-intro">{{tr.detail.aiIntro}}</text>
+      <button class="btn btn-lavender btn-sm ai-gen-btn" bindtap="generateAI">
+        <image class="btn-icon-sm" src="/assets/icons/sparkles.png" mode="aspectFit" />
+        <text>{{tr.detail.generateAI}}</text>
+      </button>
+    </view>
+
+    <block wx:else>
+      <view wx:if="{{aiOutdated}}" class="ai-outdated">
+        <image src="/assets/icons/info.png" mode="aspectFit" />
+        <text>{{tr.detail.aiOutdated}}</text>
+      </view>
+
+      <view class="ai-block">
+        <text class="ai-label">{{tr.detail.aiSummary}}</text>
+        <text class="ai-text">{{ai.summary}}</text>
+      </view>
+
+      <view wx:if="{{aiSuggestedLabel}}" class="ai-mood">
+        <view class="chip tone-{{aiSuggestedTone}}">
+          <image class="chip-mood" src="{{aiSuggestedIcon}}" mode="aspectFit" />
+          <text>{{aiSuggestedLabel}}</text>
+        </view>
+        <text class="ai-hint">{{tr.ai.notApplied}}</text>
+      </view>
+
+      <view class="ai-block">
+        <text class="ai-label">{{tr.detail.aiTopics}}</text>
+        <view class="ai-tags">
+          <view wx:for="{{ai.topics}}" wx:key="*this" class="tag">#{{item}}</view>
+        </view>
+      </view>
+
+      <view class="ai-block">
+        <text class="ai-label">{{tr.detail.aiKeyEvents}}</text>
+        <text wx:for="{{ai.keyEvents}}" wx:key="*this" class="ai-line">· {{item}}</text>
+      </view>
+
+      <view class="ai-block">
+        <text class="ai-label">{{tr.detail.aiQuestions}}</text>
+        <text wx:for="{{ai.reflectionQuestions}}" wx:key="*this" class="ai-question">{{index + 1}}. {{item}}</text>
+      </view>
+
+      <view class="ai-suggestion">
+        <text class="ai-label">{{tr.detail.aiSuggestion}}</text>
+        <text class="ai-text">{{ai.suggestion}}</text>
+      </view>
+
+      <view class="refined-box">
+        <text class="ai-label">{{tr.detail.aiRefined}}</text>
+        <text class="refined-text" user-select="{{true}}">{{ai.refinedText}}</text>
+        <button class="btn btn-secondary btn-sm refined-btn" bindtap="applyRefined">
+          <image class="btn-icon-sm" src="/assets/icons/check.png" mode="aspectFit" />
+          <text>{{tr.detail.aiApply}}</text>
+        </button>
+      </view>
+
+      <view class="ai-footer">
+        <text class="ai-hint">{{tr.detail.aiSeparateNote}}</text>
+        <view class="regen" bindtap="generateAI" aria-role="button">
+          <image src="/assets/icons/refresh.png" mode="aspectFit" />
+          <text>{{tr.detail.regenerate}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="detail-footer">
+    <image src="/assets/icons/lock.png" mode="aspectFit" />
+    <text>{{tr.home.localNote}}</text>
+  </view>
+</view>

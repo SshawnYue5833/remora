@@ -1,0 +1,57 @@
+<view
+  class="entry-card tone-{{entry.moodTone}}"
+  bindtap="onOpen"
+  aria-role="button"
+  aria-label="{{entry.title}}"
+>
+  <view class="topline">
+    <view class="stamp">
+      <view class="stamp-dot"></view>
+      <text>{{entry.stamp}}</text>
+    </view>
+    <view class="top-badges">
+      <view wx:if="{{entry.hasAI}}" class="ai-chip">
+        <image class="ai-icon" src="/assets/icons/sparkles.png" mode="aspectFit" />
+        <text>AI</text>
+      </view>
+      <image wx:if="{{entry.favorite}}" class="fav" src="/assets/icons/heart-filled.png" mode="aspectFit" />
+    </view>
+  </view>
+
+  <text class="entry-title">{{entry.title}}</text>
+  <text wx:if="{{entry.preview}}" class="entry-preview">{{entry.preview}}</text>
+
+  <view wx:if="{{entry.thumbs.length}}" class="thumbs count-{{entry.thumbs.length}}">
+    <view wx:for="{{entry.thumbs}}" wx:key="id" class="thumb">
+      <image class="thumb-img" src="{{item.path}}" mode="aspectFill" lazy-load />
+      <view wx:if="{{index === 2 && entry.extra > 0}}" class="more">+{{entry.extra}}</view>
+      <view wx:if="{{item.type === 'handwriting'}}" class="hand-mark">
+        <image src="/assets/icons/pen.png" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{entry.deletedLabel}}" class="deleted-row">
+    <text>{{entry.deletedLabel}}</text>
+  </view>
+
+  <view class="meta-row">
+    <view wx:if="{{entry.mood}}" class="mood-pill tone-{{entry.mood.tone}}">
+      <image class="mood-mini" src="{{entry.mood.icon}}" mode="aspectFit" />
+      <text>{{entry.mood.label}}</text>
+    </view>
+    <view wx:if="{{entry.counts.video}}" class="media-chip">
+      <image class="mini-icon" src="/assets/icons/video.png" mode="aspectFit" />
+      <text>{{entry.counts.video}}</text>
+    </view>
+    <view wx:if="{{entry.counts.audio}}" class="media-chip">
+      <image class="mini-icon" src="/assets/icons/waveform.png" mode="aspectFit" />
+      <text>{{entry.audioDuration || entry.counts.audio}}</text>
+    </view>
+    <view wx:if="{{entry.counts.handwriting}}" class="media-chip">
+      <image class="mini-icon" src="/assets/icons/pen.png" mode="aspectFit" />
+      <text>{{entry.counts.handwriting}}</text>
+    </view>
+    <view wx:for="{{entry.tags}}" wx:key="*this" class="tag">#{{item}}</view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+<view class="empty-wrap tone-{{tone}}">
+  <image class="empty-art" src="{{illustration}}" mode="aspectFit" />
+  <text class="empty-title">{{title}}</text>
+  <text wx:if="{{body}}" class="empty-body">{{body}}</text>
+  <button wx:if="{{actionLabel}}" class="empty-btn" bindtap="onAction">
+    <image class="empty-btn-icon" src="/assets/icons/pen.png" mode="aspectFit" />
+    <text>{{actionLabel}}</text>
+  </button>
+</view>

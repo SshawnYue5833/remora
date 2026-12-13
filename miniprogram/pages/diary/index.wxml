@@ -1,0 +1,123 @@
+<view class="screen">
+  <view class="masthead">
+    <view class="brand-row">
+      <view class="brand-left">
+        <view class="wordmark">
+          <text class="wm-r">R</text><text class="wm-e">e</text><text class="wm-m">m</text><text class="wm-o">o</text><text class="wm-r2">r</text><text class="wm-a">a</text>
+        </view>
+        <image class="brand-fish" src="/assets/icons/fish.png" mode="aspectFit" />
+      </view>
+      <view class="brand-actions">
+        <view class="icon-btn search-btn" bindtap="openSearch" aria-role="button" aria-label="{{tr.common.search}}">
+          <image class="icon" src="/assets/icons/search.png" mode="aspectFit" />
+        </view>
+        <view class="avatar" bindtap="goProfile" aria-role="button" aria-label="{{tr.nav.profile}}">
+          <text class="avatar-letter">{{initial}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="hello-line">
+      <text class="hello">{{greetingText}}</text>
+      <text class="hello-name">{{userName}}</text>
+      <image class="hello-spark" src="/assets/illustrations/sparkle.png" mode="aspectFit" />
+    </view>
+    <text class="tagline">{{tr.home.subtitle}}</text>
+  </view>
+
+  <calendar-panel
+    id="calendar"
+    selected-date="{{selectedDate}}"
+    entry-dates="{{entryDates}}"
+    lang="{{lang}}"
+    tr="{{tr}}"
+    bind:select="onSelectDate"
+    bind:expand="onCalendarExpand"
+  />
+
+  <view class="summary-row">
+    <view class="summary-card tone-rose">
+      <view class="summary-icon">
+        <image src="/assets/icons/notebook.png" mode="aspectFit" />
+      </view>
+      <text class="summary-value">{{summary.entries}}</text>
+      <text class="summary-label">{{tr.home.entriesDay}}</text>
+    </view>
+    <view class="summary-card tone-blue">
+      <view class="summary-icon">
+        <image src="/assets/icons/camera.png" mode="aspectFit" />
+      </view>
+      <text class="summary-value">{{summary.photos}}</text>
+      <text class="summary-label">{{tr.home.photosDay}}</text>
+    </view>
+    <view class="summary-card tone-green">
+      <view class="summary-icon">
+        <image src="/assets/icons/calendar.png" mode="aspectFit" />
+      </view>
+      <text class="summary-value">{{summary.week}}</text>
+      <text class="summary-label">{{tr.home.weekMemories}}</text>
+    </view>
+  </view>
+
+  <view class="section-head timeline-head">
+    <view class="timeline-heading">
+      <text class="overline">{{tr.home.dailyMemories}}</text>
+      <view class="timeline-date">
+        <text class="marker-yellow">{{dayLabel}}</text>
+      </view>
+    </view>
+    <view class="count-chip">
+      <view class="dot"></view>
+      <text>{{entryCountLabel}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{draft}}" class="draft-card" bindtap="continueDraft">
+    <view class="draft-tape"></view>
+    <view class="draft-top">
+      <view class="draft-badge">
+        <image class="draft-pen" src="/assets/icons/pen.png" mode="aspectFit" />
+        <text>{{tr.home.draftTitle}}</text>
+      </view>
+      <view class="draft-discard" catchtap="discardDraft" aria-role="button" aria-label="{{tr.home.discardDraft}}">
+        <image src="/assets/icons/close.png" mode="aspectFit" />
+      </view>
+    </view>
+    <text class="draft-title">{{draft.title}}</text>
+    <text wx:if="{{draft.preview}}" class="draft-preview">{{draft.preview}}</text>
+    <view class="draft-cta">
+      <text>{{tr.home.continueDraft}}</text>
+      <image src="/assets/icons/chevron-right.png" mode="aspectFit" />
+    </view>
+  </view>
+
+  <view wx:if="{{entries.length}}" class="entry-list">
+    <diary-card
+      wx:for="{{entries}}"
+      wx:key="id"
+      entry="{{item}}"
+      tr="{{tr}}"
+      bind:open="openEntry"
+    />
+  </view>
+
+  <empty-state
+    wx:elif="{{ready}}"
+    title="{{tr.home.emptyTitle || ''}}"
+    body="{{tr.home.emptyBody || ''}}"
+    action-label="{{tr.home.createEntry || ''}}"
+    bind:action="createEntry"
+  />
+
+  <view wx:if="{{entries.length}}" class="local-note">
+    <image src="/assets/icons/lock.png" mode="aspectFit" />
+    <text>{{tr.home.localNote}}</text>
+  </view>
+
+  <view wx:if="{{!calendarExpanded}}" class="fab" bindtap="createEntry" aria-role="button" aria-label="{{tr.home.newEntry}}">
+    <image class="icon" src="/assets/icons/plus.png" mode="aspectFit" />
+    <text>{{tr.nav.newEntry}}</text>
+  </view>
+
+  <bottom-nav id="bottomNav" current="diary" tr="{{tr}}" />
+</view>

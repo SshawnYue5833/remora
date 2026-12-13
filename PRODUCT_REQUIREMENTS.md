@@ -1,0 +1,204 @@
+# Remora — Product Requirements
+
+## 1. Product positioning
+
+Remora is a personal multimedia diary for WeChat. It is a calm, colourful,
+paper-inspired place to capture ordinary days with text, photos, video, voice
+and handwriting, to note how a day felt, and to revisit patterns over time.
+
+It is **not** a clinical mental-health product, an admin dashboard, a note-taking
+utility or a social network. Wellbeing features support reflection; they do not
+diagnose or treat anything.
+
+- **Platform:** native WeChat Mini Program.
+- **Primary identity:** lifestyle multimedia diary.
+- **Tone:** personal, warm, modern, a little hand-made, easy to scan.
+- **Core promise:** everything stays on the device.
+
+## 2. Target experience
+
+The user should feel like they are opening a beautifully organised notebook:
+
+- cream paper background and crisp white cards;
+- colour-coded sections with a stable meaning (pink emotion, blue media,
+  green positive/completed, orange important, purple reflection, yellow dates,
+  teal audio);
+- hand-drawn ribbon labels, marker strokes, sticky notes and small illustrations;
+- a compact floating tab bar that never looks like a dark corporate dock;
+- generous spacing and a clear content hierarchy on narrow screens.
+
+## 3. Functional requirements
+
+### 3.1 Diary home
+
+- Greeting with the demo user name and avatar initial.
+- Compact seven-day calendar strip, Monday-first.
+- Month/year label, Today shortcut, previous/next controls, swipe support.
+- Expand/collapse a six-row month grid; entry dots; selection state.
+- Tapping a date updates the timeline immediately.
+- Three summary cards: pages on the selected day, photos on the selected day,
+  pages in the selected week.
+- Timeline of pages for the selected day, newest first.
+- Each card can show time, title, preview, mood, favourite, AI badge and media
+  thumbnails/indicators.
+- Draft continuation card when an unsaved new page exists.
+- Empty state with a “write this day” action.
+- Prominent New action, hidden while the month grid is expanded.
+- Refresh on return from editor/detail; selected date persists across tabs.
+
+### 3.2 Create / edit
+
+- Allowed without a title; content must have text or media.
+- Date and time pickers, title, ruled body area.
+- Mood selection (nine moods), intensity, clear-mood.
+- Favourite toggle, tags, location.
+- Photos (album/camera, multiple), video (album/camera, up to 15 s),
+  voice recording, handwriting canvas.
+- Speech-to-text is available as an explicit local demo action.
+- Draft autosave for new pages; unsaved-edit warning for existing pages.
+- Media removal is confirmed; files are deleted only when the page is saved.
+- AI analysis is preserved across edits and becomes visibly outdated.
+
+### 3.3 Detail
+
+- Date/time, mood, AI badge, title, body, location, tags.
+- Photo/handwriting gallery, video player, audio playback, missing-media states.
+- Favourite, edit, recycle-bin actions.
+- Manually triggered “Generate AI insights”, with processing/success/failure
+  states.
+- Original body is never overwritten automatically; refined text requires an
+  explicit confirmation.
+- Suggested mood is informational only and never applies itself.
+- Outdated-analysis notice after any edit.
+
+### 3.4 Mood and wellbeing
+
+- Nine moods: happy, excited, calm, grateful, neutral, tired, anxious, sad,
+  frustrated.
+- Check-ins with intensity 1–5, multiple per day.
+- Today's records and mood history.
+- Weekly chart coloured by dominant mood; mood mix chips.
+- Reflection prompts for morning, evening and gratitude that open a prefilled
+  editor.
+- 4-4-4-4 breathing exercise with animated circle, phases, timer and finish.
+- Entry moods and check-ins are stored separately from AI suggestions.
+- No medical claims.
+
+### 3.5 AI companion
+
+- Local, deterministic demo conversation.
+- Empathetic replies, a reflective follow-up, keyword-aware categories.
+- Follows the user's message language when detectable.
+- Disclaimer: demo companion, not a therapist or medical service.
+- Conversation history persisted locally; clear history with confirmation.
+
+### 3.6 Insights
+
+- Weekly activity (entries per day, mood-coloured bars).
+- Monthly stats: entries, days written, photos, favourites.
+- Mood distribution and most-felt mood.
+- Recurring tags/themes.
+- “On this day” older pages.
+- Monthly recap card and favourite memories.
+- Descriptive only; no speculative psychological conclusions.
+
+### 3.7 Search
+
+- Offline search of titles, body text, tags and dates.
+- Filters: mood, media type, favourites, date range.
+- Filter sheet with reset/apply.
+- Results display date and time.
+- No automatic translation of diary content.
+
+### 3.8 Recycle bin
+
+- Soft deletion with 30-day retention.
+- Restore with missing-media verification.
+- Permanent deletion with confirmation and local-media cleanup.
+- Automatic purge of expired pages on app launch.
+- Empty state.
+
+### 3.9 Profile and settings
+
+- Name edit, entry/photo/favourite stats.
+- Language selector: **简体中文**, then **English** (exactly two options).
+- AI response language: follow page, Simplified Chinese, English.
+- Daily-reminder preference stored locally (not yet delivered).
+- Privacy & local storage page, storage usage, recycle bin.
+- Search shortcut, copy-all-pages-as-text export.
+- Reset demo data with warning.
+- Future cloud sync and Remora Plus placeholders, clearly marked.
+- Logout (local session only; pages remain on device).
+
+### 3.10 Welcome / auth
+
+- First launch auto-creates the demo session and opens the diary.
+- Welcome screen after logout with three promises, Enter action and the two
+  language chips in the required order.
+- No real account, token or backend.
+
+## 4. Localization requirements
+
+- Exactly `zh-CN` and `en`.
+- On first launch detect WeChat/system language; use `zh-CN` for Chinese,
+  `en` for English, and `zh-CN` for anything else.
+- Persist the choice; a manual choice always wins and is never overwritten by
+  detection.
+- Switching updates navigation, titles, buttons, dialogs, errors, empty states,
+  calendar labels, mood labels, charts and dates immediately.
+- Existing diary content is never translated or modified.
+- Date/time/number/storage formatting is locale-aware.
+- No Japanese dictionary, option, test or placeholder.
+
+## 5. Local data and privacy requirements
+
+- All photos, videos, voice notes and handwriting must be stored locally.
+- Temporary Mini Program paths must be copied to persistent user data before
+  being referenced.
+- Never upload diary media; never use cloud media storage; never call external
+  AI.
+- Clearly explain local-storage limits in the app and docs.
+- Confirm destructive actions; keep soft-deleted media until permanent deletion.
+- Handle missing files, permission denial, storage errors and quota failures with
+  localized messages.
+
+## 6. Demo data requirements
+
+- Demo user and session.
+- 22 seeded pages, including pages on the last 14 days, multiple pages on some
+  days, pages from a year ago, and two soft-deleted pages.
+- Photos, one video, one local voice note and one handwriting image.
+- Multiple moods, intensities, favourite pages, completed AI analyses, one
+  outdated analysis and several pages without AI.
+- Mood history including extra check-ins on days without pages.
+- Bundled demo media stays local; the voice note is generated into user storage
+  at seed time.
+- Reset Demo Data restores the same seed.
+
+## 7. Out of scope for this MVP
+
+- Real authentication or accounts.
+- Backend, cloud sync, backups, cross-device transfer.
+- Real AI or speech-recognition services.
+- Payments/subscriptions.
+- Japanese localization.
+- Social sharing, comments, followers.
+- Medical or diagnostic claims.
+
+## 8. Definition of done — status
+
+| Area | Status |
+|---|---|
+| Native Mini Program, TypeScript, WXML/WXSS | Done |
+| Paper/pastel design across all screens | Done |
+| Four custom tabs + safe-area navigation | Done |
+| Calendar (week, month, swipe, Today) | Done |
+| Create/edit/detail/drafts | Done |
+| Photos, video, voice, handwriting, STT demo | Implemented; media picker UI and voice need real-device verification |
+| Local-only storage, no upload APIs | Done and statically verified |
+| Manual AI, original protection, outdated state | Done |
+| Mood, wellbeing, breathing, companion | Done |
+| Insights, search, recycle bin | Done |
+| zh-CN + en, order, detection, persistence | Done and E2E verified |
+| Docs, unit/static/E2E tests | Done; see TESTING.md |
+| Real-device camera/mic validation | Not performed — listed as remaining |

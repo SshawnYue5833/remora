@@ -1,0 +1,14 @@
+<view class="nav-shell">
+  <view
+    wx:for="{{items}}"
+    wx:key="key"
+    class="nav-item tone-{{item.tone}} {{current === item.key ? 'active' : ''}}"
+    data-key="{{item.key}}"
+    bindtap="onTap"
+    aria-role="button"
+    aria-label="{{item.label}}"
+  >
+    <image class="nav-icon" src="{{current === item.key ? item.iconActive : item.icon}}" mode="aspectFit" />
+    <text class="nav-label">{{item.label}}</text>
+  </view>
+</view>

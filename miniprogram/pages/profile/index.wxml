@@ -1,0 +1,174 @@
+<view class="screen">
+  <view class="profile-head">
+    <view class="avatar-big" bindtap="editName" aria-role="button">
+      <text>{{initial}}</text>
+    </view>
+    <view class="profile-main">
+      <view class="name-row" bindtap="editName" aria-role="button">
+        <text class="profile-name">{{userName}}</text>
+        <image class="edit-icon" src="/assets/icons/pen.png" mode="aspectFit" />
+      </view>
+      <text class="profile-tag">{{tr.profile.subtitle}}</text>
+    </view>
+  </view>
+
+  <view class="stats-card paper-card">
+    <view class="stat">
+      <text class="stat-value">{{entriesCount}}</text>
+      <text class="stat-label">{{tr.profile.entriesStat}}</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat">
+      <text class="stat-value">{{photosCount}}</text>
+      <text class="stat-label">{{tr.profile.photosStat}}</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat">
+      <text class="stat-value">{{favoritesCount}}</text>
+      <text class="stat-label">{{tr.profile.favoritesStat}}</text>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="ribbon tone-rose">{{tr.profile.preferences}}</view>
+  </view>
+  <view class="menu-card">
+    <view class="menu-row" bindtap="pickLanguage" aria-role="button">
+      <view class="m-icon tone-rose"><image src="/assets/icons/language.png" mode="aspectFit" /></view>
+      <view class="menu-main">
+        <text class="menu-label">{{tr.profile.language}}</text>
+        <text class="menu-sub">{{languageLabel}}</text>
+      </view>
+      <image class="chev" src="/assets/icons/chevron-right.png" mode="aspectFit" />
+    </view>
+    <view class="menu-row" bindtap="pickAILanguage" aria-role="button">
+      <view class="m-icon tone-lavender"><image src="/assets/icons/sparkles.png" mode="aspectFit" /></view>
+      <view class="menu-main">
+        <text class="menu-label">{{tr.profile.aiLanguage}}</text>
+        <text class="menu-sub">{{aiLanguageLabel}}</text>
+      </view>
+      <image class="chev" src="/assets/icons/chevron-right.png" mode="aspectFit" />
+    </view>
+    <view class="menu-row">
+      <view class="m-icon tone-green"><image src="/assets/icons/bell.png" mode="aspectFit" /></view>
+      <view class="menu-main">
+        <text class="menu-label">{{tr.profile.notifications}}</text>
+        <text class="menu-sub">{{tr.profile.notificationsHint}}</text>
+      </view>
+      <switch checked="{{notifications}}" color="#91C978" bindchange="onNotifications" />
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="ribbon tone-blue">{{tr.profile.privacyStorage}}</view>
+  </view>
+
+  <view class="storage-card paper-card">
+    <view class="storage-head">
+      <view class="storage-title">{{tr.profile.storage}}</view>
+      <text class="storage-total">{{storage.total}}</text>
+    </view>
+    <view class="storage-bar">
+      <view class="seg media" style="width: {{storage.mediaShare}}%"></view>
+      <view class="seg meta" style="width: {{storage.metaShare}}%"></view>
+    </view>
+    <view class="storage-legend">
+      <view class="legend-item">
+        <view class="legend-dot media"></view>
+        <text>{{tr.privacy.mediaUsage}} · {{storage.media}}</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot meta"></view>
+        <text>{{tr.privacy.metadataUsage}} · {{storage.meta}}</text>
+      </view>
+    </view>
+    <text class="storage-note">{{tr.profile.storageNote}}</text>
+  </view>
+
+  <view class="menu-card storage-menu">
+    <view class="menu-row" bindtap="openPrivacy" aria-role="button">
+      <view class="m-icon tone-blue"><image src="/assets/icons/lock.png" mode="aspectFit" /></view>
+      <view class="menu-main">
+        <text class="menu-label">{{tr.profile.privacyPage}}</text>
+        <text class="menu-sub">{{tr.privacy.localOnly}}</text>
+      </view>
+      <image class="chev" src="/assets/icons/chevron-right.png" mode="aspectFit" />
+    </view>
+    <view class="menu-row" bindtap="openRecycle" aria-role="button">
+      <view class="m-icon tone-orange"><image src="/assets/icons/restore.png" mode="aspectFit" /></view>
+      <view class="menu-main">
+        <text class="menu-label">{{tr.profile.recycle}}</text>
+        <text class="menu-sub">{{recycleLabel}}</text>
+      </view>
+      <image class="chev" src="/assets/icons/chevron-right.png" mode="aspectFit" />
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="ribbon tone-yellow">{{tr.profile.data}}</view>
+  </view>
+  <view class="menu-card">
+    <view class="menu-row" bindtap="openSearch" aria-role="button">
+      <view class="m-icon tone-green"><image src="/assets/icons/search.png" mode="aspectFit" /></view>
+      <view class="menu-main">
+        <text class="menu-label">{{tr.profile.searchRow}}</text>
+      </view>
+      <image class="chev" src="/assets/icons/chevron-right.png" mode="aspectFit" />
+    </view>
+    <view class="menu-row" bindtap="exportAll" aria-role="button">
+      <view class="m-icon tone-blue"><image src="/assets/icons/export.png" mode="aspectFit" /></view>
+      <view class="menu-main">
+        <text class="menu-label">{{tr.profile.export}}</text>
+        <text class="menu-sub">{{tr.profile.exportTitle}}</text>
+      </view>
+      <image class="chev" src="/assets/icons/chevron-right.png" mode="aspectFit" />
+    </view>
+    <view class="menu-row danger-row" bindtap="resetDemo" aria-role="button">
+      <view class="m-icon tone-rose"><image src="/assets/icons/refresh.png" mode="aspectFit" /></view>
+      <view class="menu-main">
+        <text class="menu-label">{{tr.profile.resetDemo}}</text>
+      </view>
+      <image class="chev" src="/assets/icons/chevron-right.png" mode="aspectFit" />
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="ribbon tone-lavender">{{tr.profile.future}}</view>
+  </view>
+  <view class="menu-card">
+    <view class="menu-row muted-row" bindtap="comingSoon">
+      <view class="m-icon tone-lavender"><image src="/assets/icons/cloud.png" mode="aspectFit" /></view>
+      <view class="menu-main">
+        <text class="menu-label">{{tr.profile.sync}}</text>
+      </view>
+      <text class="soon-chip">{{tr.profile.comingSoon}}</text>
+    </view>
+    <view class="menu-row muted-row" bindtap="comingSoon">
+      <view class="m-icon tone-yellow"><image src="/assets/icons/crown.png" mode="aspectFit" /></view>
+      <view class="menu-main">
+        <text class="menu-label">{{tr.profile.premium}}</text>
+      </view>
+      <text class="soon-chip">{{tr.profile.comingSoon}}</text>
+    </view>
+  </view>
+
+  <view class="about-card">
+    <view class="about-head">
+      <image class="about-fish" src="/assets/icons/fish.png" mode="aspectFit" />
+      <text class="about-title">Remora</text>
+      <text class="about-version">{{versionLabel}}</text>
+    </view>
+    <text class="about-body">{{tr.profile.aboutBody}}</text>
+    <view class="about-local">
+      <image src="/assets/icons/lock.png" mode="aspectFit" />
+      <text>{{tr.privacy.localNote}}</text>
+    </view>
+  </view>
+
+  <view class="logout-row" bindtap="logout" aria-role="button">
+    <image src="/assets/icons/logout.png" mode="aspectFit" />
+    <text>{{tr.profile.logout}}</text>
+  </view>
+
+  <bottom-nav id="bottomNav" current="profile" tr="{{tr}}" />
+</view>

@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/diary/index",
+    "pages/wellbeing/index",
+    "pages/insights/index",
+    "pages/profile/index",
+    "pages/editor/index",
+    "pages/detail/index",
+    "pages/search/index",
+    "pages/recycle/index",
+    "pages/companion/index",
+    "pages/handwriting/index",
+    "pages/privacy/index",
+    "pages/welcome/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFDF8",
+    "navigationBarTitleText": "Remora",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFFDF8"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

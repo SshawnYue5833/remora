@@ -95,7 +95,7 @@
       <image class="chev" src="/assets/icons/chevron-right.png" mode="aspectFit" />
     </view>
     <view class="menu-row" bindtap="openRecycle" aria-role="button">
-      <view class="m-icon tone-orange"><image src="/assets/icons/restore.png" mode="aspectFit" /></view>
+      <view class="m-icon tone-orange"><image src="/assets/icons/recycle.png" mode="aspectFit" /></view>
       <view class="menu-main">
         <text class="menu-label">{{tr.profile.recycle}}</text>
         <text class="menu-sub">{{recycleLabel}}</text>
@@ -162,6 +162,9 @@
     <view class="about-local">
       <image src="/assets/icons/lock.png" mode="aspectFit" />
       <text>{{tr.privacy.localNote}}</text>
+    </view>
+    <view class="about-credit">
+      <text user-select="{{true}}">{{tr.profile.iconsCredit}}</text>
     </view>
   </view>
 

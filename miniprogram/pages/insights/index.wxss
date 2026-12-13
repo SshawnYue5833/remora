@@ -48,7 +48,7 @@
 }
 .stat-card {
   width: 48.5%;
-  min-height: 150rpx;
+  min-height: 195rpx;
   margin-bottom: 14rpx;
   padding: 16rpx 18rpx;
   border-radius: 26rpx;
@@ -57,12 +57,14 @@
   box-shadow: 0 4rpx 14rpx rgba(41, 43, 54, 0.04);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-start;
+  justify-content: flex-start;
 }
 .stat-ic {
-  width: 48rpx;
-  height: 48rpx;
-  border-radius: 15rpx;
+  align-self: flex-end;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 22rpx;
   background: var(--tone-soft);
   border: 1rpx solid var(--tone-line);
   display: flex;
@@ -70,8 +72,8 @@
   justify-content: center;
 }
 .stat-ic image {
-  width: 28rpx;
-  height: 28rpx;
+  width: 42rpx;
+  height: 42rpx;
 }
 .stat-value {
   margin-top: 8rpx;

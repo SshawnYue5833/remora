@@ -292,6 +292,14 @@
   opacity: 0.65;
 }
 
+.about-credit {
+  margin-top: 8rpx;
+  font-size: 18rpx;
+  line-height: 1.45;
+  color: var(--yellow-deep);
+  opacity: 0.72;
+}
+
 .logout-row {
   display: flex;
   align-items: center;

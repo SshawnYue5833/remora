@@ -105,14 +105,20 @@ localized mood label.
 
 ## 6. Iconography and mood art
 
-- One rounded line-art family, consistent stroke weight and rounded caps.
-- PNGs are generated from SVG sources with a 48 viewBox and ~3px ink stroke.
-- Navigation icons have a dark idle state and an accent-coloured active state.
-- Mood icons are a dedicated 9-icon family: pastel fill, dark rounded outlines,
-  simple expressive features, 76rpx display size in a 3×3 grid.
-- No emoji, no clip-art stickers, no mixed icon libraries.
-- Decorative doodles (leaf, sparkle, heart, fish) are used sparingly.
-- Icon files are local; no icon font or remote assets.
+- **Utility icons:** Icons8 **Windows 11 Outline** (`fluency-systems-regular`),
+  with the matching filled style for play/pause and the favourite heart. They
+  are downloaded into `miniprogram/assets/icons/`, recoloured to Remora ink and
+  tab accents, and never loaded remotely. Attribution appears in
+  Profile → About and `design/icons8/ATTRIBUTION.md`.
+- Navigation icons have a dark idle state and an accent-coloured active state
+  (rose/green/orange/lavender), while active tabs also use a soft tinted pill.
+- **Mood icons:** Remora's custom 9-icon family (generated from hand-drawn SVG
+  sources): pastel fill, dark rounded outlines, simple expressive features,
+  32px display size in a 3×3 grid.
+- **Illustrations/doodles:** Remora's custom notebook, sparkle, leaf, heart and
+  fish art remain for empty states, welcome and accents.
+- No emoji, no clip-art stickers, and no mixing of other utility icon styles.
+- All icon and illustration files are local; no icon font or remote assets.
 
 Mood concepts:
 
@@ -190,6 +196,9 @@ Mood concepts:
 - Shadows: two soft levels only.
 - One-column content; two-column stats; three-column mood/calendar cells.
 - Summary cards: 3 across at 31.8% width with 20rpx labels.
+- Summary icon tiles are **81rpx** (48rpx glyph) and Insights stat tiles **72rpx**
+  (42rpx glyph) — 1.5× the earlier size — pinned to the **top-right** of each
+  card, with the value and label below on the left.
 - Media grids adapt 1/2/3 columns by count.
 - Tables are not used.
 - Safe-area insets respected on fixed nav/save/input bars.
@@ -214,6 +223,8 @@ Mood concepts:
 - Native time picker remains 24-hour; the adjacent label is localized.
 - The bottom nav and save bars account for the home indicator.
 - Buttons have minimum 66–94rpx heights; important tap targets are ≥76rpx.
+- Icons8 utility icons were checked at 32–96rpx against pastel chips and dark
+  media overlays; the white play mark remains visible on the video badge.
 
 ## 11. Accessibility
 
@@ -249,9 +260,10 @@ Mood concepts:
 
 Screenshots are kept outside the package:
 
-- `design/final/home-en.png`, `calendar-expanded.png`, `editor-en.png`,
-  `tab-*.png`
-- `design/e2e/detail-with-ai.png`, `wellbeing-checked-in.png`,
-  `companion-replied.png`, `handwriting-ink.png`, `diary-zh.png`
-- `design/screens/` contains an early page tour; later `design/e2e/` and
-  `design/final/` reflect the final build.
+- `design/icons8-final-ui/` — current icon set: home, expanded calendar,
+  profile, editor tools, detail, wellbeing, insights, search, recycle,
+  companion, handwriting, welcome, privacy.
+- `design/icons8-final.png` — the complete local icon sheet with filenames.
+- `design/screens/` — early page tour before the icon replacement.
+- `design/e2e/` and `design/final/` — functional/visual evidence from earlier
+  builds; icon styling may differ there.

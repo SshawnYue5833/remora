@@ -107,6 +107,9 @@ Status: **done, with real-device items remaining**
 - Restart persistence verified for language, pages, moods, user/session, and
   local audio reference.
 - No runtime console errors in E2E/media/persistence runs.
+- UI utility icon set replaced with **Icons8 Windows 11 Outline** (local PNGs,
+  ink/tab recolouring, visible attribution); custom mood faces and illustrations
+  were intentionally kept.
 
 ## Known issues / remaining work
 

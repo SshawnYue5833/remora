@@ -7,10 +7,13 @@ video, a voice note or a handwritten sketch, note a mood, and come back to a
 gentle view of your own days. Everything — text, media, moods and AI-style
 reflections — is kept on the device.
 
-![Diary home](design/final/home-en.png)
-![Expanded calendar](design/final/calendar-expanded.png)
-![AI reflection](design/e2e/detail-with-ai.png)
-![Chinese interface](design/e2e/diary-zh.png)
+![Diary home](design/icons8-final-ui/home.png)
+![Expanded calendar](design/icons8-final-ui/calendar-expanded.png)
+![Insights stat cards with 1.5× icons](design/icons8-final-ui/insights.png)
+![Profile with Icons8 menu icons](design/icons8-final-ui/profile-top.png)
+![AI reflection](design/icons8-final-ui/detail-ai.png)
+
+Screenshots show the Chinese UI; switch in Profile → Language.
 
 ## Highlights
 
@@ -18,6 +21,10 @@ reflections — is kept on the device.
 - **Paper + pastel design** — cream paper, white cards, colour-coded ribbons,
   marker highlights and hand-drawn illustrations inspired by the supplied
   colour-coded notes reference.
+- **Icons8 utility icons** — the Windows 11 Outline family
+  (`fluency-systems-regular`) in a local, recoloured set; the nine custom mood
+  faces and illustrations remain Remora's own. Summary/stat icon tiles are
+  enlarged 1.5× and pinned to the top-right of each card.
 - **Four custom tabs** — Diary, Wellbeing, Insights, Profile, with a compact
   floating paper navigation bar.
 - **Compact expandable calendar** — Monday-first week strip, swipe/arrow
@@ -65,6 +72,7 @@ npm run e2e:persistence  # manual language + data after restart
 npm run e2e:media        # local photo copy, cleanup, voice/video checks
 npm run e2e              # full UI flow (create, AI, edit, recycle, handwriting…)
 npm run visual           # calendar/FAB screenshots
+npm run icons8           # re-download the local Icons8 utility icon set
 ```
 
 Automation requires the project window to be open and automation enabled:
@@ -80,9 +88,20 @@ full report and real-device caveats.
 
 ### Regenerating artwork
 
-`npm run assets` regenerates the PNG icon set, mood icons, illustrations and
-demo photos/video from the local Chrome/Edge + ffmpeg installation. The
-generated assets are already committed in `miniprogram/assets/`.
+`npm run assets` regenerates the **mood icons, illustrations and demo photos/
+video** from the local Chrome/Edge + ffmpeg installation. UI utility icons are
+downloaded locally from Icons8 with `npm run icons8`; the asset generator is
+guarded so it will not overwrite them.
+
+### Icons8 attribution
+
+Utility icons are from [Icons8](https://icons8.com/icons/all), Windows 11
+Outline style. They are downloaded into the package and recoloured locally; the
+app never loads icons remotely. Free-license attribution is shown in
+Profile → About as “Icons by Icons8 · icons8.com”. See
+[design/icons8/ATTRIBUTION.md](design/icons8/ATTRIBUTION.md) for the exact
+source list and confirm the appropriate Icons8 license before a commercial
+release.
 
 ## Project structure
 

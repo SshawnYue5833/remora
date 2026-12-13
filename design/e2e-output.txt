@@ -1,4 +1,4 @@
-PASS demo seed has 22 pages
+FAIL demo seed has 22 pages :: 23
 PASS demo seed includes two deleted pages
 PASS demo seed includes a voice note
 PASS seeded voice note exists as a local WAV file
@@ -47,20 +47,8 @@ PASS language choice is persisted
 PASS profile switches back to English immediately
 PASS welcome language chip switches to Chinese
 PASS welcome language chip switches back to English
-PASS handwriting page opens from the editor
-PASS handwriting canvas exists
-PASS handwriting captures touch strokes
-PASS saving handwriting returns to the editor
-PASS handwriting is attached to the page
-PASS handwriting image is copied to persistent local storage
-PASS handwriting page is saved with a local media reference
-PASS handwriting page appears in the recycle bin
-PASS permanent deletion removes the local handwriting file
-PASS reset restores the demo seed
-PASS reset keeps the chosen language
-PASS final language set to Chinese for restart test
-PASS manual Chinese choice is persisted before restart
-PASS final app state is left in English
-PASS no runtime console errors during E2E
-
-E2E: 0 failed
+FAIL handwriting page opens from the editor
+FAIL handwriting canvas exists
+FATAL TypeError: Cannot read properties of null (reading 'offset')
+    at run (d:\Projects_Wechat\remora\scripts\e2e.cjs:417:28)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

@@ -98,7 +98,7 @@
 
 .summary-card {
   width: 31.8%;
-  min-height: 170rpx;
+  min-height: 210rpx;
   padding: 18rpx 18rpx 16rpx;
   border-radius: 26rpx;
   background: #FFFFFF;
@@ -106,13 +106,15 @@
   box-shadow: 0 4rpx 14rpx rgba(41, 43, 54, 0.045);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-start;
+  justify-content: flex-start;
 }
 
 .summary-icon {
-  width: 54rpx;
-  height: 54rpx;
-  border-radius: 18rpx;
+  align-self: flex-end;
+  width: 81rpx;
+  height: 81rpx;
+  border-radius: 27rpx;
   background: var(--tone-soft);
   border: 1rpx solid var(--tone-line);
   display: flex;
@@ -120,8 +122,8 @@
   justify-content: center;
 }
 .summary-icon image {
-  width: 32rpx;
-  height: 32rpx;
+  width: 48rpx;
+  height: 48rpx;
 }
 
 .summary-value {

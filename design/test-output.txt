@@ -134,13 +134,13 @@ Static project checks
   ok - Page pages/privacy/index has all four files
   ok - Page pages/welcome/index has all four files
   ok - All usingComponents paths resolve
-  ok - All 54 referenced assets exist
+  ok - All 55 referenced assets exist
   ok - No upload, cloud, network, or external AI code
   ok - No Japanese kana in product source
   ok - WXML uses no method calls and all tr.* keys exist
   ok - All static translation keys exist
   ok - Every WXML event handler exists in its page/component
-  ok - Mini Program package is under 2 MB (0.77 MB)
+  ok - Mini Program package is under 2 MB (0.78 MB)
 
 Static checks complete
 All checks passed.

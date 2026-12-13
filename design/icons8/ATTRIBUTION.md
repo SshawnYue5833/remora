@@ -1,0 +1,75 @@
+# Icons8 Attribution
+
+Remora's utility icons are from **Icons8**, using the **Windows 11 Outline**
+style (`fluency-systems-regular`) plus the matching filled style for play/pause/favourite.
+
+- Source: https://icons8.com/icons/all
+- Style: https://icons8.com/icons/set/windows-11--style-fluency-systems-regular
+- License: https://icons8.com/license
+- Icons were downloaded on 2026-12-13 and recoloured locally to the Remora ink
+  or tab accent. The app does not load Icons8 remotely.
+- Free-license attribution is shown in Profile → About as
+  "Icons by Icons8 · icons8.com". Confirm the appropriate Icons8 license before
+  a commercial release.
+
+| Remora file | Icons8 icon | Style | Tint |
+|---|---|---|---|
+| `bell.png` | [bell](https://img.icons8.com/fluency-systems-regular/96/bell.png) | fluency-systems-regular | #292B36 |
+| `book.png` | [book](https://img.icons8.com/fluency-systems-regular/96/book.png) | fluency-systems-regular | #292B36 |
+| `calendar.png` | [calendar](https://img.icons8.com/fluency-systems-regular/96/calendar.png) | fluency-systems-regular | #292B36 |
+| `camera.png` | [camera](https://img.icons8.com/fluency-systems-regular/96/camera.png) | fluency-systems-regular | #292B36 |
+| `chart.png` | [statistics](https://img.icons8.com/fluency-systems-regular/96/statistics.png) | fluency-systems-regular | #292B36 |
+| `check.png` | [checkmark](https://img.icons8.com/fluency-systems-regular/96/checkmark.png) | fluency-systems-regular | #292B36 |
+| `chevron-down.png` | [chevron-down](https://img.icons8.com/fluency-systems-regular/96/chevron-down.png) | fluency-systems-regular | #292B36 |
+| `chevron-left.png` | [chevron-left](https://img.icons8.com/fluency-systems-regular/96/chevron-left.png) | fluency-systems-regular | #292B36 |
+| `chevron-right.png` | [chevron-right](https://img.icons8.com/fluency-systems-regular/96/chevron-right.png) | fluency-systems-regular | #292B36 |
+| `clock.png` | [clock](https://img.icons8.com/fluency-systems-regular/96/clock.png) | fluency-systems-regular | #292B36 |
+| `close.png` | [multiply](https://img.icons8.com/fluency-systems-regular/96/multiply.png) | fluency-systems-regular | #292B36 |
+| `cloud.png` | [cloud](https://img.icons8.com/fluency-systems-regular/96/cloud.png) | fluency-systems-regular | #292B36 |
+| `crown.png` | [crown](https://img.icons8.com/fluency-systems-regular/96/crown.png) | fluency-systems-regular | #292B36 |
+| `download.png` | [download](https://img.icons8.com/fluency-systems-regular/96/download.png) | fluency-systems-regular | #292B36 |
+| `edit.png` | [pen](https://img.icons8.com/fluency-systems-regular/96/pen.png) | fluency-systems-regular | #292B36 |
+| `export.png` | [export](https://img.icons8.com/fluency-systems-regular/96/export.png) | fluency-systems-regular | #292B36 |
+| `filter.png` | [filter](https://img.icons8.com/fluency-systems-regular/96/filter.png) | fluency-systems-regular | #292B36 |
+| `fish.png` | [clown-fish](https://img.icons8.com/fluency-systems-regular/96/clown-fish.png) | fluency-systems-regular | #292B36 |
+| `flower.png` | [flower](https://img.icons8.com/fluency-systems-regular/96/flower.png) | fluency-systems-regular | #292B36 |
+| `heart.png` | [like](https://img.icons8.com/fluency-systems-regular/96/like.png) | fluency-systems-regular | #292B36 |
+| `heart-filled.png` | [like](https://img.icons8.com/fluency-systems-filled/96/like.png) | fluency-systems-filled | #C95677 |
+| `heartleaf.png` | [favorites](https://img.icons8.com/fluency-systems-regular/96/favorites.png) | fluency-systems-regular | #292B36 |
+| `image.png` | [image](https://img.icons8.com/fluency-systems-regular/96/image.png) | fluency-systems-regular | #292B36 |
+| `image-off.png` | [no-image](https://img.icons8.com/fluency-systems-regular/96/no-image.png) | fluency-systems-regular | #292B36 |
+| `info.png` | [info](https://img.icons8.com/fluency-systems-regular/96/info.png) | fluency-systems-regular | #292B36 |
+| `language.png` | [globe](https://img.icons8.com/fluency-systems-regular/96/globe.png) | fluency-systems-regular | #292B36 |
+| `leaf.png` | [leaf](https://img.icons8.com/fluency-systems-regular/96/leaf.png) | fluency-systems-regular | #292B36 |
+| `location.png` | [place-marker](https://img.icons8.com/fluency-systems-regular/96/place-marker.png) | fluency-systems-regular | #292B36 |
+| `lock.png` | [lock](https://img.icons8.com/fluency-systems-regular/96/lock.png) | fluency-systems-regular | #292B36 |
+| `logout.png` | [logout-rounded](https://img.icons8.com/fluency-systems-regular/96/logout-rounded.png) | fluency-systems-regular | #292B36 |
+| `mic.png` | [microphone](https://img.icons8.com/fluency-systems-regular/96/microphone.png) | fluency-systems-regular | #292B36 |
+| `moon.png` | [moon](https://img.icons8.com/fluency-systems-regular/96/moon.png) | fluency-systems-regular | #292B36 |
+| `notebook.png` | [journal](https://img.icons8.com/fluency-systems-regular/96/journal.png) | fluency-systems-regular | #292B36 |
+| `pause.png` | [pause](https://img.icons8.com/fluency-systems-filled/96/pause.png) | fluency-systems-filled | #292B36 |
+| `pen.png` | [pen](https://img.icons8.com/fluency-systems-regular/96/pen.png) | fluency-systems-regular | #292B36 |
+| `play.png` | [play](https://img.icons8.com/fluency-systems-filled/96/play.png) | fluency-systems-filled | #292B36 |
+| `play-white.png` | [play](https://img.icons8.com/fluency-systems-filled/96/play.png) | fluency-systems-filled | #FFFFFF |
+| `plus.png` | [plus-math](https://img.icons8.com/fluency-systems-regular/96/plus-math.png) | fluency-systems-regular | #292B36 |
+| `refresh.png` | [refresh](https://img.icons8.com/fluency-systems-regular/96/refresh.png) | fluency-systems-regular | #292B36 |
+| `restore.png` | [undo](https://img.icons8.com/fluency-systems-regular/96/undo.png) | fluency-systems-regular | #292B36 |
+| `recycle.png` | [recycle-sign](https://img.icons8.com/fluency-systems-regular/96/recycle-sign.png) | fluency-systems-regular | #292B36 |
+| `search.png` | [search](https://img.icons8.com/fluency-systems-regular/96/search.png) | fluency-systems-regular | #292B36 |
+| `sparkles.png` | [sparkling](https://img.icons8.com/fluency-systems-regular/96/sparkling.png) | fluency-systems-regular | #292B36 |
+| `storage.png` | [storage](https://img.icons8.com/fluency-systems-regular/96/storage.png) | fluency-systems-regular | #292B36 |
+| `sun.png` | [sun](https://img.icons8.com/fluency-systems-regular/96/sun.png) | fluency-systems-regular | #292B36 |
+| `tag.png` | [price-tag](https://img.icons8.com/fluency-systems-regular/96/price-tag.png) | fluency-systems-regular | #292B36 |
+| `trash.png` | [trash](https://img.icons8.com/fluency-systems-regular/96/trash.png) | fluency-systems-regular | #292B36 |
+| `video.png` | [video](https://img.icons8.com/fluency-systems-regular/96/video.png) | fluency-systems-regular | #292B36 |
+| `waveform.png` | [audio-wave](https://img.icons8.com/fluency-systems-regular/96/audio-wave.png) | fluency-systems-regular | #292B36 |
+| `nav-diary.png` | [journal](https://img.icons8.com/fluency-systems-regular/96/journal.png) | fluency-systems-regular | #292B36 |
+| `nav-diary-active.png` | [journal](https://img.icons8.com/fluency-systems-regular/96/journal.png) | fluency-systems-regular | #B94C6B |
+| `nav-wellbeing.png` | [heart-with-pulse](https://img.icons8.com/fluency-systems-regular/96/heart-with-pulse.png) | fluency-systems-regular | #292B36 |
+| `nav-wellbeing-active.png` | [heart-with-pulse](https://img.icons8.com/fluency-systems-regular/96/heart-with-pulse.png) | fluency-systems-regular | #4F7F3B |
+| `nav-insights.png` | [statistics](https://img.icons8.com/fluency-systems-regular/96/statistics.png) | fluency-systems-regular | #292B36 |
+| `nav-insights-active.png` | [statistics](https://img.icons8.com/fluency-systems-regular/96/statistics.png) | fluency-systems-regular | #A96114 |
+| `nav-profile.png` | [user](https://img.icons8.com/fluency-systems-regular/96/user.png) | fluency-systems-regular | #292B36 |
+| `nav-profile-active.png` | [user](https://img.icons8.com/fluency-systems-regular/96/user.png) | fluency-systems-regular | #6D4F99 |
+| `persons.png` | [contacts](https://img.icons8.com/fluency-systems-regular/96/contacts.png) | fluency-systems-regular | #292B36 |
+| `grid.png` | [grid](https://img.icons8.com/fluency-systems-regular/96/grid.png) | fluency-systems-regular | #292B36 |

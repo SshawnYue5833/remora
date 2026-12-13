@@ -10,7 +10,7 @@
 | AppID | Test AppID `wx1acffb56e0850b81` (developer's test account) |
 | Automation | `miniprogram-automator` over `ws://127.0.0.1:9420` |
 | Node / npm | Node 24.15.0 / npm 11.12.1 |
-| Miniprogram package | 0.77 MB (< 2 MB main-package budget) |
+| Miniprogram package | 0.78 MB (< 2 MB main-package budget) |
 
 Commands:
 
@@ -27,11 +27,13 @@ npm run visual
 
 Raw output is retained in:
 
-- `design/test-output.txt`
-- `design/e2e-output.txt`
-- `design/nav-output.txt`
-- `design/media-output.txt`
-- `design/persistence-output.txt`
+- `design/test-output.txt` — current 122-check logic/static run.
+- `design/nav-output.txt` — 16-check tab-root run.
+- `design/media-output.txt` — 14-check media run.
+- `design/persistence-output.txt` — 14-check restart run.
+- `design/e2e-output.txt` — the latest icon-era E2E attempt stopped at the
+  seed-count guard because an existing user page was present; it is not a
+  functional failure and was deliberately not followed by a reset.
 
 ## 2. Build and launch
 
@@ -66,6 +68,11 @@ Raw output is retained in:
 | Restart persistence (`persistence.cjs`) | **14** | **0 failed** |
 | **Total automated assertions** | **230** | **0 failed** |
 
+These functional suites were executed on the 22-page seeded state **before** the
+existing user-created page appeared. They were not re-run afterwards because the
+E2E cleanup resets the demo seed; the user page is intentionally preserved.
+The icon change is asset-only and was verified separately in section 5.
+
 ### 3.1 Logic and static checks
 
 `tests/core.ts` covers:
@@ -92,7 +99,7 @@ Raw output is retained in:
 - JSON parsing for every Mini Program JSON file;
 - every `app.json` page has `.ts/.json/.wxml/.wxss`;
 - every `usingComponents` path resolves;
-- every referenced asset exists (54 direct references, plus all mood/nav icons);
+- every referenced asset exists (55 direct references, plus all mood/nav icons);
 - no `wx.uploadFile`, `wx.cloud`, `cloudPath`, `wx.request`, HTTP(S) URL or
   API-key pattern in product source;
 - no Japanese kana anywhere in product source;
@@ -204,14 +211,31 @@ Confirmed:
 
 - warm cream paper + white cards;
 - consistent pastel semantic palette;
-- ribbons, marker highlights, sticky notes and hand-drawn assets;
+- ribbons, marker highlights, sticky notes and hand-drawn illustrations;
 - compact pastel nav with safe area and no native home/back artifact on roots;
-- consistent rounded line-art icons and the 9-mood family;
+- **Icons8 Windows 11 Outline** utility icons (59 local PNGs) sized correctly at
+  20–52rpx, with ink idle state and rose/green/orange/lavender active tabs;
+- the nine custom mood faces remain the dedicated expressive family;
 - readable English/Chinese wrapping on the simulator viewport;
 - no emoji interface icons;
 - no dark navy dashboard theme.
 
-Evidence: `design/final/` and `design/e2e/`.
+### Icon replacement verification (2026-12-13)
+
+- Style: Icons8 `fluency-systems-regular` (Windows 11 Outline), plus matching
+  filled play/pause and favourite heart.
+- 59 PNGs downloaded into `miniprogram/assets/icons/`, recoloured to Remora ink
+  or the tab accent; no remote icon requests at runtime.
+- A 15-page simulator tour (home, editor, profile, wellbeing, insights, detail,
+  video detail, search, recycle, companion, handwriting, welcome, privacy)
+  completed with **no runtime console errors**.
+- Source list and attribution:
+  `design/icons8/ATTRIBUTION.md`; visible credit in Profile → About.
+- Screenshots: `design/icons8-final-ui/`; icon sheet:
+  `design/icons8-final.png`.
+
+Evidence: `design/icons8-final-ui/`, `design/icons8-final.png`,
+`design/icons8/ATTRIBUTION.md`, and earlier flow evidence in `design/e2e/`.
 
 ## 6. Not tested / requires a real device
 
@@ -228,9 +252,19 @@ Evidence: `design/final/` and `design/e2e/`.
 
 ## 7. Delivered state
 
-After the final runs, the simulator is left in **English**, with the **demo seed
-(22 pages)** restored. Test entries, drafts and test media were removed. The
-app is running in WeChat Developer Tools with no runtime errors.
+The simulator currently contains:
+
+- the 22-page demo seed;
+- **one existing user-created page that was deliberately preserved**;
+- no leftover drafts, test chat or automated test check-in;
+- the app UI restored to **Simplified Chinese** (the user's selection), with the
+  new Icons8 icon set.
+
+The functional suites in section 3 were run on the seeded state before that
+existing user page appeared. After it appeared, the reset-based full E2E was
+**not** re-run, to avoid deleting user data. The icon replacement itself was
+verified separately with the 15-page tour and the 122 static/logic checks, and
+the app is running in WeChat Developer Tools with no runtime errors.
 
 **No feature or test is claimed as device-verified unless it was executed on a
 physical phone; those items are listed above.**

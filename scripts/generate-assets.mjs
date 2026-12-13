@@ -100,8 +100,13 @@ const iconPaths = {
   chart: `<path d="M6 41h36M12 35V24M22 35V14M32 35V27M42 35V9"/>`,
 }
 
-for (const [name, inner] of Object.entries(iconPaths)) {
-  render(wrap(inner), join(ICONS, `${name}.png`), 96, 96, true)
+// Utility icons now come from Icons8 (npm run icons8); keep this generator
+// from overwriting them when regenerating mood art/illustrations/demo media.
+const GENERATE_UI_ICONS = false
+if (GENERATE_UI_ICONS) {
+  for (const [name, inner] of Object.entries(iconPaths)) {
+    render(wrap(inner), join(ICONS, `${name}.png`), 96, 96, true)
+  }
 }
 
 // tab icons: ink idle + accent active
@@ -111,9 +116,11 @@ const navIcons = {
   insights: { inner: `<path d="M7 41h34M12 37V26M22 37V16M32 37V28M41 37V10"/><path d="M8 13l7-4 7 4 8-6 9 4"/>` },
   profile: { inner: `<circle cx="24" cy="15" r="8"/><path d="M7 42c0-9.4 7.6-15 17-15s17 5.6 17 15"/>` },
 }
-for (const [name, { inner }] of Object.entries(navIcons)) {
-  for (const [suffix, color] of [['', INK], ['-active', ACCENTS[{ diary: 'rose', wellbeing: 'green', insights: 'orange', profile: 'lavender' }[name]]]]) {
-    render(wrap(inner, color), join(ICONS, `nav-${name}${suffix}.png`), 96, 96, true)
+if (GENERATE_UI_ICONS) {
+  for (const [name, { inner }] of Object.entries(navIcons)) {
+    for (const [suffix, color] of [['', INK], ['-active', ACCENTS[{ diary: 'rose', wellbeing: 'green', insights: 'orange', profile: 'lavender' }[name]]]]) {
+      render(wrap(inner, color), join(ICONS, `nav-${name}${suffix}.png`), 96, 96, true)
+    }
   }
 }
 

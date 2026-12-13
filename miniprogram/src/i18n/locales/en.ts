@@ -534,6 +534,7 @@ export const en = {
     logoutBody: 'Your pages stay on this device. You can log back in anytime.',
     about: 'About',
     aboutBody: 'A local-first multimedia diary built for WeChat.',
+    iconsCredit: 'Icons by Icons8 · icons8.com',
     version: 'Version {version}',
     searchRow: 'Search pages',
     privacyPage: 'Privacy & local storage',

@@ -6,8 +6,8 @@
   "scripts": {
     "assets": "node scripts/generate-assets.mjs",
     "icons8": "node scripts/fetch-icons8.mjs",
-    "iconsax": "node scripts/build-iconsax-nav.mjs",
     "wordmark": "node scripts/build-wordmark.cjs",
+    "checkin-art": "node scripts/build-checkin-scene.cjs",
     "test": "node scripts/run-tests.mjs",
     "e2e": "node scripts/e2e.cjs",
     "e2e:nav": "node scripts/nav-test.cjs",

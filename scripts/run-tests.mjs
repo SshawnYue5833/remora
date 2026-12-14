@@ -122,7 +122,7 @@ if (assetsOk) pass(`All ${assetRefs.size} referenced assets exist`)
 for (const mood of ['happy', 'excited', 'calm', 'grateful', 'neutral', 'tired', 'anxious', 'sad', 'frustrated']) {
   if (!exists(join(MP, 'assets', 'moods', `${mood}.png`))) fail(`Missing mood icon ${mood}`)
 }
-for (const nav of ['diary', 'wellbeing', 'insights', 'profile']) {
+for (const nav of ['home', 'explore', 'journey', 'profile']) {
   if (!exists(join(MP, 'assets', 'icons', `nav-${nav}.png`))) fail(`Missing nav icon ${nav}`)
   if (!exists(join(MP, 'assets', 'icons', `nav-${nav}-active.png`))) fail(`Missing active nav icon ${nav}`)
 }

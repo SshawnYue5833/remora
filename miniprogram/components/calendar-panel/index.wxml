@@ -1,13 +1,13 @@
-<view class="cal-card">
-  <view class="cal-top">
+<view class="cal-card {{expanded ? 'expanded' : ''}}">
+  <view wx:if="{{expanded}}" class="cal-top">
     <view
       class="month-block"
       bindtap="toggle"
       aria-role="button"
-      aria-label="{{expanded ? tr.home.collapseMonth : tr.home.expandMonth}}"
+      aria-label="{{tr.home.collapseMonth}}"
     >
       <text class="month-title">{{monthTitle}}</text>
-      <image class="chev {{expanded ? 'rot' : ''}}" src="/assets/icons/chevron-down.png" mode="aspectFit" />
+      <image class="chev rot" src="/assets/icons/chevron-down.png" mode="aspectFit" />
     </view>
 
     <view class="cal-actions">
@@ -16,7 +16,7 @@
         class="nav-btn"
         catchtap="onPrev"
         aria-role="button"
-        aria-label="{{expanded ? tr.home.previousMonth : tr.home.previousWeek}}"
+        aria-label="{{tr.home.previousMonth}}"
       >
         <image src="/assets/icons/chevron-left.png" mode="aspectFit" />
       </view>
@@ -24,7 +24,7 @@
         class="nav-btn"
         catchtap="onNext"
         aria-role="button"
-        aria-label="{{expanded ? tr.home.nextMonth : tr.home.nextWeek}}"
+        aria-label="{{tr.home.nextMonth}}"
       >
         <image src="/assets/icons/chevron-right.png" mode="aspectFit" />
       </view>
@@ -50,7 +50,17 @@
       <view class="num-wrap">
         <text class="num">{{item.day}}</text>
       </view>
-      <view class="entry-dot {{item.hasEntries ? 'show' : ''}}"></view>
+    </view>
+  </view>
+
+  <view wx:if="{{!expanded}}" class="see-all-row">
+    <view
+      class="see-all"
+      bindtap="toggle"
+      aria-role="button"
+      aria-label="{{tr.home.expandMonth}}"
+    >
+      <text>{{tr.home.seeAll}}</text>
     </view>
   </view>
 

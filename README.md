@@ -25,16 +25,28 @@ Screenshots show the Chinese UI; switch in Profile → Language.
 - **Brush wordmark** — a hand-brushed “Remora” with a white edge and yellow
   swipe, styled after the supplied *Atomic Habits* reference and baked to a
   local PNG (Caveat Brush, OFL); no header decorations.
-- **Icons8 utility icons + Iconsax navigation** — the Windows 11 Outline family
-  (`fluency-systems-regular`) for utility icons, and **Iconsax Linear** for the
-  four bottom-tab icons (MIT). The nine mood faces were redrawn as simple
-  monochrome line emoji in the supplied reference style; illustrations remain
-  Remora's own. Summary/stat icon tiles are enlarged 1.5× and pinned to the
-  top-right of each card.
-- **Four custom tabs** — Diary, Wellbeing, Insights, Profile, with a compact
-  floating paper navigation bar.
-- **Compact expandable calendar** — Monday-first week strip, swipe/arrow
-  navigation, month grid, entry dots and a Today shortcut.
+- **Icons8 icon set** — the Windows 11 Outline family
+  (`fluency-systems-regular`) for utility icons and the bottom navigation
+  (home, compass, clipboard, user-circle), with matching filled variants for
+  active tabs and the favourite heart. Idle nav icons are grey; active ones are
+  filled navy. The nine mood faces were redrawn as simple monochrome line emoji
+  in the supplied reference style; illustrations remain Remora's own.
+  Summary/stat icon tiles are enlarged 1.5× and pinned to the top-right of each
+  card.
+- **Bottom bar with centre +** — full-width white bar with rounded top corners:
+  Home, Explore, a raised yellow **+** button, Journey and Profile (mapping to
+  Diary, Wellbeing, Insights and Profile pages). The centre + opens a new page
+  from any tab (Home uses the selected date).
+- **Home header + expandable calendar** — custom top bar with the brush Remora
+  wordmark centred where the page title was, large “Hi, {name}” greeting with
+  avatar, then a borderless Monday-first week strip of circular date chips with
+  a solid-yellow selected day and a “See all” link. Swipe moves the week; “See
+  all” opens the month card with Today/arrows, entry dots and “Back to the week”.
+  On a day with no pages, the summary/timeline header is replaced by a yellow
+  “Today’s Check-in” card that links to Wellbeing, while the centre **+** stays.
+  Below the card, a “More ways to pause” slider shows two tiles per slide
+  (Morning + Evening, Gratitude + Breathing space) with dots, 4s auto-advance
+  and a play/pause button; tiles open the matching prompt or breathing circle.
 - **Multimedia, local only** — photos, video, voice and handwriting are copied
   into persistent Mini Program storage (`wx.env.USER_DATA_PATH`).
 - **Mood and wellbeing** — nine hand-drawn SVG-derived mood icons, intensity,
@@ -79,7 +91,6 @@ npm run e2e:media        # local photo copy, cleanup, voice/video checks
 npm run e2e              # full UI flow (create, AI, edit, recycle, handwriting…)
 npm run visual           # calendar/FAB screenshots
 npm run icons8           # re-download the local Icons8 utility icon set
-npm run iconsax          # rebuild the four Iconsax Linear tab icons
 ```
 
 Automation requires the project window to be open and automation enabled:
@@ -102,15 +113,16 @@ guarded so it will not overwrite them.
 
 ### Icon attribution
 
-Utility icons are from [Icons8](https://icons8.com/icons/all), Windows 11
-Outline style. The four bottom-tab icons are **Iconsax Linear** from
-[Iconsax](https://iconsax.io/) (MIT). Both sets are local PNGs, recoloured in
-Remora colours; the app never loads icons remotely. Credits are shown in
-Profile → About as “Icons by Icons8 · icons8.com” and
-“Nav icons by Iconsax · iconsax.io”. Exact source lists:
-[design/icons8/ATTRIBUTION.md](design/icons8/ATTRIBUTION.md) and
-[design/iconsax/ATTRIBUTION.md](design/iconsax/ATTRIBUTION.md). Confirm the
-appropriate Icons8 license before a commercial release; Iconsax is MIT.
+All UI icons — utility and bottom navigation — are from
+[Icons8](https://icons8.com/icons/all), Windows 11 Outline style
+(`fluency-systems-regular`) plus the matching filled style
+(`fluency-systems-filled`) for active tabs and the favourite heart. They are
+local PNGs recoloured in Remora colours; the app never loads icons remotely.
+Credits are shown in Profile → About as “Icons by Icons8 · icons8.com”. Exact
+source list: [design/icons8/ATTRIBUTION.md](design/icons8/ATTRIBUTION.md).
+Confirm the appropriate Icons8 license before a commercial release. The
+earlier Iconsax navigation experiment is archived under `design/iconsax/` and
+is no longer used.
 
 ### Wordmark font
 

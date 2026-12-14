@@ -5,7 +5,6 @@ import { dict, getLanguage, setNavigationTitle, t } from '../../src/i18n/index'
 import { dateKey, fullDateLabel, mediumDateLabel } from '../../src/utils/date'
 import { datesWithEntries, entriesOn, todaySummary } from '../../src/domain/stats'
 import { entryCardVM } from '../../src/domain/view-models'
-import { greetingLabel } from '../../src/utils/date'
 import { bus } from '../../src/utils/bus'
 import { confirmDanger, toastKey } from '../../src/utils/ui'
 import { hideHomeButton } from '../../src/utils/nav'
@@ -24,8 +23,13 @@ Page({
     entryCountLabel: '',
     dayLabel: '',
     draft: null as any,
+    slideGroups: [] as any[],
+    slideIndex: 0,
+    slideAutoplay: true,
     ready: false,
     calendarExpanded: false,
+    statusBarHeight: 20,
+    navBarHeight: 44,
   },
 
   onLoad() {
@@ -37,8 +41,20 @@ Page({
     this._langHandler = () => this.refresh()
     bus.on('language', this._langHandler)
     const app = getApp()
+    let statusBarHeight = 20
+    let navBarHeight = 44
+    try {
+      const info: any = (wx as any).getWindowInfo ? (wx as any).getWindowInfo() : wx.getSystemInfoSync()
+      const menu: any = (wx as any).getMenuButtonBoundingClientRect
+        ? (wx as any).getMenuButtonBoundingClientRect()
+        : null
+      statusBarHeight = info.statusBarHeight || 20
+      if (menu && menu.top) navBarHeight = (menu.top - statusBarHeight) * 2 + menu.height
+    } catch (e) {
+      // fall back to the defaults above
+    }
     const selected = (app && app.globalData && app.globalData.selectedDate) || dateKey()
-    this.setData({ selectedDate: selected })
+    this.setData({ selectedDate: selected, statusBarHeight, navBarHeight })
     this.refresh()
   },
 
@@ -78,13 +94,12 @@ Page({
         }
       : null
     const today = dateKey()
-    const greeting = greetingLabel(lang)
     this.setData({
       tr,
       lang,
       userName: user.name,
       initial: (user.name || 'R').slice(0, 1).toUpperCase(),
-      greetingText: lang === 'zh-CN' ? `${greeting}，` : `${greeting}, `,
+      greetingText: lang === 'zh-CN' ? `${tr.home.greeting}，` : `${tr.home.greeting}, `,
       selectedDate: selected,
       entryDates: datesWithEntries(all),
       entries,
@@ -94,6 +109,54 @@ Page({
         : t('common.counts.entries', { count: summary.entries }),
       dayLabel: `${selected === today ? `${tr.common.today} · ` : ''}${fullDateLabel(selected, lang)}`,
       draft,
+      slideGroups: [
+        {
+          key: 'g1',
+          tiles: [
+            {
+              key: 'morning',
+              kind: 'prompt',
+              label: tr.wellbeing.morningLabel,
+              text: tr.wellbeing.morningPrompt,
+              cta: tr.wellbeing.write,
+              tone: 'yellow',
+              icon: '/assets/icons/sun.png',
+            },
+            {
+              key: 'evening',
+              kind: 'prompt',
+              label: tr.wellbeing.eveningLabel,
+              text: tr.wellbeing.eveningPrompt,
+              cta: tr.wellbeing.write,
+              tone: 'lavender',
+              icon: '/assets/icons/moon.png',
+            },
+          ],
+        },
+        {
+          key: 'g2',
+          tiles: [
+            {
+              key: 'gratitude',
+              kind: 'prompt',
+              label: tr.wellbeing.gratitudeLabel,
+              text: tr.wellbeing.gratitudePrompt,
+              cta: tr.wellbeing.write,
+              tone: 'rose',
+              icon: '/assets/icons/heart.png',
+            },
+            {
+              key: 'breathing',
+              kind: 'breath',
+              label: tr.wellbeing.breathingTitle,
+              text: tr.wellbeing.breathingBody,
+              cta: tr.wellbeing.startBreathing,
+              tone: 'teal',
+              icon: '/assets/icons/flower.png',
+            },
+          ],
+        },
+      ],
       ready: true,
     })
     if (app) app.globalData.selectedDate = selected
@@ -119,6 +182,32 @@ Page({
 
   createEntry() {
     wx.navigateTo({ url: `/pages/editor/index?date=${this.data.selectedDate}` })
+  },
+
+  goCheckin() {
+    wx.reLaunch({ url: '/pages/wellbeing/index' })
+  },
+
+  onSlideTap(e: any) {
+    const key = e.currentTarget.dataset.key
+    if (key === 'morning' || key === 'evening' || key === 'gratitude') {
+      wx.navigateTo({ url: `/pages/editor/index?prompt=${key}` })
+    } else if (key === 'breathing') {
+      this.goBreathing()
+    }
+  },
+
+  onSlideChange(e: any) {
+    const current = e.detail && typeof e.detail.current === 'number' ? e.detail.current : 0
+    if (current !== this.data.slideIndex) this.setData({ slideIndex: current })
+  },
+
+  toggleAutoplay() {
+    this.setData({ slideAutoplay: !this.data.slideAutoplay })
+  },
+
+  goBreathing() {
+    wx.reLaunch({ url: '/pages/wellbeing/index?breath=1' })
   },
 
   continueDraft() {

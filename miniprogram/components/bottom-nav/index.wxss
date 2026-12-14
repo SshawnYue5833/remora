@@ -1,16 +1,16 @@
 .nav-shell {
   position: fixed;
-  left: 22rpx;
-  right: 22rpx;
-  bottom: calc(16rpx + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 50;
   display: flex;
-  align-items: center;
-  padding: 10rpx;
+  align-items: flex-start;
+  padding: 14rpx 14rpx calc(12rpx + env(safe-area-inset-bottom));
   background: #FFFFFF;
-  border: 1rpx solid var(--line);
-  border-radius: 38rpx;
-  box-shadow: 0 12rpx 32rpx rgba(11, 44, 80, 0.10);
+  border-top: 1rpx solid #EEF1F5;
+  border-radius: 46rpx 46rpx 0 0;
+  box-shadow: 0 -10rpx 30rpx rgba(11, 44, 80, 0.08);
 }
 
 .nav-item {
@@ -21,29 +21,22 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 28rpx;
-  transition: background 160ms ease;
-}
-
-.nav-item.active {
-  background: var(--tone-soft);
 }
 
 .nav-icon {
   width: 46rpx;
   height: 46rpx;
-  opacity: 0.62;
 }
 
 .nav-item.active .nav-icon {
-  opacity: 1;
   animation: navPop 220ms ease;
 }
 
 .nav-label {
-  margin-top: 2rpx;
+  margin-top: 6rpx;
   font-size: 20rpx;
   line-height: 1.2;
+  font-weight: 500;
   color: var(--muted);
   max-width: 100%;
   overflow: hidden;
@@ -52,8 +45,40 @@
 }
 
 .nav-item.active .nav-label {
-  color: var(--tone-deep);
-  font-weight: 700;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.nav-plus-slot {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.nav-plus {
+  width: 104rpx;
+  height: 104rpx;
+  margin-top: -58rpx;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 4rpx solid #FFFFFF;
+  box-shadow: 0 8rpx 20rpx rgba(248, 136, 56, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: transform 120ms ease;
+}
+
+.nav-plus:active {
+  transform: scale(0.94);
+}
+
+.nav-plus image {
+  width: 46rpx;
+  height: 46rpx;
 }
 
 @keyframes navPop {
@@ -61,8 +86,3 @@
   60% { transform: scale(1.06); }
   100% { transform: scale(1); }
 }
-
-.tone-yellow { --tone-soft: #FFF8D8; --tone-deep: #0B2C50; }
-.tone-green { --tone-soft: #C8E8FF; --tone-deep: #1B5E9E; }
-.tone-blue { --tone-soft: #C8E8FF; --tone-deep: #1B5E9E; }
-.tone-orange { --tone-soft: #FFF0E4; --tone-deep: #9C4A12; }

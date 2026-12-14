@@ -1,10 +1,10 @@
 {
   "navigationBarTitleText": "Remora",
+  "navigationStyle": "custom",
   "enablePullDownRefresh": false,
   "usingComponents": {
     "bottom-nav": "/components/bottom-nav/index",
     "calendar-panel": "/components/calendar-panel/index",
-    "diary-card": "/components/diary-card/index",
-    "empty-state": "/components/empty-state/index"
+    "diary-card": "/components/diary-card/index"
   }
 }

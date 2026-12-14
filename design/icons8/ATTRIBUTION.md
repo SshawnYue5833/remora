@@ -1,13 +1,16 @@
 # Icons8 Attribution
 
-Remora's utility icons are from **Icons8**, using the **Windows 11 Outline**
-style (`fluency-systems-regular`) plus the matching filled style for play/pause/favourite.
+Remora's icons are from **Icons8**, using the **Windows 11 Outline** style
+(`fluency-systems-regular`), the matching filled style (`fluency-systems-filled`) for active states and
+play/pause/favourite, and the bottom-navigation set (home, compass, clipboard,
+user-male-circle).
 
 - Source: https://icons8.com/icons/all
 - Style: https://icons8.com/icons/set/windows-11--style-fluency-systems-regular
 - License: https://icons8.com/license
-- Icons were downloaded on 2026-12-13 and recoloured locally to the Remora ink
-  or tab accent. The app does not load Icons8 remotely.
+- Icons were downloaded on 2026-12-13/14 and recoloured locally to Remora ink,
+  muted grey for idle navigation or orange for the favourite heart. The app
+  does not load Icons8 remotely.
 - Free-license attribution is shown in Profile → About as
   "Icons by Icons8 · icons8.com". Confirm the appropriate Icons8 license before
   a commercial release.
@@ -63,5 +66,13 @@ style (`fluency-systems-regular`) plus the matching filled style for play/pause/
 | `trash.png` | [trash](https://img.icons8.com/fluency-systems-regular/96/trash.png) | fluency-systems-regular | #0B2C50 |
 | `video.png` | [video](https://img.icons8.com/fluency-systems-regular/96/video.png) | fluency-systems-regular | #0B2C50 |
 | `waveform.png` | [audio-wave](https://img.icons8.com/fluency-systems-regular/96/audio-wave.png) | fluency-systems-regular | #0B2C50 |
+| `nav-home.png` | [home](https://img.icons8.com/fluency-systems-regular/96/home.png) | fluency-systems-regular | #7D8CA3 |
+| `nav-home-active.png` | [home](https://img.icons8.com/fluency-systems-filled/96/home.png) | fluency-systems-filled | #0B2C50 |
+| `nav-explore.png` | [compass](https://img.icons8.com/fluency-systems-regular/96/compass.png) | fluency-systems-regular | #7D8CA3 |
+| `nav-explore-active.png` | [compass](https://img.icons8.com/fluency-systems-filled/96/compass.png) | fluency-systems-filled | #0B2C50 |
+| `nav-journey.png` | [clipboard](https://img.icons8.com/fluency-systems-regular/96/clipboard.png) | fluency-systems-regular | #7D8CA3 |
+| `nav-journey-active.png` | [clipboard](https://img.icons8.com/fluency-systems-filled/96/clipboard.png) | fluency-systems-filled | #0B2C50 |
+| `nav-profile.png` | [user-male-circle](https://img.icons8.com/fluency-systems-regular/96/user-male-circle.png) | fluency-systems-regular | #7D8CA3 |
+| `nav-profile-active.png` | [user-male-circle](https://img.icons8.com/fluency-systems-filled/96/user-male-circle.png) | fluency-systems-filled | #0B2C50 |
 | `persons.png` | [contacts](https://img.icons8.com/fluency-systems-regular/96/contacts.png) | fluency-systems-regular | #0B2C50 |
 | `grid.png` | [grid](https://img.icons8.com/fluency-systems-regular/96/grid.png) | fluency-systems-regular | #0B2C50 |

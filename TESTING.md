@@ -212,10 +212,10 @@ Confirmed:
 - light white paper + white cards with navy ink;
 - consistent three-colour GTD palette (bright yellow, orange, blue);
 - solid section labels, marker highlights, sticky notes and illustrations;
-- compact paper nav with safe area and no native home/back artifact on roots;
-- **Icons8 Windows 11 Outline** utility icons plus **Iconsax Linear** bottom-tab
-  icons (local PNGs) sized correctly at 20–52rpx, with navy idle state and
-  yellow/orange/blue active tabs;
+- full-width rounded-top bottom bar with Home / Explore / + / Journey / Profile,
+  safe area, and no native home/back artifact on roots;
+- **Icons8 Windows 11** icons everywhere (local PNGs): grey outline navigation
+  icons when idle, filled navy icons when active, 46rpx tabs;
 - the nine mood faces are monochrome line emoji in the supplied reference style;
   soft-tinted tiles/deep labels carry the mood colour;
 - readable English/Chinese wrapping on the simulator viewport;
@@ -225,17 +225,18 @@ Confirmed:
 ### Icon replacement verification (2026-12-13)
 
 - Style: Icons8 `fluency-systems-regular` (Windows 11 Outline), plus matching
-  filled play/pause and favourite heart.
-- 59 PNGs downloaded into `miniprogram/assets/icons/`, recoloured to Remora ink
-  or the tab accent; no remote icon requests at runtime.
+  `fluency-systems-filled` for active navigation, play/pause and favourite heart.
+- 59 PNGs in `miniprogram/assets/icons/`, recoloured to Remora ink, muted grey
+  `#7D8CA3` for idle navigation or orange for the favourite heart; no remote
+  icon requests at runtime.
 - A 15-page simulator tour (home, editor, profile, wellbeing, insights, detail,
   video detail, search, recycle, companion, handwriting, welcome, privacy)
   completed with **no runtime console errors**.
-- Source lists and attribution:
-  `design/icons8/ATTRIBUTION.md` (utility) and
-  `design/iconsax/ATTRIBUTION.md` (nav); visible credits in Profile → About.
-- Bottom tabs use Iconsax Linear `book-saved`, `heart`, `chart`, `profile`
-  (MIT), rendered locally in ink/accent states.
+- Source list and attribution: `design/icons8/ATTRIBUTION.md`; visible credit
+  in Profile → About is “Icons by Icons8 · icons8.com”.
+- Bottom tabs use Icons8 `home`, `compass`, `clipboard` and `user-male-circle`
+  (outline grey idle, filled navy active). The earlier Iconsax experiment is
+  archived under `design/iconsax/` and is no longer used.
 - Mood faces: nine monochrome line emoji were redrawn locally from the supplied
   expression reference (no stock image copied) and regenerated via
   `npm run assets`; Pastel tiles/labels still carry mood colour.
@@ -251,15 +252,50 @@ Confirmed:
 - Applied globally: page/card surfaces, ink/muted/line tokens, solid section
   labels, yellow primary buttons/markers, active tab tints, calendar selection,
   inputs, media chips, AI reflection card, initials/credits.
-- Page backdrops are flat bright white (all radial washes removed); the masthead
-  and day-section header use 1rpx `#E4EAF1` hairline borders in the supplied
+- Page backdrops are flat bright white (all radial washes removed); the day
+  section header uses a 1rpx `#E4EAF1` hairline border in the supplied
   reference style.
+- Home header uses a **custom navigation bar** (`navigationStyle: custom`):
+  brush Remora wordmark (300rpx) centred at the top of the screen in the native
+  “Diary” title position, capsule clear on the right; header search icon
+  removed. Status bar/nav values in the simulator: 54px / 40px. Below it: large
+  bold “Hi, {name}” greeting with the avatar on the right, then a borderless
+  week strip of circular date chips (selected day = solid yellow circle, bold
+  weekday label) and a right-aligned “See all” link. The tagline and marker
+  highlight were removed; “See all” expands the month card, where entry dots
+  and Today/arrow controls remain.
+- Empty selected days now show the “Today’s Check-in” block: a header row with
+  the title and a compact orange Check-in pill **above** the yellow-orange card
+  (local sun/hills/pines illustration), both opening Wellbeing — instead of
+  summary cards, the day header and the old empty-state panel; the
+  centre **+** in the bottom bar remains. Verified on today’s empty date
+  (0 entries) and on 13 Dec with entries (summary + timeline unchanged); no
+  console errors.
+- Below the check-in card, the “More ways to pause” gateway slider has **two
+  slides with two tiles each** — Morning + Evening, Gratitude + Breathing space
+  (A quiet companion slide removed). Two pagination dots (active = ink pill) and
+  a round play/pause toggle sit below. Verified: 2 groups / 4 tiles in page
+  data; auto-advance moved slideIndex 0 → 1 after ~4s with autoplay on; pause
+  toggle keeps the index steady; both slides captured in
+  `design/theme-v2/home-more-1.png` and `home-more-2.png` (paused) and
+  `home-more.png` (autoplaying); the Breathing tile opens
+  `pages/wellbeing/index` with `breathing: true`. No console errors; 23 entries
+  and “testing” preserved.
+- Bottom bar rebuilt to match the supplied reference: full-width white bar with
+  rounded top corners; labels Home, Explore, raised yellow **+**, Journey,
+  Profile (page titles unchanged). Icons are now all **Icons8** Windows 11:
+  `home`, `compass`, `clipboard`, `user-male-circle`; idle = regular outline
+  tinted grey `#7D8CA3`, active = filled style tinted navy `#0B2C50`; no pill
+  highlight. The separate home FAB was removed; the centre **+** opens
+  `pages/editor/index` (Home passes the selected date) and was verified to
+  open/close without creating a draft or entry.
 - Brand header rebuilt as a single local PNG: brush-lettered “Remora” with white
   edge and yellow swipe (Caveat Brush, OFL). The fish mark and sparkle were
   removed from the header per the final direction. No runtime font request;
   `scripts/build-wordmark.cjs` reproduces the PNG.
-- Utility icons and mood faces recoloured navy; Iconsax nav icons rebuilt in
-  the new idle/accent colours; welcome/empty-state illustrations recoloured.
+- Utility icons and mood faces recoloured navy; navigation icons now come from
+  Icons8 (grey outline idle, filled navy active); welcome/empty-state
+  illustrations recoloured.
 - A 13-screen simulator tour (`home`, `calendar-expanded`, `wellbeing`,
   `insights`, `profile`, `profile-bottom`, `editor-top`, `editor-tools`,
   `detail`, `search`, `recycle`, `welcome`, `privacy`) completed with no

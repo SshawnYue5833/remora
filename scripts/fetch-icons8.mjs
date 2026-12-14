@@ -66,7 +66,15 @@ const ICONS_MAP = [
   ['trash', 'trash'],
   ['video', 'video'],
   ['waveform', 'audio-wave'],
-  // Bottom-navigation icons are supplied by Iconsax; see build-iconsax-nav.mjs.
+  // Bottom navigation: outline grey when idle, filled navy when active.
+  ['nav-home', 'home', REGULAR, '#7D8CA3'],
+  ['nav-home-active', 'home', FILLED, INK],
+  ['nav-explore', 'compass', REGULAR, '#7D8CA3'],
+  ['nav-explore-active', 'compass', FILLED, INK],
+  ['nav-journey', 'clipboard', REGULAR, '#7D8CA3'],
+  ['nav-journey-active', 'clipboard', FILLED, INK],
+  ['nav-profile', 'user-male-circle', REGULAR, '#7D8CA3'],
+  ['nav-profile-active', 'user-male-circle', FILLED, INK],
   ['persons', 'contacts'],
   ['grid', 'grid'],
 ]
@@ -120,14 +128,17 @@ async function main() {
 
   const attribution = `# Icons8 Attribution
 
-Remora's utility icons are from **Icons8**, using the **Windows 11 Outline**
-style (\`${REGULAR}\`) plus the matching filled style for play/pause/favourite.
+Remora's icons are from **Icons8**, using the **Windows 11 Outline** style
+(\`${REGULAR}\`), the matching filled style (\`${FILLED}\`) for active states and
+play/pause/favourite, and the bottom-navigation set (home, compass, clipboard,
+user-male-circle).
 
 - Source: https://icons8.com/icons/all
 - Style: https://icons8.com/icons/set/windows-11--style-${REGULAR}
 - License: https://icons8.com/license
-- Icons were downloaded on 2026-12-13 and recoloured locally to the Remora ink
-  or tab accent. The app does not load Icons8 remotely.
+- Icons were downloaded on 2026-12-13/14 and recoloured locally to Remora ink,
+  muted grey for idle navigation or orange for the favourite heart. The app
+  does not load Icons8 remotely.
 - Free-license attribution is shown in Profile → About as
   "Icons by Icons8 · icons8.com". Confirm the appropriate Icons8 license before
   a commercial release.

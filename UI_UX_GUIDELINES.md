@@ -12,7 +12,7 @@ diary, not a copied infographic:
 | Three-colour editorial palette | Navy ink, bright yellow, orange and blue only |
 | Big expressive headings with selected words highlighted | 44–52rpx navy headings; bright yellow marker under names/dates |
 | Colour-coded section labels | Solid yellow/orange/blue pills with navy text |
-| Friendly line illustrations | Local Icons8/Iconsax utility icons + custom mood faces/illustrations |
+| Friendly line illustrations | Local Icons8 utility and navigation icons + custom mood faces/illustrations |
 | Generous spacing despite many colours | 28rpx outer padding, 20–30rpx card padding, clear vertical rhythm |
 | A colour key with consistent meaning | Documented semantic mapping reused across Diary, Mood, Insights and Profile |
 | Notebook details | Faint ruled writing area, tape motifs and sticky-note prompts |
@@ -93,9 +93,9 @@ localized mood label.
 
 - Page background: flat bright white `#FFFFFF` everywhere; no tinted washes or
   dark panels.
-- Section borders: 1rpx `#E4EAF1` hairlines under the masthead and section
-  headers, in the clean style of the supplied reference; white cards keep their
-  `#D3DCE6` outline.
+- Section borders: 1rpx `#E4EAF1` hairlines under section headers, in the clean
+  style of the supplied reference; white cards keep their `#D3DCE6` outline.
+  The home header flows straight into the week strip with no dividing line.
 - Cards: white, 1rpx `#D3DCE6` outline, 26–32rpx radius, navy-tinted shadow
   `0 8rpx 24rpx rgba(11,44,80,.09)`.
 - Selected/featured card accents: a 6–8rpx coloured left bar or top tab.
@@ -125,10 +125,11 @@ localized mood label.
   are downloaded into `miniprogram/assets/icons/`, recoloured to Remora ink and
   tab accents, and never loaded remotely. Attribution appears in
   Profile → About and `design/icons8/ATTRIBUTION.md`.
-- **Bottom navigation:** **Iconsax Linear** (MIT) for Diary, Wellbeing,
-  Insights and Profile. The idle icons are ink; the active variants are
-  recoloured to orange/blue/navy and sit in a soft tinted pill.
-  Sources: `design/iconsax-source/`, `design/iconsax/ATTRIBUTION.md`.
+- **Bottom navigation:** **Icons8 Windows 11** icons — `home` (Home),
+  `compass` (Explore), `clipboard` (Journey) and `user-male-circle` (Profile).
+  Idle icons use the regular outline style tinted grey `#7D8CA3`; active icons
+  use the filled style tinted navy `#0B2C50`. Source list:
+  `design/icons8/ATTRIBUTION.md`.
 - **Mood icons:** nine custom **monochrome line faces** drawn to match the
   supplied emoji reference — circular ink outline, simple expressive features,
   transparent fill, 32px display size in a 3×3 grid. The soft-tinted tile and deep label
@@ -156,19 +157,42 @@ Mood concepts:
 
 ### Bottom navigation
 
-- Fixed white rounded bar, 1rpx outline, soft shadow, 22rpx side margins.
-- Four equal items, line icons + 20rpx labels.
-- Active item: soft yellow/orange/blue tinted pill + deep accent label and icon.
+- Fixed full-width white bar flush to the bottom edge, rounded top corners
+  (46rpx), faint top hairline and an upward soft shadow; safe-area padding.
+- Five equal slots: Home, Explore, a raised centre **+**, Journey, Profile.
+  They open the Diary, Wellbeing, Insights and Profile pages respectively; the
+  page navigation titles remain Diary / Wellbeing / Insights / Profile.
+- Tabs: 46rpx icon + 20rpx label. Idle = grey outline icon + muted label;
+  active = filled navy icon + bold navy label. No pill background.
+- Centre **+**: 104rpx yellow circle with white rim, navy plus glyph and soft
+  orange-tinted shadow, raised above the bar; opens the new-entry editor
+  (Home passes the selected date, other tabs default to today).
+- No separate floating New FAB; the centre + is the primary create action.
 - Roots use `reLaunch`; the native home button is hidden.
-- Safe-area padding; content reserves 280–300rpx at the bottom.
+- Content reserves 280–300rpx at the bottom.
+
+### Home header
+
+- Custom navigation bar (Diary page uses `navigationStyle: custom`): the brush
+  “Remora” wordmark (300rpx wide) is centred at the top of the screen in the
+  native title position, with status-bar and capsule-aware height from
+  `getWindowInfo`/`getMenuButtonBoundingClientRect`. No native page title and
+  no header search icon (search is in Profile → “Search diary”).
+- Greeting row: large bold “Hi, {name}” (localized) on the left, circular avatar
+  on the right; no tagline or marker highlight.
+- Week strip: seven equal columns, weekday abbreviation above a circular date
+  chip. Unselected chips are white with a faint border and soft shadow; the
+  selected day is a solid yellow circle with a bold weekday label. No entry dots
+  on the collapsed strip.
+- “See all” sits bottom-right under the strip and expands the month.
 
 ### Calendar panel
 
-- White card, month title + chevron, Today chip, round arrow buttons.
-- Week strip: 7 equal cells, weekday + date, yellow selected pill, entry dot.
-- Swipe left/right and arrow navigation move the week.
-- Expanded month: 42-cell Monday-first grid, faded adjacent months, dots, Today
-  outline, selected pill, “Back to the week”.
+- Collapsed: borderless week strip integrated into the header (above).
+- Swipe left/right moves the week; tapping a chip selects that date.
+- Expanded: white card with month title + chevron, Today chip, round arrow
+  buttons, and a 42-cell Monday-first grid with faded adjacent months, dots,
+  solid-yellow selected circle and “Back to the week”.
 - Expanding emits an event so the home FAB can hide and not cover content.
 
 ### Mood selector
@@ -195,8 +219,26 @@ Mood concepts:
 
 ### Empty states
 
-- Notebook/heart illustration, 30–32rpx title, muted body, optional pill action.
-- Dashed cool border, never a blank white void.
+- Diary home replaces the old empty-state panel with the **Check-in card**
+  whenever the selected day has no pages; summary cards and the day header are
+  hidden, and the yellow centre + in the bottom bar stays.
+- Check-in block: a header row with the “Today’s Check-in” title on the left
+  and a compact orange “Check-in” pill (right chevron) on the right, sitting
+  **above** the card. The yellow-to-orange rounded card below holds the prompt
+  “How are you feeling right now?”, supporting line, and the local
+  sun/hills/pines illustration at the bottom-right. Both the pill and card open
+  Wellbeing.
+- Below the card, “More ways to pause” is a gateway slider (two slides, **two
+  tiles per slide**): Morning + Evening, then Gratitude + Breathing space. Each
+  tile has its coloured soft card, icon badge, copy and Write/Start pill; the
+  Write tiles open the editor with that prompt, Breathing opens the Wellbeing
+  breathing circle (`?breath=1`). A quiet companion is intentionally not in the
+  home slider.
+- Slider chrome: 360rpx swiper with circular swipe, 4s auto-advance, two
+  pagination dots below (active dot is an ink pill), and a 56rpx round
+  play/pause button at the right that toggles auto-advance.
+- Other pages keep the notebook/heart illustration, 30–32rpx title, muted body,
+  optional pill action and dashed border.
 
 ### Dialogs and sheets
 
@@ -208,7 +250,7 @@ Mood concepts:
 
 ## 8. Layout and spacing
 
-- Page padding: 28rpx sides; 24rpx top; bottom padding for nav + FAB.
+- Page padding: 28rpx sides; 24rpx top; bottom padding for the bottom nav.
 - Vertical rhythm: 14–20rpx inside groups, 24–36rpx between sections.
 - Radii: 16–22rpx small controls, 26–32rpx cards, 999rpx pills.
 - Shadows: two soft levels only.
@@ -241,7 +283,7 @@ Mood concepts:
 - Native time picker remains 24-hour; the adjacent label is localized.
 - The bottom nav and save bars account for the home indicator.
 - Buttons have minimum 66–94rpx heights; important tap targets are ≥76rpx.
-- Icons8/Iconsax icons were checked at 32–96rpx against tone chips and dark
+- Icons8 icons were checked at 32–96rpx against tone chips and dark
   media overlays; the white play mark remains visible on the video badge.
 
 ## 11. Accessibility

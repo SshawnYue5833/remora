@@ -165,7 +165,6 @@
     </view>
     <view class="about-credit">
       <text user-select="{{true}}" class="credit-line">{{tr.profile.iconsCredit}}</text>
-      <text user-select="{{true}}" class="credit-line">{{tr.profile.iconsaxCredit}}</text>
     </view>
   </view>
 

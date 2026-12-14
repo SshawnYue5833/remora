@@ -43,7 +43,7 @@
 Pages own their UI state. Components are reusable and mostly receive prepared
 values:
 
-- `bottom-nav` — four roots, soft yellow/orange/blue active pill, reLaunch navigation.
+- `bottom-nav` — four tab roots plus a raised centre **+** (new-entry editor), full-width rounded-top bar, Home/Explore/Journey/Profile labels, Icons8 icons (filled navy active, grey outline idle), reLaunch navigation.
 - `calendar-panel` — self-contained week/month state, swipe handling and
   `select`/`expand` events.
 - `mood-selector` — 3×3 custom mood grid, emits `change`.

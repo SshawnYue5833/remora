@@ -535,32 +535,6 @@ button::after {
   padding-bottom: 300rpx;
 }
 
-.fab {
-  position: fixed;
-  right: 30rpx;
-  bottom: calc(196rpx + env(safe-area-inset-bottom));
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  height: 96rpx;
-  padding: 0 30rpx 0 24rpx;
-  border-radius: 999rpx;
-  background: var(--yellow);
-  border: 2rpx solid var(--yellow-line);
-  box-shadow: 0 10rpx 26rpx rgba(11, 44, 80, 0.18);
-  color: var(--ink);
-  font-size: 26rpx;
-  font-weight: 700;
-}
-.fab:active {
-  transform: scale(0.97);
-}
-.fab .icon {
-  width: 38rpx;
-  height: 38rpx;
-  margin-right: 10rpx;
-}
-
 /* -------------------------------------------------------------- animation */
 @media (prefers-reduced-motion: reduce) {
   .fade-up { animation: none; }

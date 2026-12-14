@@ -24,25 +24,36 @@ The user should feel like they are opening a beautifully organised notebook:
   orange emotion/important, blue media/info, navy reflection);
 - solid colour-coded section labels, marker strokes, sticky notes and small
   illustrations;
-- a compact floating tab bar that never looks like a dark corporate dock;
+- a full-width white bottom bar with rounded top corners, four tabs and a
+  raised yellow centre **+** for a new page, never a dark corporate dock;
 - generous spacing and a clear content hierarchy on narrow screens.
 
 ## 3. Functional requirements
 
 ### 3.1 Diary home
 
-- Greeting with the demo user name and avatar initial.
-- Compact seven-day calendar strip, Monday-first.
-- Month/year label, Today shortcut, previous/next controls, swipe support.
-- Expand/collapse a six-row month grid; entry dots; selection state.
+- Custom top navigation bar with the Remora wordmark centred in the native
+  title position (no header search icon; search is reachable from Profile);
+  large bold “Hi, {name}” greeting
+  with the circular avatar on the right.
+- Borderless seven-day calendar strip of circular date chips, Monday-first,
+  weekday labels above, selected day solid yellow; swipe support.
+- “See all” expands the month card with month/year label, Today shortcut,
+  previous/next controls and a six-row grid with entry dots and selection state.
 - Tapping a date updates the timeline immediately.
-- Three summary cards: pages on the selected day, photos on the selected day,
-  pages in the selected week.
+- When the selected day has pages: three summary cards (pages on the day, photos
+  on the day, pages in the week), the day header and the timeline.
 - Timeline of pages for the selected day, newest first.
 - Each card can show time, title, preview, mood, favourite, AI badge and media
   thumbnails/indicators.
 - Draft continuation card when an unsaved new page exists.
-- Empty state with a “write this day” action.
+- When the selected day has no pages: summary cards, day header and the old
+  empty-state panel are hidden; a “Today’s Check-in” card (prompt, illustration,
+  Check-in pill above the card, both linking to Wellbeing) is shown instead,
+  followed by a “More ways to pause” gateway slider: two slides of two tiles
+  each — Morning + Evening, Gratitude + Breathing space — with dots, 4s
+  auto-advance and a play/pause button. Write tiles open the editor with the
+  prompt; Breathing opens the Wellbeing breathing circle.
 - Prominent New action, hidden while the month grid is expanded.
 - Refresh on return from editor/detail; selected date persists across tabs.
 

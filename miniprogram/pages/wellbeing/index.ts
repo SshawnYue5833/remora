@@ -40,7 +40,7 @@ Page({
     breathPhaseLabel: '',
   },
 
-  onLoad() {
+  onLoad(options: any) {
     const user = authService.currentUser()
     if (!user) {
       wx.reLaunch({ url: '/pages/welcome/index' })
@@ -48,6 +48,9 @@ Page({
     }
     this.setData({ lang: getLanguage(), tr: dict() })
     this.refresh()
+    if (options && options.breath === '1') {
+      setTimeout(() => this.startBreathing(), 160)
+    }
   },
 
   onShow() {

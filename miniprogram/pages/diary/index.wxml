@@ -91,18 +91,6 @@
   </view>
 
   <view wx:elif="{{ready}}" class="checkin-section">
-    <view class="checkin-head">
-      <text class="checkin-title">{{tr.home.checkinTitle}}</text>
-      <view
-        class="checkin-btn"
-        bindtap="goCheckin"
-        aria-role="button"
-        aria-label="{{tr.home.checkinCta}}"
-      >
-        <text>{{tr.home.checkinCta}}</text>
-        <image class="checkin-btn-icon" src="/assets/icons/chevron-right.png" mode="aspectFit" />
-      </view>
-    </view>
     <view
       class="checkin-card"
       bindtap="goCheckin"
@@ -112,6 +100,15 @@
       <view class="checkin-copy">
         <text class="checkin-heading">{{tr.home.checkinHeading}}</text>
         <text class="checkin-sub">{{tr.home.checkinBody}}</text>
+        <view
+          class="checkin-btn"
+          catchtap="goCheckin"
+          aria-role="button"
+          aria-label="{{tr.home.checkinCta}}"
+        >
+          <text>{{tr.home.checkinCta}}</text>
+          <image class="checkin-btn-icon" src="/assets/icons/chevron-right.png" mode="aspectFit" />
+        </view>
       </view>
       <image class="checkin-art" src="/assets/illustrations/checkin-scene.png" mode="aspectFit" />
     </view>

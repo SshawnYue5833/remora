@@ -116,28 +116,13 @@
 
 /* ------------------------------------------------------------- check-in */
 .checkin-section {
-  margin-top: 10rpx;
-}
-
-.checkin-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16rpx;
-}
-
-.checkin-title {
-  display: block;
-  font-size: 32rpx;
-  font-weight: 800;
-  letter-spacing: -0.2rpx;
-  color: var(--ink);
+  margin-top: 18rpx;
 }
 
 .checkin-card {
   position: relative;
   min-height: 380rpx;
-  padding: 32rpx 30rpx 0;
+  padding: 32rpx 30rpx 28rpx;
   border-radius: 34rpx;
   background: linear-gradient(140deg, #FFDF66 0%, #FFD020 48%, #FFB43C 100%);
   border: 1rpx solid #F5C24A;
@@ -181,6 +166,7 @@
   display: inline-flex;
   align-items: center;
   height: 64rpx;
+  margin-top: 20rpx;
   padding: 0 18rpx 0 26rpx;
   border-radius: 999rpx;
   background: var(--orange);

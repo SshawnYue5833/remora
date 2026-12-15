@@ -222,12 +222,12 @@ Mood concepts:
 - Diary home replaces the old empty-state panel with the **Check-in card**
   whenever the selected day has no pages; summary cards and the day header are
   hidden, and the yellow centre + in the bottom bar stays.
-- Check-in block: a header row with the “Today’s Check-in” title on the left
-  and a compact orange “Check-in” pill (right chevron) on the right, sitting
-  **above** the card. The yellow-to-orange rounded card below holds the prompt
-  “How are you feeling right now?”, supporting line, and the local
-  sun/hills/pines illustration at the bottom-right. Both the pill and card open
-  Wellbeing.
+- Check-in card: a yellow-to-orange rounded card holding the prompt “How are
+  you feeling right now?”, the supporting line, a compact orange “Check-in”
+  pill (right chevron) **inside** the card beneath the copy, and the local
+  sun/hills/pines illustration at the bottom-right. There is no separate
+  “Today’s Check-in” title row or button above the card. Both the pill and the
+  card open Wellbeing.
 - Below the card, “More ways to pause” is a gateway slider (two slides, **two
   tiles per slide**): Morning + Evening, then Gratitude + Breathing space. Each
   tile has its coloured soft card, icon badge, copy and Write/Start pill; the

@@ -48,8 +48,8 @@ The user should feel like they are opening a beautifully organised notebook:
   thumbnails/indicators.
 - Draft continuation card when an unsaved new page exists.
 - When the selected day has no pages: summary cards, day header and the old
-  empty-state panel are hidden; a “Today’s Check-in” card (prompt, illustration,
-  Check-in pill above the card, both linking to Wellbeing) is shown instead,
+  empty-state panel are hidden; a check-in card (prompt, illustration, and a
+  Check-in pill inside the card, both linking to Wellbeing) is shown instead,
   followed by a “More ways to pause” gateway slider: two slides of two tiles
   each — Morning + Evening, Gratitude + Breathing space — with dots, 4s
   auto-advance and a play/pause button. Write tiles open the editor with the

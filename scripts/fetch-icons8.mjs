@@ -66,6 +66,7 @@ const ICONS_MAP = [
   ['trash', 'trash'],
   ['video', 'video'],
   ['waveform', 'audio-wave'],
+  ['pulse', 'pulse', REGULAR, '#FFD020'],
   // Bottom navigation: outline grey when idle, filled navy when active.
   ['nav-home', 'home', REGULAR, '#7D8CA3'],
   ['nav-home-active', 'home', FILLED, INK],

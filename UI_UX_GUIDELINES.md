@@ -202,9 +202,15 @@ Mood concepts:
 
 ### Diary card
 
-- White card, left tone bar, time/stamp, title, 3-line preview.
+- Soft duotone card: a subtle diagonal gradient background + matching border
+  + coloured left accent bar and stamp dot, chosen per entry from a stable
+  hash of its id (`palette: 0–5` in the view model), so a list never looks
+  monotonous. The six pairings are honey/ink, powder-sky/orange,
+  apricot/ink, mist/blue, butter/orange and sky/denim.
+- Time/stamp, title, 3-line preview.
 - Thumbnails: one large, two half-width, three thirds; `+N` overlay.
-- Mood pill, AI chip, favourite heart, media count chips, tags.
+- Mood pill (keeps the mood's own tone), AI chip, favourite heart, media count
+  chips, tags.
 - Deleted label for recycle-list variants where used.
 
 ### Buttons
@@ -219,17 +225,16 @@ Mood concepts:
 
 - No summary cards (Pages / Photos / This week), no “The pages of this day”
   overline and no entry-count chip.
-- A date-only heading sits above the timeline, keeping the section hairline
-  below: a small glowing yellow dot, then “Today · Tuesday, December 15” in
-  36rpx weight 800 navy with tight tracking (the highlighter marker was
+- A date-only heading sits above the timeline with **no divider line**
+  underneath: a small glowing yellow dot, then “Today · Tuesday, December 15”
+  in 36rpx weight 800 navy with tight tracking (the highlighter marker was
   removed).
 - At the right of that heading row — directly below “See all” — sits the
   animated sun character (same CSS sun: shaded sphere body, face, spinning
   rays, pulsing glow, floating tilt), scaled to 0.56 inside the header instead
-  of floating at the bottom. It is shifted down (`translateY(46rpx)`, z-index 5)
-  so its lower edge overlaps the top-right rounded corner of the first entry
-  card by roughly 15rpx, crossing the section hairline. Tapping it opens the
-  Quick check-in sheet.
+  of floating at the bottom. It is shifted down (`translateY(46rpx)`, z-index
+  5) so its lower edge overlaps the top-right rounded corner of the first
+  entry card. Tapping it opens the Quick check-in sheet.
 - Sun face motion (shared by both suns): eyes blink (`sunBlink`, 4.6s) and
   the smile flexes/widens (`sunMouth`, 3.2s) in addition to the ray spin, glow
   pulse and float.
@@ -272,6 +277,11 @@ Mood concepts:
   the bottom bar (`bottom: calc(146rpx + safe-area)`). It opens the editor for
   the selected date. The card’s subtitle and Thought/Gratitude/Mood/Note chips
   were removed with the card.
+- **Insights FAB:** a navy pill sits immediately left of the + FAB, vertically
+  centred with it (`right: 156rpx`, `bottom: calc(158rpx + safe-area)`, 84rpx
+  tall): yellow Icons8 `pulse` icon + white bold “Insights” label (localized).
+  Tapping it opens the Insights page (`reLaunch` to `/pages/insights/index`).
+  Both floating controls are always visible on Home.
 - On empty days the dashed box below the check-in card still reads “No entries
   logged yet today” and “Tap the yellow + at the bottom-right whenever you
   want to capture a moment.” The old “More ways to pause” slider and centre

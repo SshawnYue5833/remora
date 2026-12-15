@@ -50,7 +50,11 @@ Screenshots show the Chinese UI; switch in Profile → Language.
   check-in and refreshes Home.
   Below the card sits a dashed “No entries logged yet today” box, and a yellow
   floating **+** button is always fixed in the bottom-right corner to start a
-  new page (the earlier “Add a new entry” card and slider were removed).
+  new page (the earlier “Add a new entry” card and slider were removed). Next to
+  it, a navy **Insights** pill with a yellow pulse icon jumps straight to the
+  Insights page. On entry days the timeline cards use six soft duotone palettes
+  picked per entry (honey, sky, apricot, mist, butter, denim) instead of plain
+  white cards.
 - **Multimedia, local only** — photos, video, voice and handwriting are copied
   into persistent Mini Program storage (`wx.env.USER_DATA_PATH`).
 - **Mood and wellbeing** — nine hand-drawn SVG-derived mood icons, intensity,

@@ -66,6 +66,7 @@ user-male-circle).
 | `trash.png` | [trash](https://img.icons8.com/fluency-systems-regular/96/trash.png) | fluency-systems-regular | #0B2C50 |
 | `video.png` | [video](https://img.icons8.com/fluency-systems-regular/96/video.png) | fluency-systems-regular | #0B2C50 |
 | `waveform.png` | [audio-wave](https://img.icons8.com/fluency-systems-regular/96/audio-wave.png) | fluency-systems-regular | #0B2C50 |
+| `pulse.png` | [pulse](https://img.icons8.com/fluency-systems-regular/96/pulse.png) | fluency-systems-regular | #FFD020 |
 | `nav-home.png` | [home](https://img.icons8.com/fluency-systems-regular/96/home.png) | fluency-systems-regular | #7D8CA3 |
 | `nav-home-active.png` | [home](https://img.icons8.com/fluency-systems-filled/96/home.png) | fluency-systems-filled | #0B2C50 |
 | `nav-explore.png` | [compass](https://img.icons8.com/fluency-systems-regular/96/compass.png) | fluency-systems-regular | #7D8CA3 |

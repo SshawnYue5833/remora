@@ -351,6 +351,37 @@
   height: 48rpx;
 }
 
+.insights-fab {
+  position: fixed;
+  right: 156rpx;
+  bottom: calc(158rpx + env(safe-area-inset-bottom));
+  z-index: 60;
+  height: 84rpx;
+  padding: 0 28rpx 0 22rpx;
+  border-radius: 999rpx;
+  background: #0B2C50;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  box-shadow: 0 10rpx 24rpx rgba(11, 44, 80, 0.24);
+  transition: transform 120ms ease;
+}
+.insights-fab:active {
+  transform: scale(0.95);
+}
+.insights-fab-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 10rpx;
+}
+.insights-fab-label {
+  font-size: 27rpx;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.2rpx;
+  color: #FFFFFF;
+}
+
 .empty-logged {
   margin-top: 20rpx;
   padding: 30rpx 28rpx;
@@ -378,10 +409,9 @@
 
 /* ------------------------------------------------------------ timeline */
 .timeline-head {
-  margin-top: 24rpx;
-  margin-bottom: 18rpx;
-  padding-bottom: 10rpx;
-  border-bottom: 1rpx solid #E4EAF1;
+  margin-top: 0rpx;
+  margin-bottom: 10rpx;
+  padding-bottom: 0rpx;
   align-items: center;
 }
 

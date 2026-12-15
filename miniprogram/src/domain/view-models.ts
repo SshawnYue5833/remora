@@ -17,6 +17,7 @@ export interface EntryCardVM {
   stamp: string
   mood?: { id: MoodId; label: string; tone: string; icon: string }
   moodTone: string
+  palette: number
   favorite: boolean
   hasAI: boolean
   aiOutdated: boolean
@@ -26,6 +27,12 @@ export interface EntryCardVM {
   audioDuration: string
   tags: string[]
   deletedLabel: string
+}
+
+function cardPalette(id: string): number {
+  let hash = 0
+  for (let i = 0; i < id.length; i += 1) hash = (hash * 31 + id.charCodeAt(i)) >>> 0
+  return hash % 6
 }
 
 export function entryCardVM(
@@ -54,6 +61,7 @@ export function entryCardVM(
         }
       : undefined,
     moodTone: moodTone(entry.moodId),
+    palette: cardPalette(entry.id),
     favorite: entry.favorite,
     hasAI: !!entry.ai,
     aiOutdated: !!entry.ai && entry.ai.entryUpdatedAt !== entry.updatedAt,

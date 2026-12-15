@@ -1,5 +1,5 @@
 <view
-  class="entry-card tone-{{entry.moodTone}}"
+  class="entry-card tone-{{entry.moodTone}} palette-{{entry.palette}}"
   bindtap="onOpen"
   aria-role="button"
   aria-label="{{entry.title}}"

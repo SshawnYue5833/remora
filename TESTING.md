@@ -279,14 +279,20 @@ Confirmed:
   date heading is now a glowing yellow dot + 36rpx weight-800 navy text with
   tight tracking (highlighter removed). The animated sun sits at the right of
   that heading row below “See all” (`.entry-sun`, scaled 0.56 with negative
-  margins so it fits the header, `translateY(46rpx)` and `z-index: 5` so the
-  sun’s lower edge crosses the hairline and overlaps the top-right corner of
-  the first entry card by ~15rpx, `wx:if="{{entries.length}}"`); tapping it
-  opens the Quick check-in sheet. Sun face animations added: `sunBlink` on the
-  eyes (4.6s) and `sunMouth` on the smile (3.2s), shared by the check-in card
-  sun and the entry-day sun. Verified by static checks and `tsc`; the simulator
-  re-capture was not run on this pass because DevTools automation was not
-  enabled.
+  margins so it fits the header, `translateY(46rpx)` and `z-index: 5`,
+  `wx:if="{{entries.length}}"`), overlapping the first card’s top-right corner.
+  The divider line under the date heading was removed. Tapping the sun opens
+  the Quick check-in sheet. Sun face animations: `sunBlink` on the eyes (4.6s)
+  and `sunMouth` on the smile (3.2s), shared by the check-in card sun and the
+  entry-day sun.
+- Entry card colours: `entryCardVM` now adds `palette: cardPalette(entry.id)`
+  (stable id hash, 0–5). The diary-card root gets `palette-N`, switching a
+  soft diagonal gradient background, matching border, shadow and accent bar /
+  stamp dot through CSS variables — honey/ink, powder-sky/orange,
+  apricot/ink, mist/blue, butter/orange, sky/denim. Checked distribution over
+  the 22 seeds + user entry: all six palettes used. Verified by static checks
+  and `tsc`; simulator re-capture was not run because DevTools automation was
+  not enabled.
 - Quick check-in sheet verified on Home (2026-12-15): tapping Check-in adds
   `is-opening` to the yellow card (`cardLift` 480ms) and renders the dim mask +
   bottom sheet (`sheetUp` 420ms, 60ms delay); closing plays `sheetDown` (240ms)
@@ -318,6 +324,13 @@ Confirmed:
   `["Home","Explore","Journey","Profile"]` with no plus item, no console
   errors, 23 entries and “testing” preserved. Screenshot:
   `design/theme-v2/home.png`.
+- Home floating controls: a navy Insights pill (Icons8 `pulse` icon tinted
+  yellow `#FFD020` + white “Insights” label) sits at `right: 156rpx`,
+  `bottom: calc(158rpx + safe-area)`, height 84rpx, vertically aligned with the
+  108rpx + FAB; tapping it `reLaunch`es to `/pages/insights/index`. Source of
+  the icon is listed in `design/icons8/ATTRIBUTION.md` (60 icons total).
+  Verified by static checks and `tsc`; simulator re-capture was not run on this
+  pass because DevTools automation was not enabled.
 - Bottom bar now has four equal tabs only — Home, Explore, Journey, Profile
   (page titles unchanged) — in a full-width white bar with rounded top
   corners; Icons8 `home`, `compass`, `clipboard`, `user-male-circle` (idle grey

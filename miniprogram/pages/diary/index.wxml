@@ -136,6 +136,16 @@
   </view>
 
   <view
+    class="insights-fab"
+    bindtap="goInsights"
+    aria-role="button"
+    aria-label="{{tr.nav.insights}}"
+  >
+    <image class="insights-fab-icon" src="/assets/icons/pulse.png" mode="aspectFit" />
+    <text class="insights-fab-label">{{tr.nav.insights}}</text>
+  </view>
+
+  <view
     class="add-fab"
     bindtap="createEntry"
     aria-role="button"

@@ -3,10 +3,10 @@
   display: block;
   margin-bottom: 20rpx;
   padding: 26rpx 26rpx 22rpx 34rpx;
-  background: #FFFFFF;
-  border: 1rpx solid var(--line);
+  background: var(--card-bg, #FFFFFF);
+  border: 1rpx solid var(--card-border, var(--line));
   border-radius: 30rpx;
-  box-shadow: 0 6rpx 20rpx rgba(11, 44, 80, 0.055);
+  box-shadow: var(--card-shadow, 0 6rpx 20rpx rgba(11, 44, 80, 0.055));
   overflow: hidden;
   transition: transform 120ms ease;
 }
@@ -21,8 +21,8 @@
   bottom: 26rpx;
   width: 8rpx;
   border-radius: 0 8rpx 8rpx 0;
-  background: var(--tone, #4A9FF5);
-  opacity: 0.7;
+  background: var(--card-accent, var(--tone, #4A9FF5));
+  opacity: 0.9;
 }
 
 .topline {
@@ -43,7 +43,7 @@
   width: 10rpx;
   height: 10rpx;
   border-radius: 50%;
-  background: var(--tone, #4A9FF5);
+  background: var(--card-accent, var(--tone, #4A9FF5));
   margin-right: 10rpx;
 }
 
@@ -220,6 +220,44 @@
   border-radius: 999rpx;
   color: var(--muted);
   font-size: 21rpx;
+}
+
+/* Card colour pairings — picked per entry from a stable hash of its id. */
+.palette-0 {
+  --card-bg: linear-gradient(135deg, #FFFCF3 0%, #FFF3D8 100%);
+  --card-border: #EFE2BC;
+  --card-accent: #0B2C50;
+  --card-shadow: 0 8rpx 22rpx rgba(184, 134, 11, 0.10);
+}
+.palette-1 {
+  --card-bg: linear-gradient(135deg, #F4FAFF 0%, #E7F2FF 100%);
+  --card-border: #D0E4FA;
+  --card-accent: #F88838;
+  --card-shadow: 0 8rpx 22rpx rgba(74, 159, 245, 0.10);
+}
+.palette-2 {
+  --card-bg: linear-gradient(135deg, #FFF8F2 0%, #FFE9DB 100%);
+  --card-border: #F4D7C3;
+  --card-accent: #0B2C50;
+  --card-shadow: 0 8rpx 22rpx rgba(248, 136, 56, 0.10);
+}
+.palette-3 {
+  --card-bg: linear-gradient(135deg, #F6F9FC 0%, #EBF0F6 100%);
+  --card-border: #D3DEEB;
+  --card-accent: #4A9FF5;
+  --card-shadow: 0 8rpx 22rpx rgba(11, 44, 80, 0.07);
+}
+.palette-4 {
+  --card-bg: linear-gradient(135deg, #FFFEF4 0%, #FFF6DB 100%);
+  --card-border: #EEDFB0;
+  --card-accent: #E8842C;
+  --card-shadow: 0 8rpx 22rpx rgba(232, 132, 44, 0.10);
+}
+.palette-5 {
+  --card-bg: linear-gradient(135deg, #F3F9FF 0%, #E6F1FF 100%);
+  --card-border: #CBE0F6;
+  --card-accent: #2F6FA8;
+  --card-shadow: 0 8rpx 22rpx rgba(47, 111, 168, 0.10);
 }
 
 .tone-yellow { --tone: #FFD020; --tone-soft: #FFF8D8; --tone-deep: #0B2C50; --tone-line: #F2C93B; }

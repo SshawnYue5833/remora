@@ -146,6 +146,13 @@ Page({
     wx.navigateTo({ url: `/pages/editor/index?date=${this.data.selectedDate}` })
   },
 
+  goInsights() {
+    wx.reLaunch({
+      url: '/pages/insights/index',
+      fail: () => wx.redirectTo({ url: '/pages/insights/index' }),
+    })
+  },
+
   openQuickCheckin() {
     if (this.data.quickOpen) return
     if (this._quickCloseTimer) {

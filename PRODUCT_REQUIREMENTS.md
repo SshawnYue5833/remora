@@ -42,10 +42,13 @@ The user should feel like they are opening a beautifully organised notebook:
   previous/next controls and a six-row grid with entry dots and selection state.
 - Tapping a date updates the timeline immediately.
 - When the selected day has pages: a date-only section heading (yellow dot +
-  36rpx bold navy date, no highlighter) followed by the timeline — no summary
-  cards, overline or count chip. An animated sun character at the right of the
-  heading row (below “See all”) blinks, moves its mouth, spins its rays and
-  floats; tapping it opens the Quick check-in sheet.
+  36rpx bold navy date, no highlighter, no divider line) followed by the
+  timeline — no summary cards, overline or count chip. Entry cards use varied
+  soft duotone palettes (background gradient, border and accent picked
+  deterministically from the entry id). An animated sun character at the right
+  of the heading row (below “See all”) overlaps the first card's top-right
+  corner, blinks, moves its mouth, spins its rays and floats; tapping it opens
+  the Quick check-in sheet.
 - Timeline of pages for the selected day, newest first.
 - Each card can show time, title, preview, mood, favourite, AI badge and media
   thumbnails/indicators.
@@ -58,7 +61,8 @@ The user should feel like they are opening a beautifully organised notebook:
   records the linked mood check-in and refreshes Home.
   followed by a dashed “No entries logged yet today” box. A floating yellow
   **+** button is fixed in the bottom-right corner of Home at all times and
-  opens the editor for the selected date.
+  opens the editor for the selected date; a navy **Insights** pill with a
+  yellow pulse icon sits beside it and opens the Insights page.
 - Prominent New action, hidden while the month grid is expanded.
 - Refresh on return from editor/detail; selected date persists across tabs.
 

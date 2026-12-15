@@ -24,40 +24,38 @@
     bind:expand="onCalendarExpand"
   />
 
-  <view wx:if="{{entries.length}}" class="summary-row">
-    <view class="summary-card tone-yellow">
-      <view class="summary-icon">
-        <image src="/assets/icons/notebook.png" mode="aspectFit" />
-      </view>
-      <text class="summary-value">{{summary.entries}}</text>
-      <text class="summary-label">{{tr.home.entriesDay}}</text>
-    </view>
-    <view class="summary-card tone-blue">
-      <view class="summary-icon">
-        <image src="/assets/icons/camera.png" mode="aspectFit" />
-      </view>
-      <text class="summary-value">{{summary.photos}}</text>
-      <text class="summary-label">{{tr.home.photosDay}}</text>
-    </view>
-    <view class="summary-card tone-orange">
-      <view class="summary-icon">
-        <image src="/assets/icons/calendar.png" mode="aspectFit" />
-      </view>
-      <text class="summary-value">{{summary.week}}</text>
-      <text class="summary-label">{{tr.home.weekMemories}}</text>
-    </view>
-  </view>
-
   <view wx:if="{{entries.length}}" class="section-head timeline-head">
     <view class="timeline-heading">
-      <text class="overline">{{tr.home.dailyMemories}}</text>
       <view class="timeline-date">
-        <text class="marker-yellow">{{dayLabel}}</text>
+        <text>{{dayLabel}}</text>
       </view>
     </view>
-    <view class="count-chip">
-      <view class="dot"></view>
-      <text>{{entryCountLabel}}</text>
+    <view
+      class="entry-sun"
+      bindtap="openQuickCheckin"
+      aria-role="button"
+      aria-label="{{tr.home.checkinHeading}}"
+    >
+      <view class="entry-sun-inner">
+        <view class="sun-glow"></view>
+        <view class="sun-rays">
+          <view
+            wx:for="{{sunRays}}"
+            wx:key="*this"
+            class="sun-ray"
+            style="transform: rotate({{item}}deg) translateY(-98rpx);"
+          ></view>
+        </view>
+        <view class="sun-ball">
+          <view class="sun-face">
+            <view class="sun-eye left"></view>
+            <view class="sun-eye right"></view>
+            <view class="sun-cheek left"></view>
+            <view class="sun-cheek right"></view>
+            <view class="sun-smile"></view>
+          </view>
+        </view>
+      </view>
     </view>
   </view>
 

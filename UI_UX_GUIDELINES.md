@@ -215,11 +215,30 @@ Mood concepts:
 - Disabled: ~45% opacity, still readable.
 - Touch feedback: subtle 0.98 scale, no bounce loops.
 
+### Entry days
+
+- No summary cards (Pages / Photos / This week), no “The pages of this day”
+  overline and no entry-count chip.
+- A date-only heading sits above the timeline, keeping the section hairline
+  below: a small glowing yellow dot, then “Today · Tuesday, December 15” in
+  36rpx weight 800 navy with tight tracking (the highlighter marker was
+  removed).
+- At the right of that heading row — directly below “See all” — sits the
+  animated sun character (same CSS sun: shaded sphere body, face, spinning
+  rays, pulsing glow, floating tilt), scaled to 0.56 inside the header instead
+  of floating at the bottom. It is shifted down (`translateY(46rpx)`, z-index 5)
+  so its lower edge overlaps the top-right rounded corner of the first entry
+  card by roughly 15rpx, crossing the section hairline. Tapping it opens the
+  Quick check-in sheet.
+- Sun face motion (shared by both suns): eyes blink (`sunBlink`, 4.6s) and
+  the smile flexes/widens (`sunMouth`, 3.2s) in addition to the ray spin, glow
+  pulse and float.
+
 ### Empty states
 
 - Diary home replaces the old empty-state panel with the **Check-in card**
-  whenever the selected day has no pages; summary cards and the day header are
-  hidden.
+  whenever the selected day has no pages; the summary cards and entry-day
+  header are not rendered.
 - Check-in card: a yellow-to-orange rounded card holding the prompt “How are
   you feeling right now?”, the supporting line, and a full-width local
   clouds/birds/hills/pines scene anchored to the bottom and clipped to the
@@ -230,10 +249,11 @@ Mood concepts:
   card (480ms) while a dimmed mask fades in and a white bottom sheet slides up
   (`sheetUp`, 420ms, 60ms delay, spring curve); closing plays `maskOut` /
   `sheetDown` (240ms). The sheet holds a drag handle, title, close button, the
-  nine mood faces in one row (selected face = pale-yellow ring + scale pop), a
-  selected-mood label / hint, a 200-character textarea for “what’s on your mind
-  right now”, and an orange “Save check-in” pill disabled until a mood is
-  chosen.
+  nine mood faces in one row — 72rpx circular chips with 50rpx face icons
+  (selected face = pale-yellow ring + 1.08 scale pop) — a 25rpx selected-mood
+  label / hint, a 200-character textarea for “what’s on your mind right now”,
+  and an orange “Save check-in” pill disabled until a mood is chosen. Subtitle
+  copy is 25rpx.
 - Saving creates a journal entry for the selected date with the chosen mood and
   note (title = first line of the note, max 28 chars, or “Quick check-in”) via
   `journalRepo.create`, which also writes the linked mood check-in. The sheet
@@ -274,10 +294,9 @@ Mood concepts:
 - Radii: 16–22rpx small controls, 26–32rpx cards, 999rpx pills.
 - Shadows: two soft levels only.
 - One-column content; two-column stats; three-column mood/calendar cells.
-- Summary cards: 3 across at 31.8% width with 20rpx labels.
-- Summary icon tiles are **81rpx** (48rpx glyph) and Insights stat tiles **72rpx**
-  (42rpx glyph) — 1.5× the earlier size — pinned to the **top-right** of each
-  card, with the value and label below on the left.
+- Home no longer uses summary cards. Insights stat tiles are **72rpx**
+  (42rpx glyph), pinned to the **top-right** of each card, with the value and
+  label below on the left.
 - Media grids adapt 1/2/3 columns by count.
 - Tables are not used.
 - Safe-area insets respected on fixed nav/save/input bars.

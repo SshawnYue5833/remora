@@ -41,16 +41,19 @@ The user should feel like they are opening a beautifully organised notebook:
 - “See all” expands the month card with month/year label, Today shortcut,
   previous/next controls and a six-row grid with entry dots and selection state.
 - Tapping a date updates the timeline immediately.
-- When the selected day has pages: three summary cards (pages on the day, photos
-  on the day, pages in the week), the day header and the timeline.
+- When the selected day has pages: a date-only section heading (yellow dot +
+  36rpx bold navy date, no highlighter) followed by the timeline — no summary
+  cards, overline or count chip. An animated sun character at the right of the
+  heading row (below “See all”) blinks, moves its mouth, spins its rays and
+  floats; tapping it opens the Quick check-in sheet.
 - Timeline of pages for the selected day, newest first.
 - Each card can show time, title, preview, mood, favourite, AI badge and media
   thumbnails/indicators.
 - Draft continuation card when an unsaved new page exists.
-- When the selected day has no pages: summary cards, day header and the old
-  empty-state panel are hidden; a check-in card (prompt and full-width bottom
-  landscape illustration) is shown instead. Tapping the card animates it and
-  slides up a Quick check-in sheet with nine mood faces, a short free-text box
+- When the selected day has no pages: the entry-day header and old empty-state
+  panel are hidden; a check-in card (prompt and full-width bottom landscape
+  illustration) is shown instead. Tapping the card animates it and slides up a
+  Quick check-in sheet with nine mood faces, a short free-text box
   and Save; saving creates an entry (mood + note) for the selected date,
   records the linked mood check-in and refreshes Home.
   followed by a dashed “No entries logged yet today” box. A floating yellow

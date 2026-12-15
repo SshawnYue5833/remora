@@ -271,10 +271,22 @@ Confirmed:
   (230rpx, sphere shading, face). The orange Check-in pill inside the card was
   removed; tapping the card itself opens the Quick check-in sheet. Sun
   animations: `sunFloat` (body float/tilt), `sunSpin` (rays) and `sunPulse`
-  (glow). Summary cards, the day header and the old empty-state panel stay
-  hidden; the bottom bar shows four tabs with no centre +. Verified on today’s
-  empty date (0 entries) and on 13 Dec with entries (summary + timeline
-  unchanged); no console errors. Screenshot: `design/theme-v2/home.png`.
+  (glow). The entry-day header and old empty-state panel stay hidden; the
+  bottom bar shows four tabs with no centre +. Verified on today’s empty date
+  (0 entries); no console errors. Screenshot: `design/theme-v2/home.png`.
+- Entry-day Home (dates with diary entries): the three summary cards, the
+  “The pages of this day” overline and the entry-count chip are removed. The
+  date heading is now a glowing yellow dot + 36rpx weight-800 navy text with
+  tight tracking (highlighter removed). The animated sun sits at the right of
+  that heading row below “See all” (`.entry-sun`, scaled 0.56 with negative
+  margins so it fits the header, `translateY(46rpx)` and `z-index: 5` so the
+  sun’s lower edge crosses the hairline and overlaps the top-right corner of
+  the first entry card by ~15rpx, `wx:if="{{entries.length}}"`); tapping it
+  opens the Quick check-in sheet. Sun face animations added: `sunBlink` on the
+  eyes (4.6s) and `sunMouth` on the smile (3.2s), shared by the check-in card
+  sun and the entry-day sun. Verified by static checks and `tsc`; the simulator
+  re-capture was not run on this pass because DevTools automation was not
+  enabled.
 - Quick check-in sheet verified on Home (2026-12-15): tapping Check-in adds
   `is-opening` to the yellow card (`cardLift` 480ms) and renders the dim mask +
   bottom sheet (`sheetUp` 420ms, 60ms delay); closing plays `sheetDown` (240ms)
@@ -282,6 +294,11 @@ Confirmed:
   placeholder text and a 200-char input; the Save pill stays disabled until a
   mood is selected. Screenshots: `design/theme-v2/quick-panel.png` (empty,
   disabled) and `quick-panel-filled.png` (Calm selected + note, enabled).
+- Quick check-in emoji row enlarged: 72rpx mood chips with 50rpx face icons
+  (previously 64rpx / 38rpx), selected chip scales 1.08 (was 1.14) to clear its
+  neighbours at the larger size; subtitle and selected-mood label raised to
+  25rpx. Source checks and `tsc` pass; the simulator re-capture was not run on
+  this pass because DevTools automation was not enabled.
 - Saving a test check-in created an entry for the selected date (title from the
   note's first line, body, moodId `happy`) and its linked mood record
   (`intensity: 3`), then refreshed Home to summary + timeline with the

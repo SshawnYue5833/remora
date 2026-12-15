@@ -24,8 +24,9 @@ The user should feel like they are opening a beautifully organised notebook:
   orange emotion/important, blue media/info, navy reflection);
 - solid colour-coded section labels, marker strokes, sticky notes and small
   illustrations;
-- a full-width white bottom bar with rounded top corners and four tabs (Home,
-  Explore, Journey, Profile), never a dark corporate dock;
+- no bottom menu bar: floating controls instead — + and Insights at Home
+  bottom-right, a circular Home button at bottom-left on Wellbeing, Insights
+  and Profile;
 - generous spacing and a clear content hierarchy on narrow screens.
 
 ## 3. Functional requirements

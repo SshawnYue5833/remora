@@ -1,7 +1,7 @@
 {
   "navigationBarTitleText": "Remora",
   "usingComponents": {
-    "bottom-nav": "/components/bottom-nav/index",
+    "home-fab": "/components/home-fab/index",
     "mood-selector": "/components/mood-selector/index",
     "empty-state": "/components/empty-state/index"
   }

@@ -33,10 +33,12 @@ Screenshots show the Chinese UI; switch in Profile → Language.
   in the supplied reference style; illustrations remain Remora's own.
   Summary/stat icon tiles are enlarged 1.5× and pinned to the top-right of each
   card.
-- **Four-tab bottom bar** — full-width white bar with rounded top corners:
-  Home, Explore, Journey and Profile (mapping to Diary, Wellbeing, Insights and
-  Profile pages). No centre + and no floating FAB; entry creation lives on the
-  yellow floating **+** button fixed in the bottom-right corner of Home.
+- **No bottom menu bar — floating navigation instead** — the tab bar was
+  removed. Home keeps floating controls at the bottom-right: the yellow **+**
+  add-entry FAB and the navy **Insights** pill. Wellbeing, Insights and Profile
+  each carry a floating circular **Home** button at the bottom-left
+  (`home-fab` component) to jump back Home. Profile opens from the Home avatar;
+  Wellbeing (Explore) opens from the Quick check-in sheet footer link.
 - **Home header + expandable calendar** — custom top bar with the brush Remora
   wordmark centred where the page title was, large “Hi, {name}” greeting with
   avatar, then a borderless Monday-first week strip of circular date chips with
@@ -146,7 +148,7 @@ resulting PNG and makes no font request at runtime. Source/licence:
 miniprogram/
   app.ts / app.json / app.wxss
   assets/           icons, mood art, illustrations, demo media
-  components/       bottom-nav, calendar-panel, diary-card,
+  components/       home-fab, calendar-panel, diary-card,
                     mood-selector, empty-state
   pages/            diary, editor, detail, wellbeing, companion,
                     insights, profile, search, recycle, handwriting,

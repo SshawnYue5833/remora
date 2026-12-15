@@ -10,7 +10,6 @@
     "checkin-art": "node scripts/build-checkin-scene.cjs",
     "test": "node scripts/run-tests.mjs",
     "e2e": "node scripts/e2e.cjs",
-    "e2e:nav": "node scripts/nav-test.cjs",
     "e2e:media": "node scripts/media-test.cjs",
     "e2e:persistence": "node scripts/persistence.cjs",
     "visual": "node scripts/final-visual.cjs"

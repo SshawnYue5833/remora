@@ -144,7 +144,7 @@
     illustration="/assets/illustrations/heart.png"
   />
 
-  <bottom-nav id="bottomNav" current="wellbeing" tr="{{tr}}" />
+  <home-fab label="{{tr.nav.tabHome}}" />
 
   <view wx:if="{{breathing}}" class="breath-mask" catchtap="noop" catchtouchmove="noop">
     <view class="breath-card">

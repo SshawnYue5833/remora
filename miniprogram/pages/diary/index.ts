@@ -153,6 +153,15 @@ Page({
     })
   },
 
+  goExplore() {
+    if (this._quickCloseTimer) {
+      clearTimeout(this._quickCloseTimer)
+      this._quickCloseTimer = null
+    }
+    this.setData({ quickOpen: false, quickClosing: false, quickSaving: false, quickOpening: false })
+    wx.reLaunch({ url: '/pages/wellbeing/index' })
+  },
+
   openQuickCheckin() {
     if (this.data.quickOpen) return
     if (this._quickCloseTimer) {

@@ -43,7 +43,7 @@
 Pages own their UI state. Components are reusable and mostly receive prepared
 values:
 
-- `bottom-nav` — four tab roots (Home/Explore/Journey/Profile), full-width rounded-top bar, no centre +, Icons8 icons (filled navy active, grey outline idle), reLaunch navigation.
+- `home-fab` — floating circular Home button (filled navy home icon) shown bottom-left on Wellbeing, Insights and Profile; `reLaunch`es to the Diary/Home root. The bottom-nav component was removed.
 - `calendar-panel` — self-contained week/month state, swipe handling and
   `select`/`expand` events.
 - `mood-selector` — 3×3 custom mood grid, emits `change`.

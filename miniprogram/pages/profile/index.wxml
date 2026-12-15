@@ -173,5 +173,5 @@
     <text>{{tr.profile.logout}}</text>
   </view>
 
-  <bottom-nav id="bottomNav" current="profile" tr="{{tr}}" />
+  <home-fab label="{{tr.nav.tabHome}}" />
 </view>

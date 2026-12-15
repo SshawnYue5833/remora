@@ -89,6 +89,7 @@ export const en = {
     quickSave: 'Save check-in',
     quickSaved: 'Check-in saved',
     quickDefaultTitle: 'Quick check-in',
+    quickExplore: 'Explore mood history, breathing & companion',
     addEntryTitle: 'Add a new entry',
     emptyLoggedTitle: 'No entries logged yet today',
     emptyLoggedBody: 'Tap the yellow + at the bottom-right whenever you want to capture a moment.',

@@ -336,6 +336,17 @@ Confirmed:
   corners; Icons8 `home`, `compass`, `clipboard`, `user-male-circle` (idle grey
   `#7D8CA3` outline, active filled navy `#0B2C50`), no pill highlight.
   `npm run e2e:nav` passed with 0 failures across all four tabs.
+- **Bottom menu bar removed** (latest direction): `bottom-nav` component,
+  its page JSON/WXML references and `scripts/nav-test.cjs` / `e2e:nav` were
+  deleted. Wellbeing, Insights and Profile now render the new `home-fab`
+  component — a 96rpx white circular button at `left: 28rpx`,
+  `bottom: calc(36rpx + safe-area)` with the filled navy home icon — which
+  `reLaunch`es to Home. Home’s + FAB and Insights pill moved down to
+  `bottom: 36rpx` / `48rpx + safe-area` now that the bar is gone; the Quick
+  check-in sheet gained a footer link (“Explore mood history, breathing &
+  companion”) to Wellbeing since the bar was its only entry. Verified by
+  static checks and `tsc`; simulator re-capture was not run because DevTools
+  automation was not enabled.
 - Brand header rebuilt as a single local PNG: brush-lettered “Remora” with white
   edge and yellow swipe (Caveat Brush, OFL). The fish mark and sparkle were
   removed from the header per the final direction. No runtime font request;

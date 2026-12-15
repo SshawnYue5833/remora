@@ -89,6 +89,7 @@ export const zhCN = {
     quickSave: '记下此刻',
     quickSaved: '已记下此刻',
     quickDefaultTitle: '此刻心情',
+    quickExplore: '去看看心情记录、呼吸与陪伴',
     addEntryTitle: '写一页新的',
     emptyLoggedTitle: '今天还没有记录',
     emptyLoggedBody: '想留住某个瞬间时，点右下角的黄色 + 就好。',

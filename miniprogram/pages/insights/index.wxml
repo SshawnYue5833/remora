@@ -172,5 +172,5 @@
     </block>
   </block>
 
-  <bottom-nav id="bottomNav" current="insights" tr="{{tr}}" />
+  <home-fab label="{{tr.nav.tabHome}}" />
 </view>

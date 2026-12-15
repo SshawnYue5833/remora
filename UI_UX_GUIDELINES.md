@@ -155,19 +155,22 @@ Mood concepts:
 
 ## 7. Components
 
-### Bottom navigation
+### Floating navigation (no bottom bar)
 
-- Fixed full-width white bar flush to the bottom edge, rounded top corners
-  (46rpx), faint top hairline and an upward soft shadow; safe-area padding.
-- Four equal tabs: Home, Explore, Journey, Profile. They open the Diary,
-  Wellbeing, Insights and Profile pages respectively; the page navigation
-  titles remain Diary / Wellbeing / Insights / Profile.
-- Tabs: 46rpx icon + 20rpx label. Idle = grey outline icon + muted label;
-  active = filled navy icon + bold navy label. No pill background.
-- No centre **+** and no floating New FAB; creating a page is handled by the
-  floating yellow add-entry button in the bottom-right corner of Home.
+- The four-tab bottom menu bar was removed entirely (component and styles
+  deleted).
+- Home uses floating controls only, at the bottom-right: the yellow **+** FAB
+  (`bottom: 36rpx + safe-area`) and the navy **Insights** pill beside it
+  (`bottom: 48rpx + safe-area`). Tapping the avatar in the greeting row opens
+  Profile. The Quick check-in sheet has a footer link “Explore mood history,
+  breathing & companion” that closes the sheet and opens Wellbeing (Explore).
+- Wellbeing, Insights and Profile pages use the shared `home-fab` component: a
+  96rpx white circle at the bottom-left (`left: 28rpx`, `bottom: 36rpx +
+  safe-area`) with the filled navy home icon, hairline border and soft shadow.
+  Tapping it `reLaunch`es to the Home page.
 - Roots use `reLaunch`; the native home button is hidden.
-- Content reserves 280–300rpx at the bottom.
+- Content keeps 280rpx bottom padding so floating controls never cover the last
+  item.
 
 ### Home header
 
@@ -273,12 +276,12 @@ Mood concepts:
 - **Add-entry FAB:** the old “Add a new entry” card was turned into a floating
   button fixed in the bottom-right corner, always visible on Home (empty days
   and days with entries alike): 108rpx yellow circle with a white rim, navy
-  plus glyph, soft orange shadow, sitting 28rpx from the right edge and above
-  the bottom bar (`bottom: calc(146rpx + safe-area)`). It opens the editor for
+  plus glyph, soft orange shadow, sitting 28rpx from the right edge and
+  `bottom: calc(36rpx + safe-area)`. It opens the editor for
   the selected date. The card’s subtitle and Thought/Gratitude/Mood/Note chips
   were removed with the card.
 - **Insights FAB:** a navy pill sits immediately left of the + FAB, vertically
-  centred with it (`right: 156rpx`, `bottom: calc(158rpx + safe-area)`, 84rpx
+  centred with it (`right: 156rpx`, `bottom: calc(48rpx + safe-area)`, 84rpx
   tall): yellow Icons8 `pulse` icon + white bold “Insights” label (localized).
   Tapping it opens the Insights page (`reLaunch` to `/pages/insights/index`).
   Both floating controls are always visible on Home.

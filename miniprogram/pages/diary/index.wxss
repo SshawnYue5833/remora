@@ -329,7 +329,7 @@
 .add-fab {
   position: fixed;
   right: 28rpx;
-  bottom: calc(146rpx + env(safe-area-inset-bottom));
+  bottom: calc(36rpx + env(safe-area-inset-bottom));
   z-index: 60;
   width: 108rpx;
   height: 108rpx;
@@ -354,7 +354,7 @@
 .insights-fab {
   position: fixed;
   right: 156rpx;
-  bottom: calc(158rpx + env(safe-area-inset-bottom));
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
   z-index: 60;
   height: 84rpx;
   padding: 0 28rpx 0 22rpx;
@@ -796,4 +796,20 @@
   min-height: 92rpx;
   font-size: 28rpx;
   font-weight: 800;
+}
+
+.quick-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22rpx 0 4rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+  color: var(--muted);
+}
+.quick-more image {
+  width: 20rpx;
+  height: 20rpx;
+  margin-left: 6rpx;
+  opacity: 0.6;
 }

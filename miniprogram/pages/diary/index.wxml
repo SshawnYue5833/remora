@@ -154,8 +154,6 @@
     <image src="/assets/icons/plus.png" mode="aspectFit" />
   </view>
 
-  <bottom-nav id="bottomNav" current="diary" tr="{{tr}}" />
-
   <view
     wx:if="{{quickOpen}}"
     class="quick-mask {{quickClosing ? 'closing' : ''}}"
@@ -208,6 +206,10 @@
         aria-label="{{tr.home.quickSave}}"
       >
         <text>{{tr.home.quickSave}}</text>
+      </view>
+      <view class="quick-more" bindtap="goExplore" aria-role="button">
+        <text>{{tr.home.quickExplore}}</text>
+        <image src="/assets/icons/chevron-right.png" mode="aspectFit" />
       </view>
     </view>
   </view>

@@ -43,8 +43,9 @@ Screenshots show the Chinese UI; switch in Profile → Language.
   a solid-yellow selected day and a “See all” link. Swipe moves the week; “See
   all” opens the month card with Today/arrows, entry dots and “Back to the week”.
   On a day with no pages, the summary/timeline header is replaced by a yellow
-  yellow check-in card (with its Check-in pill inside) that links to Wellbeing,
-  while the centre **+** stays.
+  yellow check-in card (with its Check-in pill inside, a clipped hills scene
+  and a large animated 3D sun that overlaps the card edge) that links to
+  Wellbeing, while the centre **+** stays.
   Below the card, a “More ways to pause” slider shows two tiles per slide
   (Morning + Evening, Gratitude + Breathing space) with dots, 4s auto-advance
   and a play/pause button; tiles open the matching prompt or breathing circle.

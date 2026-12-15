@@ -97,6 +97,29 @@
       aria-role="button"
       aria-label="{{tr.home.checkinCta}}"
     >
+      <view class="checkin-clip">
+        <image class="checkin-art" src="/assets/illustrations/checkin-scene.png" mode="aspectFit" />
+      </view>
+      <view class="checkin-sun" aria-hidden="true">
+        <view class="sun-glow"></view>
+        <view class="sun-rays">
+          <view
+            wx:for="{{sunRays}}"
+            wx:key="*this"
+            class="sun-ray"
+            style="transform: rotate({{item}}deg) translateY(-98rpx);"
+          ></view>
+        </view>
+        <view class="sun-ball">
+          <view class="sun-face">
+            <view class="sun-eye left"></view>
+            <view class="sun-eye right"></view>
+            <view class="sun-cheek left"></view>
+            <view class="sun-cheek right"></view>
+            <view class="sun-smile"></view>
+          </view>
+        </view>
+      </view>
       <view class="checkin-copy">
         <text class="checkin-heading">{{tr.home.checkinHeading}}</text>
         <text class="checkin-sub">{{tr.home.checkinBody}}</text>
@@ -110,7 +133,6 @@
           <image class="checkin-btn-icon" src="/assets/icons/chevron-right.png" mode="aspectFit" />
         </view>
       </view>
-      <image class="checkin-art" src="/assets/illustrations/checkin-scene.png" mode="aspectFit" />
     </view>
 
     <view class="more-head">

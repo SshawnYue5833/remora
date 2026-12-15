@@ -225,9 +225,15 @@ Mood concepts:
 - Check-in card: a yellow-to-orange rounded card holding the prompt “How are
   you feeling right now?”, the supporting line, a compact orange “Check-in”
   pill (right chevron) **inside** the card beneath the copy, and the local
-  sun/hills/pines illustration at the bottom-right. There is no separate
+  clouds/hills/pines illustration clipped inside the card. There is no separate
   “Today’s Check-in” title row or button above the card. Both the pill and the
   card open Wellbeing.
+- Sun: a larger 230rpx CSS-built sun (not part of the scene PNG) overlaps the
+  card and crosses its right border into the page margin. It is shaded like a
+  sphere — radial highlight top-left, deep orange rim, inner light/shadow and
+  drop shadow — with eyes, cheeks and a smile. It animates continuously: the
+  sun body floats and tilts, the eight rays spin slowly, and the warm glow
+  pulses behind it (`sunFloat`, `sunSpin`, `sunPulse`).
 - Below the card, “More ways to pause” is a gateway slider (two slides, **two
   tiles per slide**): Morning + Evening, then Gratitude + Breathing space. Each
   tile has its coloured soft card, icon badge, copy and Write/Start pill; the

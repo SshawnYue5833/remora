@@ -24,6 +24,7 @@ Page({
     dayLabel: '',
     draft: null as any,
     slideGroups: [] as any[],
+    sunRays: [0, 45, 90, 135, 180, 225, 270, 315],
     slideIndex: 0,
     slideAutoplay: true,
     ready: false,

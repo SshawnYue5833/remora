@@ -127,13 +127,25 @@
   background: linear-gradient(140deg, #FFDF66 0%, #FFD020 48%, #FFB43C 100%);
   border: 1rpx solid #F5C24A;
   box-shadow: 0 10rpx 26rpx rgba(248, 136, 56, 0.18);
-  overflow: hidden;
+  overflow: visible;
   box-sizing: border-box;
+}
+
+.checkin-clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 34rpx;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .checkin-copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 60%;
 }
 
@@ -160,6 +172,139 @@
   bottom: -2rpx;
   width: 350rpx;
   height: 219rpx;
+}
+
+.checkin-sun {
+  position: absolute;
+  right: -30rpx;
+  top: 46rpx;
+  width: 230rpx;
+  height: 230rpx;
+  z-index: 0;
+  pointer-events: none;
+  animation: sunFloat 4.4s ease-in-out infinite;
+}
+
+.sun-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 230rpx;
+  height: 230rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 208, 32, 0.55) 0%, rgba(255, 208, 32, 0.18) 46%, rgba(255, 208, 32, 0) 72%);
+  animation: sunPulse 3.4s ease-in-out infinite;
+}
+
+.sun-rays {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 230rpx;
+  height: 230rpx;
+  animation: sunSpin 26s linear infinite;
+}
+
+.sun-ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16rpx;
+  height: 44rpx;
+  margin-left: -8rpx;
+  margin-top: -22rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #FFC64C 0%, #F88838 100%);
+  box-shadow: 0 4rpx 8rpx rgba(156, 74, 18, 0.28);
+}
+
+.sun-ball {
+  position: absolute;
+  left: 32rpx;
+  top: 32rpx;
+  width: 166rpx;
+  height: 166rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FFF4BC 0%, #FFD75E 24%, #FFB23E 56%, #F88838 80%, #DD671C 100%);
+  box-shadow:
+    inset -14rpx -18rpx 30rpx rgba(156, 74, 18, 0.38),
+    inset 12rpx 14rpx 26rpx rgba(255, 255, 255, 0.48),
+    0 18rpx 30rpx rgba(156, 74, 18, 0.34);
+  overflow: hidden;
+}
+
+.sun-ball::after {
+  content: "";
+  position: absolute;
+  left: 30rpx;
+  top: 22rpx;
+  width: 54rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 72%);
+  transform: rotate(-26deg);
+}
+
+.sun-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 166rpx;
+  height: 166rpx;
+  z-index: 1;
+}
+
+.sun-eye {
+  position: absolute;
+  top: 62rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #0B2C50;
+  box-shadow: inset 2rpx 2rpx 3rpx rgba(255, 255, 255, 0.35);
+}
+.sun-eye.left { left: 48rpx; }
+.sun-eye.right { left: 104rpx; }
+
+.sun-cheek {
+  position: absolute;
+  top: 86rpx;
+  width: 20rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #FFD020;
+  opacity: 0.9;
+}
+.sun-cheek.left { left: 30rpx; }
+.sun-cheek.right { left: 116rpx; }
+
+.sun-smile {
+  position: absolute;
+  left: 60rpx;
+  top: 82rpx;
+  width: 46rpx;
+  height: 24rpx;
+  border: 6rpx solid #0B2C50;
+  border-top: none;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  border-radius: 0 0 46rpx 46rpx;
+  box-sizing: border-box;
+}
+
+@keyframes sunFloat {
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  50% { transform: translateY(-12rpx) rotate(2.5deg); }
+}
+
+@keyframes sunSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sunPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.55; }
+  50% { transform: scale(1.08); opacity: 0.95; }
 }
 
 .checkin-btn {

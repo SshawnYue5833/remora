@@ -265,12 +265,17 @@ Confirmed:
   highlight were removed; “See all” expands the month card, where entry dots
   and Today/arrow controls remain.
 - Empty selected days now show the check-in card: the yellow-orange card holds
-  the prompt, supporting line, local sun/hills/pines illustration, and a compact
-  orange Check-in pill **inside** the card (no “Today’s Check-in” title row or
-  button above the card); both pill and card open Wellbeing. Summary cards, the
-  day header and the old empty-state panel stay hidden; the centre **+** in the
-  bottom bar remains. Verified on today’s empty date (0 entries) and on 13 Dec
-  with entries (summary + timeline unchanged); no console errors.
+  the prompt, supporting line, clipped clouds/hills/pines scene, a larger
+  CSS-built 3D sun that crosses the card's right border (230rpx, sphere
+  shading, face) and a compact orange Check-in pill **inside** the card (no
+  “Today’s Check-in” title row or button above the card); both pill and card
+  open Wellbeing. Sun animations: `sunFloat` (body float/tilt), `sunSpin`
+  (rays) and `sunPulse` (glow). Summary cards, the day header and the old
+  empty-state panel stay hidden; the centre **+** in the bottom bar remains.
+  Verified on today’s empty date (0 entries) and on 13 Dec with entries
+  (summary + timeline unchanged); no console errors.
+- `checkin-scene.png` was regenerated without its old flat sun; the sun is now
+  live CSS so it can be larger, exceed the card bounds and animate.
 - Below the check-in card, the “More ways to pause” gateway slider has **two
   slides with two tiles each** — Morning + Evening, Gratitude + Breathing space
   (A quiet companion slide removed). Two pagination dots (active = ink pill) and

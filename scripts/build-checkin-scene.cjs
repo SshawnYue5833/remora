@@ -19,15 +19,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" vi
     <path d="M40 78c0-10 8-18 18-18 4-12 15-20 28-20 12 0 22 7 27 17 3-2 7-3 11-3 11 0 20 9 20 20 0 2 0 3-1 5H41c-1-1-1-1-1-1z"/>
     <path d="M260 56c0-8 7-14 15-14 3-9 11-14 20-14 9 0 17 5 20 13 2-1 5-2 8-2 8 0 15 7 15 15 0 1 0 2-1 3h-77z"/>
   </g>
-  <g stroke="#F88838" stroke-width="8" stroke-linecap="round">
-    <path d="M360 24v-14M360 198v14M276 110h-14M444 110h14M301 51l-10-10M429 39l-10 10M301 169l-10 10M429 179l-10-10"/>
-  </g>
-  <circle cx="360" cy="110" r="56" fill="#F88838"/>
-  <circle cx="338" cy="100" r="5" fill="#0B2C50"/>
-  <circle cx="382" cy="100" r="5" fill="#0B2C50"/>
-  <path d="M342 126c10 12 26 12 36 0" fill="none" stroke="#0B2C50" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="326" cy="118" r="7" fill="#FFD020" opacity="0.85"/>
-  <circle cx="394" cy="118" r="7" fill="#FFD020" opacity="0.85"/>
   <g fill="none" stroke="#0B2C50" stroke-width="4" stroke-linecap="round">
     <path d="M90 150c8-8 16-8 24 0M104 150c8-8 16-8 24 0"/>
     <path d="M180 120c6-6 12-6 18 0M190 120c6-6 12-6 18 0"/>

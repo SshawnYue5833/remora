@@ -24,8 +24,8 @@ The user should feel like they are opening a beautifully organised notebook:
   orange emotion/important, blue media/info, navy reflection);
 - solid colour-coded section labels, marker strokes, sticky notes and small
   illustrations;
-- a full-width white bottom bar with rounded top corners, four tabs and a
-  raised yellow centre **+** for a new page, never a dark corporate dock;
+- a full-width white bottom bar with rounded top corners and four tabs (Home,
+  Explore, Journey, Profile), never a dark corporate dock;
 - generous spacing and a clear content hierarchy on narrow screens.
 
 ## 3. Functional requirements
@@ -48,12 +48,14 @@ The user should feel like they are opening a beautifully organised notebook:
   thumbnails/indicators.
 - Draft continuation card when an unsaved new page exists.
 - When the selected day has no pages: summary cards, day header and the old
-  empty-state panel are hidden; a check-in card (prompt, illustration, and a
-  Check-in pill inside the card, both linking to Wellbeing) is shown instead,
-  followed by a “More ways to pause” gateway slider: two slides of two tiles
-  each — Morning + Evening, Gratitude + Breathing space — with dots, 4s
-  auto-advance and a play/pause button. Write tiles open the editor with the
-  prompt; Breathing opens the Wellbeing breathing circle.
+  empty-state panel are hidden; a check-in card (prompt and full-width bottom
+  landscape illustration) is shown instead. Tapping the card animates it and
+  slides up a Quick check-in sheet with nine mood faces, a short free-text box
+  and Save; saving creates an entry (mood + note) for the selected date,
+  records the linked mood check-in and refreshes Home.
+  followed by a dashed “No entries logged yet today” box. A floating yellow
+  **+** button is fixed in the bottom-right corner of Home at all times and
+  opens the editor for the selected date.
 - Prominent New action, hidden while the month grid is expanded.
 - Refresh on return from editor/detail; selected date persists across tabs.
 

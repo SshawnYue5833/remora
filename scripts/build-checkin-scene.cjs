@@ -1,4 +1,4 @@
-// Renders the check-in card illustration (sun, hills, pines) to a local PNG.
+// Renders the full-width check-in card scene (clouds, birds, hills, pines).
 const fs = require('fs')
 const path = require('path')
 const { spawnSync } = require('child_process')
@@ -14,37 +14,38 @@ const CHROME = chromeCandidates.find((p) => fs.existsSync(p))
 if (!CHROME) throw new Error('Chrome or Edge not found')
 fs.mkdirSync(TMP, { recursive: true })
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
-  <g fill="#FFFFFF" opacity="0.9">
-    <path d="M40 78c0-10 8-18 18-18 4-12 15-20 28-20 12 0 22 7 27 17 3-2 7-3 11-3 11 0 20 9 20 20 0 2 0 3-1 5H41c-1-1-1-1-1-1z"/>
-    <path d="M260 56c0-8 7-14 15-14 3-9 11-14 20-14 9 0 17 5 20 13 2-1 5-2 8-2 8 0 15 7 15 15 0 1 0 2-1 3h-77z"/>
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="694" height="190" viewBox="0 0 694 190">
+  <g fill="#FFFFFF" opacity="0.92">
+    <path d="M150 70c0-9 7-16 16-16 4-10 13-17 24-17 11 0 20 6 24 15 3-1 6-2 9-2 10 0 18 8 18 18 0 1 0 2-1 3H151c-1-1-1-1-1-1z"/>
+    <path d="M252 98c0-7 6-12 13-12 3-8 9-12 17-12 8 0 15 4 17 11 2-1 4-1 6-1 7 0 13 6 13 13 0 1 0 2-1 3h-65z"/>
   </g>
-  <g fill="none" stroke="#0B2C50" stroke-width="4" stroke-linecap="round">
-    <path d="M90 150c8-8 16-8 24 0M104 150c8-8 16-8 24 0"/>
-    <path d="M180 120c6-6 12-6 18 0M190 120c6-6 12-6 18 0"/>
+  <g fill="none" stroke="#0B2C50" stroke-width="3.4" stroke-linecap="round">
+    <path d="M205 112c6-6 12-6 18 0M214 112c6-6 12-6 18 0"/>
+    <path d="M330 128c5-5 10-5 15 0M338 128c5-5 10-5 15 0"/>
   </g>
-  <path d="M0 300V236c52-54 132-82 216-52 38 14 72 36 112 38 56 2 106-22 152-52v130z" fill="#C8E8FF"/>
-  <path d="M0 300v-44c66-46 146-58 230-30 58 20 116 34 176 22 30-6 54-16 74-28v80z" fill="#4A9FF5"/>
+  <path d="M0 148C95 92 200 86 300 116c90 26 160 30 248 12 64-14 112-20 146-8v70H0z" fill="#C8E8FF"/>
+  <path d="M0 172c110-34 232-40 342-16 90 20 182 22 262 4 38-8 68-12 90-8v38H0z" fill="#4A9FF5"/>
   <g fill="#0B2C50">
-    <path d="M70 258l-26 42h52zM70 232l-20 34h40z"/>
-    <rect x="66" y="292" width="8" height="8"/>
-    <path d="M120 268l-20 32h40zM120 246l-15 26h30z"/>
-    <rect x="116" y="294" width="8" height="6"/>
-    <path d="M430 262l-24 38h48zM430 238l-18 30h36z"/>
-    <rect x="426" y="294" width="8" height="6"/>
+    <path d="M118 150l-22 36h44zM118 128l-17 28h34z"/>
+    <rect x="114" y="184" width="8" height="6"/>
+    <path d="M168 164l-17 27h34zM168 146l-13 22h26z"/>
+    <rect x="164" y="186" width="8" height="4"/>
+    <path d="M640 158l-22 36h44zM640 136l-17 28h34z"/>
+    <rect x="636" y="186" width="8" height="4"/>
+    <path d="M580 170l-15 24h30zM580 154l-12 20h24z"/>
   </g>
 </svg>`
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-html,body{margin:0;padding:0;width:480px;height:300px;background:transparent;overflow:hidden}
-svg{display:block;width:480px;height:300px}
+html,body{margin:0;padding:0;width:694px;height:190px;background:transparent;overflow:hidden}
+svg{display:block;width:694px;height:190px}
 </style></head><body>${svg}</body></html>`
 
 const htmlPath = path.join(TMP, 'checkin-scene.html')
 fs.writeFileSync(htmlPath, html, 'utf8')
 const args = [
   '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
-  '--force-device-scale-factor=1', '--window-size=480,300', '--disable-extensions',
+  '--force-device-scale-factor=1', '--window-size=694,190', '--disable-extensions',
   '--log-level=3', '--default-background-color=00000000',
   `--screenshot=${OUT}`, `file:///${htmlPath.replace(/\\/g, '/')}`,
 ]

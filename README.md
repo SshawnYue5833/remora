@@ -33,22 +33,24 @@ Screenshots show the Chinese UI; switch in Profile → Language.
   in the supplied reference style; illustrations remain Remora's own.
   Summary/stat icon tiles are enlarged 1.5× and pinned to the top-right of each
   card.
-- **Bottom bar with centre +** — full-width white bar with rounded top corners:
-  Home, Explore, a raised yellow **+** button, Journey and Profile (mapping to
-  Diary, Wellbeing, Insights and Profile pages). The centre + opens a new page
-  from any tab (Home uses the selected date).
+- **Four-tab bottom bar** — full-width white bar with rounded top corners:
+  Home, Explore, Journey and Profile (mapping to Diary, Wellbeing, Insights and
+  Profile pages). No centre + and no floating FAB; entry creation lives on the
+  yellow floating **+** button fixed in the bottom-right corner of Home.
 - **Home header + expandable calendar** — custom top bar with the brush Remora
   wordmark centred where the page title was, large “Hi, {name}” greeting with
   avatar, then a borderless Monday-first week strip of circular date chips with
   a solid-yellow selected day and a “See all” link. Swipe moves the week; “See
   all” opens the month card with Today/arrows, entry dots and “Back to the week”.
   On a day with no pages, the summary/timeline header is replaced by a yellow
-  yellow check-in card (with its Check-in pill inside, a clipped hills scene
-  and a large animated 3D sun that overlaps the card edge) that links to
-  Wellbeing, while the centre **+** stays.
-  Below the card, a “More ways to pause” slider shows two tiles per slide
-  (Morning + Evening, Gratitude + Breathing space) with dots, 4s auto-advance
-  and a play/pause button; tiles open the matching prompt or breathing circle.
+  check-in card (full-width rolling hills/clouds/pines scene clipped to the
+  card and a large animated 3D sun that overlaps the card edge). Tapping the
+  card pulses it and slides up a Quick check-in sheet — pick one of nine mood
+  faces, jot what you are thinking, and save; it creates a dated entry + mood
+  check-in and refreshes Home.
+  Below the card sits a dashed “No entries logged yet today” box, and a yellow
+  floating **+** button is always fixed in the bottom-right corner to start a
+  new page (the earlier “Add a new entry” card and slider were removed).
 - **Multimedia, local only** — photos, video, voice and handwriting are copied
   into persistent Mini Program storage (`wx.env.USER_DATA_PATH`).
 - **Mood and wellbeing** — nine hand-drawn SVG-derived mood icons, intensity,

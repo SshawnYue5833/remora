@@ -5,8 +5,8 @@
   bottom: 0;
   z-index: 50;
   display: flex;
-  align-items: flex-start;
-  padding: 14rpx 14rpx calc(12rpx + env(safe-area-inset-bottom));
+  align-items: center;
+  padding: 12rpx 14rpx calc(12rpx + env(safe-area-inset-bottom));
   background: #FFFFFF;
   border-top: 1rpx solid #EEF1F5;
   border-radius: 46rpx 46rpx 0 0;
@@ -47,38 +47,6 @@
 .nav-item.active .nav-label {
   color: var(--ink);
   font-weight: 800;
-}
-
-.nav-plus-slot {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.nav-plus {
-  width: 104rpx;
-  height: 104rpx;
-  margin-top: -58rpx;
-  border-radius: 50%;
-  background: var(--yellow);
-  border: 4rpx solid #FFFFFF;
-  box-shadow: 0 8rpx 20rpx rgba(248, 136, 56, 0.28);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  transition: transform 120ms ease;
-}
-
-.nav-plus:active {
-  transform: scale(0.94);
-}
-
-.nav-plus image {
-  width: 46rpx;
-  height: 46rpx;
 }
 
 @keyframes navPop {

@@ -265,35 +265,47 @@ Confirmed:
   highlight were removed; “See all” expands the month card, where entry dots
   and Today/arrow controls remain.
 - Empty selected days now show the check-in card: the yellow-orange card holds
-  the prompt, supporting line, clipped clouds/hills/pines scene, a larger
-  CSS-built 3D sun that crosses the card's right border (230rpx, sphere
-  shading, face) and a compact orange Check-in pill **inside** the card (no
-  “Today’s Check-in” title row or button above the card); both pill and card
-  open Wellbeing. Sun animations: `sunFloat` (body float/tilt), `sunSpin`
-  (rays) and `sunPulse` (glow). Summary cards, the day header and the old
-  empty-state panel stay hidden; the centre **+** in the bottom bar remains.
-  Verified on today’s empty date (0 entries) and on 13 Dec with entries
-  (summary + timeline unchanged); no console errors.
+  the prompt, supporting line, a full-width clouds/birds/hills/pines scene
+  anchored to the bottom (no left-edge cut-off; clipped by the card's rounded
+  corners), and a larger CSS-built 3D sun that crosses the card's right border
+  (230rpx, sphere shading, face). The orange Check-in pill inside the card was
+  removed; tapping the card itself opens the Quick check-in sheet. Sun
+  animations: `sunFloat` (body float/tilt), `sunSpin` (rays) and `sunPulse`
+  (glow). Summary cards, the day header and the old empty-state panel stay
+  hidden; the bottom bar shows four tabs with no centre +. Verified on today’s
+  empty date (0 entries) and on 13 Dec with entries (summary + timeline
+  unchanged); no console errors. Screenshot: `design/theme-v2/home.png`.
+- Quick check-in sheet verified on Home (2026-12-15): tapping Check-in adds
+  `is-opening` to the yellow card (`cardLift` 480ms) and renders the dim mask +
+  bottom sheet (`sheetUp` 420ms, 60ms delay); closing plays `sheetDown` (240ms)
+  and returns to the card. Sheet shows 9 mood faces, selected mood label/hint,
+  placeholder text and a 200-char input; the Save pill stays disabled until a
+  mood is selected. Screenshots: `design/theme-v2/quick-panel.png` (empty,
+  disabled) and `quick-panel-filled.png` (Calm selected + note, enabled).
+- Saving a test check-in created an entry for the selected date (title from the
+  note's first line, body, moodId `happy`) and its linked mood record
+  (`intensity: 3`), then refreshed Home to summary + timeline with the
+  “Check-in saved” toast. The test entry/mood record were then removed, and
+  storage verified back at 23 entries / 28 mood records / user page “testing”.
 - `checkin-scene.png` was regenerated without its old flat sun; the sun is now
   live CSS so it can be larger, exceed the card bounds and animate.
-- Below the check-in card, the “More ways to pause” gateway slider has **two
-  slides with two tiles each** — Morning + Evening, Gratitude + Breathing space
-  (A quiet companion slide removed). Two pagination dots (active = ink pill) and
-  a round play/pause toggle sit below. Verified: 2 groups / 4 tiles in page
-  data; auto-advance moved slideIndex 0 → 1 after ~4s with autoplay on; pause
-  toggle keeps the index steady; both slides captured in
-  `design/theme-v2/home-more-1.png` and `home-more-2.png` (paused) and
-  `home-more.png` (autoplaying); the Breathing tile opens
-  `pages/wellbeing/index` with `breathing: true`. No console errors; 23 entries
-  and “testing” preserved.
-- Bottom bar rebuilt to match the supplied reference: full-width white bar with
-  rounded top corners; labels Home, Explore, raised yellow **+**, Journey,
-  Profile (page titles unchanged). Icons are now all **Icons8** Windows 11:
-  `home`, `compass`, `clipboard`, `user-male-circle`; idle = regular outline
-  tinted grey `#7D8CA3`, active = filled style tinted navy `#0B2C50`; no pill
-  highlight. The separate home FAB was removed; the centre **+** opens
-  `pages/editor/index` (Home passes the selected date) and was verified to
-  open/close without creating a draft or entry.
+- The “More ways to pause” auto-playing slider was removed from Home, together
+  with the centre **+** in the bottom bar (per the red-marked removal request).
+  The reference-style **Add a new entry** card was then turned into a floating
+  yellow **+** FAB fixed at the bottom-right of Home (always rendered, whether
+  the day has entries or not; 108rpx circle above the bottom bar), opening the
+  editor for the selected date. Its title/subtitle/chips were removed; the
+  dashed empty-day box now reads “No entries logged yet today / Tap the yellow
+  + at the bottom-right whenever you want to capture a moment.” Verified on
+  Home: FAB rendered above the four-tab bar, nav data =
+  `["Home","Explore","Journey","Profile"]` with no plus item, no console
+  errors, 23 entries and “testing” preserved. Screenshot:
+  `design/theme-v2/home.png`.
+- Bottom bar now has four equal tabs only — Home, Explore, Journey, Profile
+  (page titles unchanged) — in a full-width white bar with rounded top
+  corners; Icons8 `home`, `compass`, `clipboard`, `user-male-circle` (idle grey
+  `#7D8CA3` outline, active filled navy `#0B2C50`), no pill highlight.
+  `npm run e2e:nav` passed with 0 failures across all four tabs.
 - Brand header rebuilt as a single local PNG: brush-lettered “Remora” with white
   edge and yellow swipe (Caveat Brush, OFL). The fish mark and sparkle were
   removed from the header per the final direction. No runtime font request;

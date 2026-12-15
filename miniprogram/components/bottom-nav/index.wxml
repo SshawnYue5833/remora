@@ -1,20 +1,14 @@
 <view class="nav-shell">
-  <block wx:for="{{items}}" wx:key="key">
-    <view wx:if="{{item.type === 'plus'}}" class="nav-plus-slot">
-      <view class="nav-plus" bindtap="onNew" aria-role="button" aria-label="{{tr.nav.newEntry}}">
-        <image src="/assets/icons/plus.png" mode="aspectFit" />
-      </view>
-    </view>
-    <view
-      wx:else
-      class="nav-item {{current === item.key ? 'active' : ''}}"
-      data-key="{{item.key}}"
-      bindtap="onTap"
-      aria-role="button"
-      aria-label="{{item.label}}"
-    >
-      <image class="nav-icon" src="{{current === item.key ? item.iconActive : item.icon}}" mode="aspectFit" />
-      <text class="nav-label">{{item.label}}</text>
-    </view>
-  </block>
+  <view
+    wx:for="{{items}}"
+    wx:key="key"
+    class="nav-item {{current === item.key ? 'active' : ''}}"
+    data-key="{{item.key}}"
+    bindtap="onTap"
+    aria-role="button"
+    aria-label="{{item.label}}"
+  >
+    <image class="nav-icon" src="{{current === item.key ? item.iconActive : item.icon}}" mode="aspectFit" />
+    <text class="nav-label">{{item.label}}</text>
+  </view>
 </view>

@@ -159,15 +159,13 @@ Mood concepts:
 
 - Fixed full-width white bar flush to the bottom edge, rounded top corners
   (46rpx), faint top hairline and an upward soft shadow; safe-area padding.
-- Five equal slots: Home, Explore, a raised centre **+**, Journey, Profile.
-  They open the Diary, Wellbeing, Insights and Profile pages respectively; the
-  page navigation titles remain Diary / Wellbeing / Insights / Profile.
+- Four equal tabs: Home, Explore, Journey, Profile. They open the Diary,
+  Wellbeing, Insights and Profile pages respectively; the page navigation
+  titles remain Diary / Wellbeing / Insights / Profile.
 - Tabs: 46rpx icon + 20rpx label. Idle = grey outline icon + muted label;
   active = filled navy icon + bold navy label. No pill background.
-- Centre **+**: 104rpx yellow circle with white rim, navy plus glyph and soft
-  orange-tinted shadow, raised above the bar; opens the new-entry editor
-  (Home passes the selected date, other tabs default to today).
-- No separate floating New FAB; the centre + is the primary create action.
+- No centre **+** and no floating New FAB; creating a page is handled by the
+  floating yellow add-entry button in the bottom-right corner of Home.
 - Roots use `reLaunch`; the native home button is hidden.
 - Content reserves 280–300rpx at the bottom.
 
@@ -221,28 +219,43 @@ Mood concepts:
 
 - Diary home replaces the old empty-state panel with the **Check-in card**
   whenever the selected day has no pages; summary cards and the day header are
-  hidden, and the yellow centre + in the bottom bar stays.
+  hidden.
 - Check-in card: a yellow-to-orange rounded card holding the prompt “How are
-  you feeling right now?”, the supporting line, a compact orange “Check-in”
-  pill (right chevron) **inside** the card beneath the copy, and the local
-  clouds/hills/pines illustration clipped inside the card. There is no separate
-  “Today’s Check-in” title row or button above the card. Both the pill and the
-  card open Wellbeing.
+  you feeling right now?”, the supporting line, and a full-width local
+  clouds/birds/hills/pines scene anchored to the bottom and clipped to the
+  card’s rounded corners (no abrupt cut-off edge). There is no visible Check-in
+  pill, no separate title row and no button above the card; tapping the card
+  itself opens the Quick check-in sheet (not Wellbeing).
+- Quick check-in sheet: tapping the card or pill plays `cardLift` on the yellow
+  card (480ms) while a dimmed mask fades in and a white bottom sheet slides up
+  (`sheetUp`, 420ms, 60ms delay, spring curve); closing plays `maskOut` /
+  `sheetDown` (240ms). The sheet holds a drag handle, title, close button, the
+  nine mood faces in one row (selected face = pale-yellow ring + scale pop), a
+  selected-mood label / hint, a 200-character textarea for “what’s on your mind
+  right now”, and an orange “Save check-in” pill disabled until a mood is
+  chosen.
+- Saving creates a journal entry for the selected date with the chosen mood and
+  note (title = first line of the note, max 28 chars, or “Quick check-in”) via
+  `journalRepo.create`, which also writes the linked mood check-in. The sheet
+  slides away, Home refreshes into the summary + timeline, and “Check-in saved”
+  confirms it.
 - Sun: a larger 230rpx CSS-built sun (not part of the scene PNG) overlaps the
   card and crosses its right border into the page margin. It is shaded like a
   sphere — radial highlight top-left, deep orange rim, inner light/shadow and
   drop shadow — with eyes, cheeks and a smile. It animates continuously: the
   sun body floats and tilts, the eight rays spin slowly, and the warm glow
   pulses behind it (`sunFloat`, `sunSpin`, `sunPulse`).
-- Below the card, “More ways to pause” is a gateway slider (two slides, **two
-  tiles per slide**): Morning + Evening, then Gratitude + Breathing space. Each
-  tile has its coloured soft card, icon badge, copy and Write/Start pill; the
-  Write tiles open the editor with that prompt, Breathing opens the Wellbeing
-  breathing circle (`?breath=1`). A quiet companion is intentionally not in the
-  home slider.
-- Slider chrome: 360rpx swiper with circular swipe, 4s auto-advance, two
-  pagination dots below (active dot is an ink pill), and a 56rpx round
-  play/pause button at the right that toggles auto-advance.
+- **Add-entry FAB:** the old “Add a new entry” card was turned into a floating
+  button fixed in the bottom-right corner, always visible on Home (empty days
+  and days with entries alike): 108rpx yellow circle with a white rim, navy
+  plus glyph, soft orange shadow, sitting 28rpx from the right edge and above
+  the bottom bar (`bottom: calc(146rpx + safe-area)`). It opens the editor for
+  the selected date. The card’s subtitle and Thought/Gratitude/Mood/Note chips
+  were removed with the card.
+- On empty days the dashed box below the check-in card still reads “No entries
+  logged yet today” and “Tap the yellow + at the bottom-right whenever you
+  want to capture a moment.” The old “More ways to pause” slider and centre
+  nav + were removed earlier.
 - Other pages keep the notebook/heart illustration, 30–32rpx title, muted body,
   optional pill action and dashed border.
 

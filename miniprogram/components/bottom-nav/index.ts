@@ -30,19 +30,16 @@ const BASE_ITEMS = [
 ]
 
 function buildItems(nav: any) {
-  const tabs = BASE_ITEMS.map((item) => ({
+  return BASE_ITEMS.map((item) => ({
     ...item,
-    type: 'tab',
     label: (nav && nav[item.labelKey]) || item.labelKey,
   }))
-  return [...tabs.slice(0, 2), { key: '__new', type: 'plus', label: '' }, ...tabs.slice(2)]
 }
 
 Component({
   properties: {
     current: { type: String, value: 'diary' },
     tr: { type: Object, value: {} },
-    newDate: { type: String, value: '' },
   },
 
   data: {
@@ -66,11 +63,6 @@ Component({
         url: item.url,
         fail: () => wx.redirectTo({ url: item.url }),
       })
-    },
-
-    onNew() {
-      const date = this.data.newDate
-      wx.navigateTo({ url: `/pages/editor/index${date ? `?date=${date}` : ''}` })
     },
   },
 })

@@ -4,6 +4,7 @@ import { settingsRepo } from '../../src/services/settings'
 import { dict, getLanguage, setNavigationTitle, t } from '../../src/i18n/index'
 import { dateKey, fullDateLabel, mediumDateLabel } from '../../src/utils/date'
 import { datesWithEntries, entriesOn, todaySummary } from '../../src/domain/stats'
+import { moodOptions } from '../../src/domain/moods'
 import { entryCardVM } from '../../src/domain/view-models'
 import { bus } from '../../src/utils/bus'
 import { confirmDanger, toastKey } from '../../src/utils/ui'
@@ -23,10 +24,15 @@ Page({
     entryCountLabel: '',
     dayLabel: '',
     draft: null as any,
-    slideGroups: [] as any[],
     sunRays: [0, 45, 90, 135, 180, 225, 270, 315],
-    slideIndex: 0,
-    slideAutoplay: true,
+    quickOpen: false,
+    quickClosing: false,
+    quickOpening: false,
+    quickMoods: [] as any[],
+    quickMoodId: '',
+    quickMoodLabel: '',
+    quickNote: '',
+    quickSaving: false,
     ready: false,
     calendarExpanded: false,
     statusBarHeight: 20,
@@ -70,6 +76,8 @@ Page({
 
   onUnload() {
     if (this._langHandler) bus.off('language', this._langHandler)
+    if (this._quickCloseTimer) clearTimeout(this._quickCloseTimer)
+    if (this._cardTimer) clearTimeout(this._cardTimer)
   },
 
   refresh() {
@@ -110,54 +118,7 @@ Page({
         : t('common.counts.entries', { count: summary.entries }),
       dayLabel: `${selected === today ? `${tr.common.today} · ` : ''}${fullDateLabel(selected, lang)}`,
       draft,
-      slideGroups: [
-        {
-          key: 'g1',
-          tiles: [
-            {
-              key: 'morning',
-              kind: 'prompt',
-              label: tr.wellbeing.morningLabel,
-              text: tr.wellbeing.morningPrompt,
-              cta: tr.wellbeing.write,
-              tone: 'yellow',
-              icon: '/assets/icons/sun.png',
-            },
-            {
-              key: 'evening',
-              kind: 'prompt',
-              label: tr.wellbeing.eveningLabel,
-              text: tr.wellbeing.eveningPrompt,
-              cta: tr.wellbeing.write,
-              tone: 'lavender',
-              icon: '/assets/icons/moon.png',
-            },
-          ],
-        },
-        {
-          key: 'g2',
-          tiles: [
-            {
-              key: 'gratitude',
-              kind: 'prompt',
-              label: tr.wellbeing.gratitudeLabel,
-              text: tr.wellbeing.gratitudePrompt,
-              cta: tr.wellbeing.write,
-              tone: 'rose',
-              icon: '/assets/icons/heart.png',
-            },
-            {
-              key: 'breathing',
-              kind: 'breath',
-              label: tr.wellbeing.breathingTitle,
-              text: tr.wellbeing.breathingBody,
-              cta: tr.wellbeing.startBreathing,
-              tone: 'teal',
-              icon: '/assets/icons/flower.png',
-            },
-          ],
-        },
-      ],
+      quickMoods: moodOptions(lang),
       ready: true,
     })
     if (app) app.globalData.selectedDate = selected
@@ -185,30 +146,88 @@ Page({
     wx.navigateTo({ url: `/pages/editor/index?date=${this.data.selectedDate}` })
   },
 
-  goCheckin() {
-    wx.reLaunch({ url: '/pages/wellbeing/index' })
-  },
-
-  onSlideTap(e: any) {
-    const key = e.currentTarget.dataset.key
-    if (key === 'morning' || key === 'evening' || key === 'gratitude') {
-      wx.navigateTo({ url: `/pages/editor/index?prompt=${key}` })
-    } else if (key === 'breathing') {
-      this.goBreathing()
+  openQuickCheckin() {
+    if (this.data.quickOpen) return
+    if (this._quickCloseTimer) {
+      clearTimeout(this._quickCloseTimer)
+      this._quickCloseTimer = null
     }
+    if (this._cardTimer) clearTimeout(this._cardTimer)
+    this.setData({
+      quickOpen: true,
+      quickClosing: false,
+      quickOpening: true,
+      quickMoodId: '',
+      quickMoodLabel: '',
+      quickNote: '',
+      quickSaving: false,
+    })
+    this._cardTimer = setTimeout(() => {
+      this._cardTimer = null
+      this.setData({ quickOpening: false })
+    }, 600)
   },
 
-  onSlideChange(e: any) {
-    const current = e.detail && typeof e.detail.current === 'number' ? e.detail.current : 0
-    if (current !== this.data.slideIndex) this.setData({ slideIndex: current })
+  closeQuickCheckin() {
+    if (!this.data.quickOpen || this.data.quickClosing) return
+    if (this._cardTimer) {
+      clearTimeout(this._cardTimer)
+      this._cardTimer = null
+    }
+    if (this._quickCloseTimer) clearTimeout(this._quickCloseTimer)
+    this.setData({ quickClosing: true, quickOpening: false })
+    this._quickCloseTimer = setTimeout(() => {
+      this._quickCloseTimer = null
+      this.setData({ quickOpen: false, quickClosing: false, quickSaving: false })
+    }, 240)
   },
 
-  toggleAutoplay() {
-    this.setData({ slideAutoplay: !this.data.slideAutoplay })
+  noop() {},
+
+  onPickQuickMood(e: any) {
+    const id = e.currentTarget.dataset.id
+    const item = (this.data.quickMoods || []).find((m: any) => m.id === id)
+    if (!item) return
+    this.setData({ quickMoodId: id, quickMoodLabel: item.label })
   },
 
-  goBreathing() {
-    wx.reLaunch({ url: '/pages/wellbeing/index?breath=1' })
+  onQuickNote(e: any) {
+    this.setData({ quickNote: (e.detail && e.detail.value) || '' })
+  },
+
+  submitQuickCheckin() {
+    if (this.data.quickSaving || !this.data.quickMoodId) return
+    const tr = this.data.tr
+    const note = String(this.data.quickNote || '').trim()
+    const firstLine = note.split(/\r?\n/)[0].trim()
+    const title = firstLine ? firstLine.slice(0, 28) : tr.home.quickDefaultTitle
+    try {
+      journalRepo.create({
+        title,
+        body: note,
+        date: this.data.selectedDate || dateKey(),
+        moodId: this.data.quickMoodId,
+        moodIntensity: 3,
+        tags: [],
+        favorite: false,
+        media: [],
+      })
+    } catch (e) {
+      toastKey('errors.storageFailed')
+      return
+    }
+    if (this._cardTimer) {
+      clearTimeout(this._cardTimer)
+      this._cardTimer = null
+    }
+    if (this._quickCloseTimer) clearTimeout(this._quickCloseTimer)
+    this.setData({ quickSaving: true, quickClosing: true, quickOpening: false })
+    this._quickCloseTimer = setTimeout(() => {
+      this._quickCloseTimer = null
+      this.setData({ quickOpen: false, quickClosing: false, quickSaving: false })
+      this.refresh()
+      toastKey('home.quickSaved')
+    }, 240)
   },
 
   continueDraft() {

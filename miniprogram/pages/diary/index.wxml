@@ -92,8 +92,8 @@
 
   <view wx:elif="{{ready}}" class="checkin-section">
     <view
-      class="checkin-card"
-      bindtap="goCheckin"
+      class="checkin-card {{quickOpening ? 'is-opening' : ''}}"
+      bindtap="openQuickCheckin"
       aria-role="button"
       aria-label="{{tr.home.checkinCta}}"
     >
@@ -123,73 +123,12 @@
       <view class="checkin-copy">
         <text class="checkin-heading">{{tr.home.checkinHeading}}</text>
         <text class="checkin-sub">{{tr.home.checkinBody}}</text>
-        <view
-          class="checkin-btn"
-          catchtap="goCheckin"
-          aria-role="button"
-          aria-label="{{tr.home.checkinCta}}"
-        >
-          <text>{{tr.home.checkinCta}}</text>
-          <image class="checkin-btn-icon" src="/assets/icons/chevron-right.png" mode="aspectFit" />
-        </view>
       </view>
     </view>
 
-    <view class="more-head">
-      <text class="more-title">{{tr.home.moreTitle}}</text>
-    </view>
-    <swiper
-      class="slide-swiper"
-      autoplay="{{slideAutoplay}}"
-      interval="4000"
-      duration="350"
-      circular
-      current="{{slideIndex}}"
-      bindchange="onSlideChange"
-    >
-      <swiper-item wx:for="{{slideGroups}}" wx:for-item="group" wx:key="key">
-        <view class="slide-pair">
-          <view
-            wx:for="{{group.tiles}}"
-            wx:for-item="tile"
-            wx:key="key"
-            class="slide-card tone-{{tile.tone}}"
-            data-key="{{tile.key}}"
-            catchtap="onSlideTap"
-            aria-role="button"
-            aria-label="{{tile.label}}"
-          >
-            <view class="slide-top">
-              <view class="slide-badge">
-                <image src="{{tile.icon}}" mode="aspectFit" />
-              </view>
-              <text class="{{tile.kind === 'prompt' ? 'slide-label' : 'slide-title'}}">{{tile.label}}</text>
-            </view>
-            <text class="slide-text">{{tile.text}}</text>
-            <view class="slide-cta">
-              <text>{{tile.cta}}</text>
-              <image src="/assets/icons/chevron-right.png" mode="aspectFit" />
-            </view>
-          </view>
-        </view>
-      </swiper-item>
-    </swiper>
-    <view class="slide-controls">
-      <view class="slide-dots">
-        <view
-          wx:for="{{slideGroups}}"
-          wx:key="key"
-          class="slide-dot {{index === slideIndex ? 'on' : ''}}"
-        ></view>
-      </view>
-      <view
-        class="slide-toggle"
-        bindtap="toggleAutoplay"
-        aria-role="button"
-        aria-label="{{slideAutoplay ? tr.wellbeing.pauseSlides : tr.wellbeing.playSlides}}"
-      >
-        <image src="{{slideAutoplay ? '/assets/icons/pause.png' : '/assets/icons/play.png'}}" mode="aspectFit" />
-      </view>
+    <view class="empty-logged">
+      <text class="empty-logged-title">{{tr.home.emptyLoggedTitle}}</text>
+      <text class="empty-logged-body">{{tr.home.emptyLoggedBody}}</text>
     </view>
   </view>
 
@@ -198,5 +137,70 @@
     <text>{{tr.home.localNote}}</text>
   </view>
 
-  <bottom-nav id="bottomNav" current="diary" tr="{{tr}}" new-date="{{selectedDate}}" />
+  <view
+    class="add-fab"
+    bindtap="createEntry"
+    aria-role="button"
+    aria-label="{{tr.home.addEntryTitle}}"
+  >
+    <image src="/assets/icons/plus.png" mode="aspectFit" />
+  </view>
+
+  <bottom-nav id="bottomNav" current="diary" tr="{{tr}}" />
+
+  <view
+    wx:if="{{quickOpen}}"
+    class="quick-mask {{quickClosing ? 'closing' : ''}}"
+    bindtap="closeQuickCheckin"
+    catchtouchmove="noop"
+  >
+    <view class="quick-panel {{quickClosing ? 'closing' : ''}}" catchtap="noop">
+      <view class="quick-handle"></view>
+      <view class="quick-head">
+        <text class="quick-title">{{tr.home.checkinHeading}}</text>
+        <view
+          class="quick-close"
+          bindtap="closeQuickCheckin"
+          aria-role="button"
+          aria-label="{{tr.home.quickClose}}"
+        >
+          <image src="/assets/icons/close.png" mode="aspectFit" />
+        </view>
+      </view>
+      <text class="quick-sub">{{tr.home.quickSub}}</text>
+      <view class="quick-moods">
+        <view
+          wx:for="{{quickMoods}}"
+          wx:key="id"
+          class="quick-mood {{quickMoodId === item.id ? 'on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onPickQuickMood"
+          aria-role="button"
+          aria-label="{{item.label}}"
+        >
+          <image src="{{item.icon}}" mode="aspectFit" />
+        </view>
+      </view>
+      <text class="quick-picked {{quickMoodId ? 'on' : ''}}">{{quickMoodLabel || tr.home.quickPickHint}}</text>
+      <textarea
+        class="quick-input"
+        value="{{quickNote}}"
+        placeholder="{{tr.home.quickPlaceholder}}"
+        placeholder-class="quick-placeholder"
+        maxlength="200"
+        auto-height
+        show-confirm-bar="{{false}}"
+        cursor-spacing="24"
+        bindinput="onQuickNote"
+      />
+      <view
+        class="btn btn-accent btn-block quick-submit {{!quickMoodId ? 'is-disabled' : ''}}"
+        bindtap="submitQuickCheckin"
+        aria-role="button"
+        aria-label="{{tr.home.quickSave}}"
+      >
+        <text>{{tr.home.quickSave}}</text>
+      </view>
+    </view>
+  </view>
 </view>

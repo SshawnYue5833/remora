@@ -285,10 +285,27 @@ Mood concepts:
   tall): yellow Icons8 `pulse` icon + white bold “Insights” label (localized).
   Tapping it opens the Insights page (`reLaunch` to `/pages/insights/index`).
   Both floating controls are always visible on Home.
-- On empty days the dashed box below the check-in card still reads “No entries
+- On empty days the dashed box below the check-in card reads “No entries
   logged yet today” and “Tap the yellow + at the bottom-right whenever you
-  want to capture a moment.” The old “More ways to pause” slider and centre
-  nav + were removed earlier.
+  want to capture a moment.” The added café collage was removed on request;
+  the page keeps this dashed box as its last empty-state element. The old “More
+  ways to pause” slider and centre nav + were removed earlier.
+- **Auto quiet-space panel:** after the last real content (entries +
+  local-note, or the dashed empty box + dashboard and floating controls, a
+  zero-impact `#contentEnd` marker is measured with `createSelectorQuery`
+  (`boundingClientRect` + `scrollOffset`) against `windowHeight`. Available
+  height = `windowHeight − contentEndPageBottom − (160rpx + safe-area)`; when
+  it is at least 230rpx (~115px), the page shows a centered quiet block that
+  fills that height (~dynamic `quietHeight` px): a pale-yellow halo with an
+  orange-outlined sun rising directly behind a symmetric, level-bottomed white
+  cloud, short golden rays and small blue-gray “z z” at the top-right
+  (`assets/illustrations/quiet-sky.png`, 200×150rpx display, built by
+  `scripts/build-quiet-sky.cjs`) and the copy “Your space is quiet and safe.
+  Take a slow breath whenever you’re ready.” (localized). The
+  marker sits before the block, so showing it cannot re-trigger layout
+  oscillation. It re-measures after every refresh with a 60ms and a 320ms
+  pass (plus `onReady`), covering date change, return to Home, save, language
+  switch and calendar expand/collapse.
 - Other pages keep the notebook/heart illustration, 30–32rpx title, muted body,
   optional pill action and dashed border.
 

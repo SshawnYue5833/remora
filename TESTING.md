@@ -336,6 +336,25 @@ Confirmed:
   corners; Icons8 `home`, `compass`, `clipboard`, `user-male-circle` (idle grey
   `#7D8CA3` outline, active filled navy `#0B2C50`), no pill highlight.
   `npm run e2e:nav` passed with 0 failures across all four tabs.
+- Adaptive quiet-space panel on Home (2026-12-16): a `#contentEnd` marker after
+  the last real content is measured with `wx.createSelectorQuery`
+  (`boundingClientRect` + `scrollOffset`) against `windowHeight`; available
+  height subtracts the floating-control reserve (`160rpx + safe-area`). When
+  ≥ 230rpx (~115px), `showQuiet` renders a dynamic-height block with
+  `quiet-sky.png` (320×240, displayed 200×150rpx; pale halo, centered sun arc
+  with orange outline behind a symmetric level cloud built from a rounded base
+  + two equal side lobes + centre lobe, golden rays, “z z”; built by
+  `scripts/build-quiet-sky.cjs`) and `home.quietNote` (“Your space is quiet and
+  safe. Take a slow breath whenever you’re ready.” / Chinese); otherwise it is
+  hidden. Re-measured after refresh at 60ms and 320ms (plus `onReady`), and on
+  date change, return to Home, quick-check-in save, language switch and
+  calendar expand/collapse.
+  Verified by static checks and `tsc`; simulator re-capture was not run because
+  DevTools automation was not enabled.
+- The empty-day café illustration (`empty-cafe.png`, its `.empty-art` markup /
+  styles, `home.emptyQuote` and `scripts/build-empty-cafe.cjs`) was removed on
+  request; empty-day Home ends with the dashed “No entries logged yet today”
+  box above the floating controls.
 - **Bottom menu bar removed** (latest direction): `bottom-nav` component,
   its page JSON/WXML references and `scripts/nav-test.cjs` / `e2e:nav` were
   deleted. Wellbeing, Insights and Profile now render the new `home-fab`

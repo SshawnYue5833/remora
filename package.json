@@ -8,6 +8,7 @@
     "icons8": "node scripts/fetch-icons8.mjs",
     "wordmark": "node scripts/build-wordmark.cjs",
     "checkin-art": "node scripts/build-checkin-scene.cjs",
+    "quiet-art": "node scripts/build-quiet-sky.cjs",
     "test": "node scripts/run-tests.mjs",
     "e2e": "node scripts/e2e.cjs",
     "e2e:media": "node scripts/media-test.cjs",

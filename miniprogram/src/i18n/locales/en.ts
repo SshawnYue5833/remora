@@ -93,6 +93,7 @@ export const en = {
     addEntryTitle: 'Add a new entry',
     emptyLoggedTitle: 'No entries logged yet today',
     emptyLoggedBody: 'Tap the yellow + at the bottom-right whenever you want to capture a moment.',
+    quietNote: "Your space is quiet and safe. Take a slow breath whenever you're ready.",
     subtitle: 'A quiet corner for your everyday moments.',
     calendar: 'Calendar',
     expandMonth: 'Show the full month',

@@ -135,6 +135,13 @@
     <text>{{tr.home.localNote}}</text>
   </view>
 
+  <view id="contentEnd" class="content-end"></view>
+
+  <view wx:if="{{ready && showQuiet}}" class="quiet-space" style="height: {{quietHeight}}px;">
+    <image class="quiet-art" src="/assets/illustrations/quiet-sky.png" mode="aspectFit" />
+    <text class="quiet-text">{{tr.home.quietNote}}</text>
+  </view>
+
   <view
     class="insights-fab"
     bindtap="goInsights"

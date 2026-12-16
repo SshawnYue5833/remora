@@ -93,6 +93,7 @@ export const zhCN = {
     addEntryTitle: '写一页新的',
     emptyLoggedTitle: '今天还没有记录',
     emptyLoggedBody: '想留住某个瞬间时，点右下角的黄色 + 就好。',
+    quietNote: '这里安静又安全。准备好时，慢慢呼吸一下。',
     subtitle: '给日常小事，一个安静的角落。',
     calendar: '日历',
     expandMonth: '展开整月',

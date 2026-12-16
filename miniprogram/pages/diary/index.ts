@@ -34,6 +34,8 @@ Page({
     quickNote: '',
     quickSaving: false,
     ready: false,
+    showQuiet: false,
+    quietHeight: 0,
     calendarExpanded: false,
     statusBarHeight: 20,
     navBarHeight: 44,
@@ -78,6 +80,8 @@ Page({
     if (this._langHandler) bus.off('language', this._langHandler)
     if (this._quickCloseTimer) clearTimeout(this._quickCloseTimer)
     if (this._cardTimer) clearTimeout(this._cardTimer)
+    if (this._quietTimer) clearTimeout(this._quietTimer)
+    if (this._quietTimer2) clearTimeout(this._quietTimer2)
   },
 
   refresh() {
@@ -120,9 +124,63 @@ Page({
       draft,
       quickMoods: moodOptions(lang),
       ready: true,
-    })
+    }, () => this.scheduleQuietMeasure())
     if (app) app.globalData.selectedDate = selected
     setNavigationTitle('nav.diary')
+  },
+
+  scheduleQuietMeasure() {
+    if (this._quietTimer) clearTimeout(this._quietTimer)
+    if (this._quietTimer2) clearTimeout(this._quietTimer2)
+    this._quietTimer = setTimeout(() => {
+      this._quietTimer = null
+      this.measureQuietSpace()
+    }, 60)
+    this._quietTimer2 = setTimeout(() => {
+      this._quietTimer2 = null
+      this.measureQuietSpace()
+    }, 320)
+  },
+
+  onReady() {
+    this.scheduleQuietMeasure()
+  },
+
+  measureQuietSpace() {
+    let info: any = {}
+    try {
+      info = (wx as any).getWindowInfo ? (wx as any).getWindowInfo() : wx.getSystemInfoSync()
+    } catch (e) {
+      info = {}
+    }
+    const winH = info.windowHeight || 667
+    const winW = info.windowWidth || 375
+    const rpx = winW / 750
+    const safeBottom = info.safeArea && info.screenHeight
+      ? Math.max(0, info.screenHeight - info.safeArea.bottom)
+      : 0
+    const reserve = 160 * rpx + safeBottom
+    const threshold = 230 * rpx
+    const query = wx.createSelectorQuery()
+    query.select('#contentEnd').boundingClientRect()
+    query.selectViewport().scrollOffset()
+    query.exec((res: any) => {
+      const rect = res && res[0]
+      if (!rect) {
+        if (this.data.showQuiet) this.setData({ showQuiet: false, quietHeight: 0 })
+        return
+      }
+      const scrollTop = (res[1] && res[1].scrollTop) || 0
+      const contentBottom = rect.bottom + scrollTop
+      const available = Math.floor(winH - contentBottom - reserve)
+      if (available >= threshold) {
+        if (!this.data.showQuiet || Math.abs(available - this.data.quietHeight) > 4) {
+          this.setData({ showQuiet: true, quietHeight: available })
+        }
+      } else if (this.data.showQuiet) {
+        this.setData({ showQuiet: false, quietHeight: 0 })
+      }
+    })
   },
 
   onSelectDate(e: any) {
@@ -133,7 +191,7 @@ Page({
   },
 
   onCalendarExpand(e: any) {
-    this.setData({ calendarExpanded: !!(e.detail && e.detail.expanded) })
+    this.setData({ calendarExpanded: !!(e.detail && e.detail.expanded) }, () => this.scheduleQuietMeasure())
   },
 
   openEntry(e: any) {

@@ -60,7 +60,12 @@ The user should feel like they are opening a beautifully organised notebook:
   Quick check-in sheet with nine mood faces, a short free-text box
   and Save; saving creates an entry (mood + note) for the selected date,
   records the linked mood check-in and refreshes Home.
-  followed by a dashed “No entries logged yet today” box. A floating yellow
+  followed by a dashed “No entries logged yet today” box. When the selected
+  day has no or only a few entries and the remaining vertical space below the
+  content is at least ~115px, an auto-measured quiet-space panel fills it with
+  a cloud/sun illustration and the note “Your space is quiet and safe. Take a
+  slow breath whenever you’re ready.” (hidden once content fills the screen).
+  A floating yellow
   **+** button is fixed in the bottom-right corner of Home at all times and
   opens the editor for the selected date; a navy **Insights** pill with a
   yellow pulse icon sits beside it and opens the Insights page.

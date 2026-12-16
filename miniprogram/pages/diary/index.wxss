@@ -407,6 +407,34 @@
   color: #8D9AAE;
 }
 
+.content-end {
+  height: 2rpx;
+}
+
+.quiet-space {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.quiet-art {
+  width: 200rpx;
+  height: 150rpx;
+}
+
+.quiet-text {
+  max-width: 560rpx;
+  margin-top: 2rpx;
+  font-size: 26rpx;
+  line-height: 1.55;
+  color: #8D9AAE;
+  text-align: center;
+}
+
 /* ------------------------------------------------------------ timeline */
 .timeline-head {
   margin-top: 0rpx;

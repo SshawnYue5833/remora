@@ -50,7 +50,10 @@ Screenshots show the Chinese UI; switch in Profile → Language.
   card pulses it and slides up a Quick check-in sheet — pick one of nine mood
   faces, jot what you are thinking, and save; it creates a dated entry + mood
   check-in and refreshes Home.
-  Below the card sits a dashed “No entries logged yet today” box, and a yellow
+  Below the card sits a dashed “No entries logged yet today” box. On days with
+  no or only a few entries, the page measures the remaining blank space and,
+  when it is large, fills it with a small cloud-and-sun illustration and “Your
+  space is quiet and safe…” note. A yellow
   floating **+** button is always fixed in the bottom-right corner to start a
   new page (the earlier “Add a new entry” card and slider were removed). Next to
   it, a navy **Insights** pill with a yellow pulse icon jumps straight to the

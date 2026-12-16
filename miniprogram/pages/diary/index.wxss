@@ -1,15 +1,20 @@
 .diary-screen {
   padding-top: 0;
+  background: #FFFFFF;
 }
 
-.diary-nav {
+.hero {
   margin: 0 -28rpx;
+  padding: 0 28rpx 100rpx;
+  background: #FFFFFF;
 }
 
-.diary-nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.home-sheet {
+  position: relative;
+  margin: -56rpx -28rpx 0;
+  padding: 34rpx 28rpx 0;
+  background: #FFFFFF;
+  border-radius: 44rpx 44rpx 0 0;
 }
 
 .masthead {

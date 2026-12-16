@@ -1,37 +1,5 @@
 <view class="cal-card {{expanded ? 'expanded' : ''}}">
-  <view wx:if="{{expanded}}" class="cal-top">
-    <view
-      class="month-block"
-      bindtap="toggle"
-      aria-role="button"
-      aria-label="{{tr.home.collapseMonth}}"
-    >
-      <text class="month-title">{{monthTitle}}</text>
-      <image class="chev rot" src="/assets/icons/chevron-down.png" mode="aspectFit" />
-    </view>
-
-    <view class="cal-actions">
-      <view class="today-pill" bindtap="onToday">{{tr.common.today}}</view>
-      <view
-        class="nav-btn"
-        catchtap="onPrev"
-        aria-role="button"
-        aria-label="{{tr.home.previousMonth}}"
-      >
-        <image src="/assets/icons/chevron-left.png" mode="aspectFit" />
-      </view>
-      <view
-        class="nav-btn"
-        catchtap="onNext"
-        aria-role="button"
-        aria-label="{{tr.home.nextMonth}}"
-      >
-        <image src="/assets/icons/chevron-right.png" mode="aspectFit" />
-      </view>
-    </view>
-  </view>
-
-  <block wx:if="{{!expanded}}">
+  <view wx:if="{{!expanded}}" class="week-panel">
     <view class="week-top">
       <text class="week-month">{{monthTitleUpper}}</text>
       <view
@@ -65,12 +33,47 @@
         <view class="wd-dot {{item.hasEntries ? 'show' : ''}} {{item.selected ? 'selected' : ''}}"></view>
       </view>
     </view>
-  </block>
+  </view>
 
   <view wx:else class="month-panel">
-    <view class="month-head">
-      <text wx:for="{{weekHead}}" wx:key="*this" class="mh-cell">{{item}}</text>
+    <view class="cal-top">
+      <view
+        class="month-block"
+        bindtap="toggle"
+        aria-role="button"
+        aria-label="{{tr.home.collapseMonth}}"
+      >
+        <text class="month-title">{{monthTitle}}</text>
+      </view>
+      <view class="cal-actions">
+        <view class="today-pill" bindtap="onToday">{{tr.common.today}}</view>
+        <view
+          class="nav-btn"
+          catchtap="onPrev"
+          aria-role="button"
+          aria-label="{{tr.home.previousMonth}}"
+        >
+          <text class="nav-glyph">‹</text>
+        </view>
+        <view
+          class="nav-btn"
+          catchtap="onNext"
+          aria-role="button"
+          aria-label="{{tr.home.nextMonth}}"
+        >
+          <text class="nav-glyph">›</text>
+        </view>
+      </view>
     </view>
+
+    <view class="month-head">
+      <text
+        wx:for="{{weekHead}}"
+        wx:key="label"
+        class="mh-cell {{item.active ? 'active' : ''}}"
+      >{{item.label}}</text>
+    </view>
+
     <view class="month-grid">
       <view
         wx:for="{{monthCells}}"
@@ -78,6 +81,8 @@
         class="mcell {{item.inMonth ? '' : 'out'}} {{item.selected ? 'selected' : ''}} {{item.isToday ? 'today' : ''}}"
         data-key="{{item.key}}"
         catchtap="onPick"
+        aria-role="button"
+        aria-label="{{item.key}}"
       >
         <view class="mcell-inner">
           <text>{{item.day}}</text>
@@ -85,8 +90,8 @@
         </view>
       </view>
     </view>
+
     <view class="month-hint" bindtap="toggle">
-      <image class="hint-icon" src="/assets/icons/chevron-down.png" mode="aspectFit" />
       <text>{{tr.home.collapseMonth}}</text>
     </view>
   </view>

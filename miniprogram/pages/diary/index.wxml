@@ -1,6 +1,5 @@
 <view class="screen diary-screen">
-  <view class="diary-nav" style="padding-top: {{statusBarHeight}}px;"></view>
-
+  <view class="hero" style="padding-top: {{statusBarHeight}}px;">
   <view class="masthead">
     <view class="greet-row">
       <view class="avatar" bindtap="goProfile" aria-role="button" aria-label="{{tr.nav.profile}}">
@@ -22,7 +21,9 @@
     bind:select="onSelectDate"
     bind:expand="onCalendarExpand"
   />
+  </view>
 
+  <view class="home-sheet">
   <view wx:if="{{entries.length}}" class="section-head timeline-head">
     <view class="timeline-heading">
       <view class="timeline-date">
@@ -218,5 +219,6 @@
         <image src="/assets/icons/chevron-right.png" mode="aspectFit" />
       </view>
     </view>
+  </view>
   </view>
 </view>

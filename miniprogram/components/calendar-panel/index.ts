@@ -7,6 +7,9 @@ const WEEK_HEAD: Record<string, string[]> = {
   en: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
 }
 
+const headCells = (lang: string, activeIdx: number) =>
+  (WEEK_HEAD[lang] || WEEK_HEAD.en).map((label, i) => ({ label, active: i === activeIdx }))
+
 Component({
   properties: {
     selectedDate: { type: String, value: '' },
@@ -21,7 +24,7 @@ Component({
     monthCells: [] as any[],
     monthTitle: '',
     monthTitleUpper: '',
-    weekHead: WEEK_HEAD.en,
+    weekHead: headCells('en', -1),
     expanded: false,
   },
 
@@ -41,10 +44,7 @@ Component({
   methods: {
     syncFromProps() {
       const selected = this.data.selectedDate || dateKey()
-      this.setData({
-        viewDate: selected,
-        weekHead: WEEK_HEAD[this.data.lang] || WEEK_HEAD.en,
-      })
+      this.setData({ viewDate: selected })
       this.rebuild(selected)
     },
 
@@ -75,6 +75,7 @@ Component({
       this.setData({
         weekDays,
         monthCells,
+        weekHead: headCells(lang, (parseKey(selected || today).getDay() + 6) % 7),
         monthTitle: monthText,
         monthTitleUpper: lang === 'zh-CN' ? monthText : monthText.toUpperCase(),
       })

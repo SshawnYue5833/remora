@@ -336,6 +336,49 @@ Confirmed:
   corners; Icons8 `home`, `compass`, `clipboard`, `user-male-circle` (idle grey
   `#7D8CA3` outline, active filled navy `#0B2C50`), no pill highlight.
   `npm run e2e:nav` passed with 0 failures across all four tabs.
+- Insights month alignment (2026-12-16): the top card is now **Statistics**
+  (`insights.statistics`, right note = selected month) with one bar per week of
+  the selected month (`statBars`: W1…, counts, mood tones) instead of the
+  current-week chart; Mood notes and recap retain month-filtered content but
+  their repeated “December 2026” card notes were removed; “Saved with a heart”
+  now filters favourites to entries whose date is in the selected month. The
+  orange **+** button moved out of the bottom-right FAB into the header row
+  (68rpx orange rounded square with white plus, left of the prev/next arrows)
+  so it no longer overlaps the favourites list; `.ins-add-fab` was replaced by
+  `.ins-add-btn`. Verified by static checks and `tsc`; simulator re-capture was
+  not run because DevTools automation was not enabled.
+- Insights redesigned in the supplied schedule-app style (2026-12-16):
+  header is “My Insights” overline + 52rpx month title (native month picker) +
+  round prev/next arrows. The calendar grid added in the first pass was then
+  removed on request (`.ins-cal` markup/styles, `calCells`, `calWeekHead`,
+  `selectedDay`, `onCalPick`, `monthGrid`/dot-colour logic, `insights.noDayPages`),
+  so the page goes straight from the header to “Recent pages” with an orange
+  “View all” link: white rounded row cards (tone-coloured mood/notebook icon
+  tile, title, preview, time and date) open the detail page, 3 rows by default
+  and “View all” expands the month list. Weekly chart, mood card, recap and
+  favourites are clean white cards with plain titles; an orange rounded-square
+  + FAB (white plus) opens the editor for today. New i18n keys kept:
+  `insights.overline`, `recentPages`, `viewAll`, `noMonthPages`. The
+  “Recent pages” list was then also removed on request (`.sec-head` for the
+  list, `.page-rows`/`.page-row`/`.row-*`/`.ins-empty-card`/`.sec-link` styles,
+  `listTitle`, `listRows`, `listExpanded`, `onViewAll`, `rowVM`, the
+  `recentPages`/`viewAll`/`noMonthPages` keys and the unused `timeLabel`
+  import); the page now runs header → weekly chart → mood card → recap →
+  favourites. Verified by static checks and `tsc`; simulator re-capture was
+  not run because DevTools automation was not enabled.
+- Insights page simplified (2026-12-16): the four stat cards (This week /
+  days written / photos kept / favourites), the recurring-themes card and
+  their CSS/data (`topTags`, `topics`, `weekEntryCount`, `monthDays`) were
+  removed. The month pill is now a switcher: round prev/next arrows
+  (`prevMonth`/`nextMonth` via `shiftMonth`) and a native month `picker`
+  (`onMonthPick`, 2020-01…2035-12) around the orange calendar pill; month
+  selection drives `monthLabelValue`, summary counts, monthly mood distribution
+  and the recap card, while the weekly chart stays on the current week. The
+  E2E route selector for Insights was updated from `.stat-grid` to
+  `.chart-card`. The “On this day” section (ribbon, memory rows, empty
+  `hint-card`, `onThisDayList`, `onThisDay` import and `.mem-*` styles) was
+  also removed. Verified by static checks and `tsc`; simulator re-capture was
+  not run because DevTools automation was not enabled.
 - Adaptive quiet-space panel on Home (2026-12-16): a `#contentEnd` marker after
   the last real content is measured with `wx.createSelectorQuery`
   (`boundingClientRect` + `scrollOffset`) against `windowHeight`; available

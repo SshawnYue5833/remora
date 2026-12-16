@@ -324,9 +324,22 @@ Mood concepts:
 - Radii: 16–22rpx small controls, 26–32rpx cards, 999rpx pills.
 - Shadows: two soft levels only.
 - One-column content; two-column stats; three-column mood/calendar cells.
-- Home no longer uses summary cards. Insights stat tiles are **72rpx**
-  (42rpx glyph), pinned to the **top-right** of each card, with the value and
-  label below on the left.
+- Home no longer uses summary cards; the Insights stat-card grid, the
+  recurring-themes card and “On this day” were also removed.
+- **Insights redesign (schedule style):** white page with a small muted
+  overline (“My Insights”), a 52rpx weight-800 month title (tappable native
+  month picker), and on the right a 68rpx orange rounded-square **+** button
+  (white plus, opens the editor for today) followed by the two 68rpx circular
+  arrow buttons. No calendar grid is shown on Insights.
+- Everything below the header follows the selected month: **Statistics**
+  (weeks W1…W5/W6 of the month, mood-tinted bars, month label on the right),
+  **Mood notes** (dominant mood + chips, no month label), **This month’s
+  little recap** (entries / photos / favourites, no month label) and **Saved
+  with a heart** (only favourites dated in that month). The month label is
+  repeated only on the Statistics card; otherwise it appears in the header.
+- The “Recent pages” list, bottom-right **+** FAB and all ribbons/tape were
+  removed; cards are clean white with plain bold titles. The circular Home FAB
+  stays bottom-left.
 - Media grids adapt 1/2/3 columns by count.
 - Tables are not used.
 - Safe-area insets respected on fixed nav/save/input bars.

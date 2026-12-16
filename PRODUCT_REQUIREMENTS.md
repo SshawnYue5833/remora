@@ -120,13 +120,25 @@ The user should feel like they are opening a beautifully organised notebook:
 
 ### 3.6 Insights
 
-- Weekly activity (entries per day, mood-coloured bars).
-- Monthly stats: entries, days written, photos, favourites.
-- Mood distribution and most-felt mood.
-- Recurring tags/themes.
-- “On this day” older pages.
-- Monthly recap card and favourite memories.
-- Descriptive only; no speculative psychological conclusions.
+- Schedule-style header: small “My Insights” overline, large month title
+  (tappable month picker) and an orange rounded-square **+** button followed
+  by two round previous/next arrows. There is no calendar grid in Insights.
+- Everything below the header follows the selected month:
+  - **Statistics** card: title “Statistics”, selected month label on the right,
+    and one bar per week of that month (W1…W5/W6, count + height, mood-tinted).
+  - **Mood notes** card: most-felt mood and mood chips for that month (no month
+    label inside).
+  - **This month’s little recap** card: entries, photos and favourites for that
+    month (no month label inside).
+  - **Saved with a heart** list: favourite pages dated within that month (or
+    hidden when there are none).
+- Only the Statistics card repeats the month label; the month itself appears
+  in the header.
+- The orange **+** button now lives in the header next to the arrows and opens
+  the editor for today; the floating Home button sits bottom-left.
+- The “Recent pages” list, four stat cards, recurring-themes card and “On this
+  day” section were removed. Descriptive only; no speculative psychological
+  conclusions.
 
 ### 3.7 Search
 

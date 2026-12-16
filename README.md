@@ -9,7 +9,7 @@ reflections — is kept on the device.
 
 ![Diary home](design/theme-v2/home.png)
 ![Expanded calendar](design/theme-v2/calendar-expanded.png)
-![Insights stat cards with 1.5× icons](design/theme-v2/insights.png)
+![Insights — schedule-style month calendar and recent pages](design/theme-v2/insights.png)
 ![Wellbeing mood picker](design/theme-v2/wellbeing.png)
 ![Profile with Icons8 menu icons](design/theme-v2/profile.png)
 ![AI reflection](design/theme-v2/detail.png)

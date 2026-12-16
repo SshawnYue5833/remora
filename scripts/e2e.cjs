@@ -362,7 +362,7 @@ async function run() {
   await snap('companion-replied')
 
   // Insights and profile
-  await go('/pages/insights/index', 'redirect', '.stat-grid')
+  await go('/pages/insights/index', 'redirect', '.chart-card')
   await snap('insights-populated')
   await go('/pages/profile/index', 'redirect', '.menu-card')
 

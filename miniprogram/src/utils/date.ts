@@ -84,6 +84,12 @@ export function fullDateLabel(key: string, lang: Lang): string {
   return `${weekdayLabel(key, lang, true)}, ${DICTS[lang].months[d.getMonth()]} ${d.getDate()}`
 }
 
+export function longDateLabel(key: string, lang: Lang): string {
+  const d = parseKey(key)
+  if (lang === 'zh-CN') return `${d.getMonth() + 1}月${d.getDate()}日 · ${weekdayLabel(key, lang, true)}`
+  return `${DICTS[lang].months[d.getMonth()]} ${d.getDate()} · ${weekdayLabel(key, lang, true)}`
+}
+
 export function mediumDateLabel(key: string, lang: Lang): string {
   const d = parseKey(key)
   if (lang === 'zh-CN') return `${d.getMonth() + 1}月${d.getDate()}日`

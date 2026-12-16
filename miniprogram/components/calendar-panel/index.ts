@@ -20,6 +20,7 @@ Component({
     weekDays: [] as any[],
     monthCells: [] as any[],
     monthTitle: '',
+    monthTitleUpper: '',
     weekHead: WEEK_HEAD.en,
     expanded: false,
   },
@@ -70,10 +71,12 @@ Component({
         hasEntries: !!entrySet[cell.key],
       }))
 
+      const monthText = monthLabel(viewDate, lang)
       this.setData({
         weekDays,
         monthCells,
-        monthTitle: monthLabel(viewDate, lang),
+        monthTitle: monthText,
+        monthTitleUpper: lang === 'zh-CN' ? monthText : monthText.toUpperCase(),
       })
     },
 

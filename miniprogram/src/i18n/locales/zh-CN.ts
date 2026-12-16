@@ -94,6 +94,8 @@ export const zhCN = {
     emptyLoggedTitle: '今天还没有记录',
     emptyLoggedBody: '想留住某个瞬间时，点右下角的黄色 + 就好。',
     quietNote: '这里安静又安全。准备好时，慢慢呼吸一下。',
+    weekReflectionsOne: '本周记录了 {count} 篇',
+    weekReflections: '本周记录了 {count} 篇',
     subtitle: '给日常小事，一个安静的角落。',
     calendar: '日历',
     expandMonth: '展开整月',

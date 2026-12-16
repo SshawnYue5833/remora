@@ -2,8 +2,8 @@ import { authService } from '../../src/services/auth'
 import { journalRepo } from '../../src/services/journal'
 import { settingsRepo } from '../../src/services/settings'
 import { dict, getLanguage, setNavigationTitle, t } from '../../src/i18n/index'
-import { dateKey, fullDateLabel, mediumDateLabel } from '../../src/utils/date'
-import { datesWithEntries, entriesOn, todaySummary } from '../../src/domain/stats'
+import { dateKey, longDateLabel, mediumDateLabel } from '../../src/utils/date'
+import { datesWithEntries, entriesOn, todaySummary, weeklySummary } from '../../src/domain/stats'
 import { moodOptions } from '../../src/domain/moods'
 import { entryCardVM } from '../../src/domain/view-models'
 import { bus } from '../../src/utils/bus'
@@ -17,6 +17,7 @@ Page({
     userName: '',
     initial: 'R',
     greetingText: '',
+    weekSubtitle: '',
     selectedDate: '',
     entryDates: [] as string[],
     entries: [] as any[],
@@ -107,12 +108,18 @@ Page({
         }
       : null
     const today = dateKey()
+    const weekCount = weeklySummary(all, today).entryCount
+    const zh = lang === 'zh-CN'
+    const subTmpl = weekCount === 1
+      ? tr.home.weekReflectionsOne || (zh ? '本周记录了 {count} 篇' : '{count} reflection logged this week')
+      : tr.home.weekReflections || (zh ? '本周记录了 {count} 篇' : '{count} reflections logged this week')
     this.setData({
       tr,
       lang,
       userName: user.name,
       initial: (user.name || 'R').slice(0, 1).toUpperCase(),
-      greetingText: lang === 'zh-CN' ? `${tr.home.greeting}，` : `${tr.home.greeting}, `,
+      greetingText: zh ? `${tr.home.greeting}，` : `${tr.home.greeting}, `,
+      weekSubtitle: String(subTmpl).replace('{count}', String(weekCount)),
       selectedDate: selected,
       entryDates: datesWithEntries(all),
       entries,
@@ -120,7 +127,7 @@ Page({
       entryCountLabel: summary.entries === 1
         ? tr.common.counts.oneEntry
         : t('common.counts.entries', { count: summary.entries }),
-      dayLabel: `${selected === today ? `${tr.common.today} · ` : ''}${fullDateLabel(selected, lang)}`,
+      dayLabel: longDateLabel(selected, lang),
       draft,
       quickMoods: moodOptions(lang),
       ready: true,

@@ -31,38 +31,41 @@
     </view>
   </view>
 
-  <view
-    wx:if="{{!expanded}}"
-    class="week-strip"
-    bindtouchstart="onTouchStart"
-    bindtouchend="onTouchEnd"
-  >
-    <view
-      wx:for="{{weekDays}}"
-      wx:key="key"
-      class="day {{item.selected ? 'selected' : ''}} {{item.today ? 'today' : ''}}"
-      data-key="{{item.key}}"
-      catchtap="onPick"
-      aria-role="button"
-      aria-label="{{item.key}}"
-    >
-      <text class="dow">{{item.dow}}</text>
-      <view class="num-wrap">
-        <text class="num">{{item.day}}</text>
+  <block wx:if="{{!expanded}}">
+    <view class="week-top">
+      <text class="week-month">{{monthTitleUpper}}</text>
+      <view
+        class="see-all"
+        bindtap="toggle"
+        aria-role="button"
+        aria-label="{{tr.home.expandMonth}}"
+      >
+        <text>{{tr.home.seeAll}}</text>
+        <text class="see-all-arrow">›</text>
       </view>
     </view>
-  </view>
-
-  <view wx:if="{{!expanded}}" class="see-all-row">
     <view
-      class="see-all"
-      bindtap="toggle"
-      aria-role="button"
-      aria-label="{{tr.home.expandMonth}}"
+      class="week-strip"
+      bindtouchstart="onTouchStart"
+      bindtouchend="onTouchEnd"
     >
-      <text>{{tr.home.seeAll}}</text>
+      <view
+        wx:for="{{weekDays}}"
+        wx:key="key"
+        class="day {{item.selected ? 'selected' : ''}} {{item.today ? 'today' : ''}}"
+        data-key="{{item.key}}"
+        catchtap="onPick"
+        aria-role="button"
+        aria-label="{{item.key}}"
+      >
+        <text class="dow">{{item.dow}}</text>
+        <view class="num-wrap">
+          <text class="num">{{item.day}}</text>
+        </view>
+        <view class="wd-dot {{item.hasEntries ? 'show' : ''}} {{item.selected ? 'selected' : ''}}"></view>
+      </view>
     </view>
-  </view>
+  </block>
 
   <view wx:else class="month-panel">
     <view class="month-head">

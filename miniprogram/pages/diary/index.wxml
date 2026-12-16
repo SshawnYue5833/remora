@@ -1,15 +1,14 @@
 <view class="screen diary-screen">
-  <view class="diary-nav" style="padding-top: {{statusBarHeight}}px;">
-    <view class="diary-nav-inner" style="height: {{navBarHeight}}px;">
-      <image class="diary-nav-wordmark" src="/assets/brand-wordmark.png" mode="aspectFit" aria-label="Remora" />
-    </view>
-  </view>
+  <view class="diary-nav" style="padding-top: {{statusBarHeight}}px;"></view>
 
   <view class="masthead">
     <view class="greet-row">
-      <text class="greet-line">{{greetingText}}{{userName}}</text>
       <view class="avatar" bindtap="goProfile" aria-role="button" aria-label="{{tr.nav.profile}}">
         <text class="avatar-letter">{{initial}}</text>
+      </view>
+      <view class="greet-main">
+        <text class="greet-line">{{greetingText}}{{userName}}</text>
+        <text class="greet-sub">{{weekSubtitle}}</text>
       </view>
     </view>
   </view>

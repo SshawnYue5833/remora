@@ -45,9 +45,9 @@ export function t(key: string, params?: Record<string, string | number>): string
   return translate(dict(), key, params)
 }
 
-export function setNavigationTitle(key: string): void {
+export function setNavigationTitle(_key: string): void {
   try {
-    wx.setNavigationBarTitle({ title: t(key) })
+    wx.setNavigationBarTitle({ title: ' ' })
   } catch (e) {
     /* title is cosmetic */
   }

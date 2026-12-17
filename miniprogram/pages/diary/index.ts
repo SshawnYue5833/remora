@@ -298,19 +298,10 @@ Page({
   },
 
   goInsights() {
-    wx.reLaunch({
+    wx.navigateTo({
       url: '/pages/insights/index',
-      fail: () => wx.redirectTo({ url: '/pages/insights/index' }),
+      fail: () => wx.reLaunch({ url: '/pages/insights/index' }),
     })
-  },
-
-  goExplore() {
-    if (this._quickCloseTimer) {
-      clearTimeout(this._quickCloseTimer)
-      this._quickCloseTimer = null
-    }
-    this.setData({ quickOpen: false, quickClosing: false, quickSaving: false, quickOpening: false })
-    wx.reLaunch({ url: '/pages/wellbeing/index' })
   },
 
   openQuickCheckin() {

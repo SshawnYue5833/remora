@@ -837,22 +837,6 @@
   font-weight: 800;
 }
 
-.quick-more {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 22rpx 0 4rpx;
-  font-size: 23rpx;
-  font-weight: 600;
-  color: var(--muted);
-}
-.quick-more image {
-  width: 20rpx;
-  height: 20rpx;
-  margin-left: 6rpx;
-  opacity: 0.6;
-}
-
 /* ------------------------------------------------------------ quiet corner */
 .qc-fab {
   position: fixed;

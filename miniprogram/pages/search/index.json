@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "Remora",
+  "navigationBarTitleText": " ",
   "usingComponents": {
     "diary-card": "/components/diary-card/index",
     "empty-state": "/components/empty-state/index"

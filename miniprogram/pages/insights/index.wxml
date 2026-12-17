@@ -177,5 +177,4 @@
     </block>
   </block>
 
-  <home-fab label="{{tr.nav.tabHome}}" />
 </view>

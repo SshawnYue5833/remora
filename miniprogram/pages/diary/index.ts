@@ -10,6 +10,78 @@ import { bus } from '../../src/utils/bus'
 import { confirmDanger, toastKey } from '../../src/utils/ui'
 import { hideHomeButton } from '../../src/utils/nav'
 
+const QUIET_FALLBACK: Record<string, any> = {
+  en: {
+    eyebrow: 'QUIET CORNER',
+    title: 'Take a Calm Moment',
+    close: 'Close',
+    back: 'Back',
+    breatheTitle: 'Breathe',
+    breatheBadge: '4-7-8',
+    breatheSubtitle: 'Expanding circle pacer with Inhale, Hold & Exhale cues.',
+    breatheTip: 'Follow the circle with your breath.',
+    rippleTitle: 'Ripple Zen',
+    rippleBadge: 'Tap Pond',
+    rippleSubtitle: 'Tap anywhere to create smooth, expanding water ripples.',
+    rippleTip: 'Tap the pond and watch the ripples settle.',
+    cloudTitle: 'Cloud Drift',
+    cloudBadge: 'Release',
+    cloudSubtitle: 'Gently tap floating worry bubbles to dissolve them away.',
+    cloudTip: 'Tap a bubble to let it drift away.',
+    inhale: 'Inhale',
+    hold: 'Hold',
+    exhale: 'Exhale',
+    inhaleTip: 'Breathe in slowly through your nose.',
+    holdTip: 'Keep the breath soft and still.',
+    exhaleTip: 'Let it go slowly through your mouth.',
+    inhalePill: 'Inhale 4',
+    holdPill: 'Hold 7',
+    exhalePill: 'Exhale 8',
+    ripples: 'Ripples',
+    rippleCount: 'Ripples · {count}',
+    stillWater: 'Still water',
+    released: 'Released',
+    releasedCount: 'Released: {count}',
+  },
+  'zh-CN': {
+    eyebrow: '安静角落',
+    title: '给自己一刻平静',
+    close: '关闭',
+    back: '返回',
+    breatheTitle: '呼吸',
+    breatheBadge: '4-7-8',
+    breatheSubtitle: '跟着圆圈的节奏吸气、屏息、呼气。',
+    breatheTip: '让呼吸跟随圆圈。',
+    rippleTitle: '涟漪',
+    rippleBadge: '轻点池塘',
+    rippleSubtitle: '轻点任意位置，荡开柔软的水波。',
+    rippleTip: '轻点水面，看涟漪慢慢散开。',
+    cloudTitle: '云朵漂流',
+    cloudBadge: '放下',
+    cloudSubtitle: '轻点漂浮的烦恼气泡，让它们慢慢散去。',
+    cloudTip: '轻点气泡，让它飘走。',
+    inhale: '吸气',
+    hold: '屏息',
+    exhale: '呼气',
+    inhaleTip: '用鼻子慢慢吸气。',
+    holdTip: '让呼吸保持轻柔平静。',
+    exhaleTip: '用嘴巴慢慢呼出。',
+    inhalePill: '吸气 4',
+    holdPill: '屏息 7',
+    exhalePill: '呼气 8',
+    ripples: '涟漪',
+    rippleCount: '涟漪 · {count}',
+    stillWater: '静如止水',
+    released: '已放下',
+    releasedCount: '已放下：{count}',
+  },
+}
+
+const CLOUD_WORDS: Record<string, string[]> = {
+  en: ['Overthinking', 'To-do list', 'Rush', 'Tomorrow', 'Tension', 'Noise', 'Worry', 'Clutter'],
+  'zh-CN': ['想太多', '待办', '匆忙', '明天', '紧绷', '噪音', '担忧', '杂念'],
+}
+
 Page({
   data: {
     tr: {} as any,
@@ -38,6 +110,18 @@ Page({
     showQuiet: false,
     quietHeight: 0,
     calendarExpanded: false,
+    qcOpen: false,
+    qcClosing: false,
+    qcMode: 'menu',
+    qtr: {} as any,
+    qcPhase: 'inhale',
+    qcSeconds: 4,
+    qcCue: '',
+    qcTip: '',
+    qcRippleCount: 0,
+    qcReleasedCount: 0,
+    qcReleasedLabel: '',
+    qcBubbles: [] as any[],
     statusBarHeight: 20,
     navBarHeight: 44,
   },
@@ -83,6 +167,8 @@ Page({
     if (this._cardTimer) clearTimeout(this._cardTimer)
     if (this._quietTimer) clearTimeout(this._quietTimer)
     if (this._quietTimer2) clearTimeout(this._quietTimer2)
+    if (this._qcCloseTimer) clearTimeout(this._qcCloseTimer)
+    this.stopQuietLoops()
   },
 
   refresh() {
@@ -261,6 +347,277 @@ Page({
       this._quickCloseTimer = null
       this.setData({ quickOpen: false, quickClosing: false, quickSaving: false })
     }, 240)
+  },
+
+  quietStrings(lang: string, tr: any) {
+    const src = (tr && tr.quiet) || {}
+    const fb = QUIET_FALLBACK[lang] || QUIET_FALLBACK.en
+    const out: any = {}
+    Object.keys(fb).forEach((k) => {
+      out[k] = src[k] || fb[k]
+    })
+    return out
+  },
+
+  openQuietCorner() {
+    if (this.data.qcOpen) return
+    if (this._qcCloseTimer) {
+      clearTimeout(this._qcCloseTimer)
+      this._qcCloseTimer = null
+    }
+    this.stopQuietLoops()
+    const qtr = this.quietStrings(getLanguage(), dict())
+    this.setData({
+      qcOpen: true,
+      qcClosing: false,
+      qcMode: 'menu',
+      qtr,
+      qcPhase: 'inhale',
+      qcSeconds: 4,
+      qcCue: qtr.inhale,
+      qcTip: qtr.inhaleTip,
+      qcRippleCount: 0,
+      qcReleasedCount: 0,
+      qcReleasedLabel: String(qtr.releasedCount).replace('{count}', '0'),
+      qcBubbles: [],
+    })
+  },
+
+  closeQuietCorner() {
+    if (!this.data.qcOpen || this.data.qcClosing) return
+    this.stopQuietLoops()
+    if (this._qcCloseTimer) clearTimeout(this._qcCloseTimer)
+    this.setData({ qcClosing: true })
+    this._qcCloseTimer = setTimeout(() => {
+      this._qcCloseTimer = null
+      this.setData({ qcOpen: false, qcClosing: false, qcMode: 'menu' })
+    }, 260)
+  },
+
+  qcBackToMenu() {
+    if (this.data.qcClosing) return
+    this.stopQuietLoops()
+    this.setData({ qcMode: 'menu' })
+  },
+
+  qcOpenGame(e: any) {
+    const mode = e.currentTarget.dataset.mode
+    if (mode !== 'breathe' && mode !== 'ripple' && mode !== 'cloud') return
+    this.stopQuietLoops()
+    this.setData({ qcMode: mode }, () => {
+      if (mode === 'breathe') this.startBreathe()
+      else if (mode === 'ripple') this.initRipple()
+      else this.initCloud()
+    })
+  },
+
+  setBreathePhase(phase: string) {
+    const qtr = this.data.qtr || {}
+    const secs = phase === 'inhale' ? 4 : phase === 'hold' ? 7 : 8
+    this.setData({
+      qcPhase: phase,
+      qcSeconds: secs,
+      qcCue: qtr[phase] || phase,
+      qcTip: qtr[`${phase}Tip`] || '',
+    })
+  },
+
+  startBreathe() {
+    if (this._qcTimer) clearInterval(this._qcTimer)
+    this.setBreathePhase('inhale')
+    this._qcTimer = setInterval(() => {
+      const secs = (this.data.qcSeconds || 0) - 1
+      if (secs > 0) {
+        this.setData({ qcSeconds: secs })
+        return
+      }
+      const phase = this.data.qcPhase
+      const next = phase === 'inhale' ? 'hold' : phase === 'hold' ? 'exhale' : 'inhale'
+      this.setBreathePhase(next)
+    }, 1000)
+  },
+
+  initRipple() {
+    const query = wx.createSelectorQuery()
+    query
+      .select('#qcRippleCanvas')
+      .fields({ node: true, size: true, rect: true })
+      .exec((res: any) => {
+        if (!this.data.qcOpen || this.data.qcMode !== 'ripple') return
+        const info = res && res[0]
+        if (!info || !info.node) return
+        const canvas = info.node
+        const ctx = canvas.getContext('2d')
+        let dpr = 2
+        try {
+          const win: any = (wx as any).getWindowInfo ? (wx as any).getWindowInfo() : wx.getSystemInfoSync()
+          dpr = win.pixelRatio || 2
+        } catch (err) {
+          dpr = 2
+        }
+        const w = info.width || 320
+        const h = info.height || 420
+        canvas.width = w * dpr
+        canvas.height = h * dpr
+        ctx.scale(dpr, dpr)
+        this._qcCanvas = canvas
+        this._qcCtx = ctx
+        this._qcPondW = w
+        this._qcPondH = h
+        this._qcPondRect = { left: info.left || 0, top: info.top || 0 }
+        this._qcRipples = []
+        this._qcRafFallback = !canvas.requestAnimationFrame
+        this.spawnRipple(w / 2, h / 2)
+        this.loopRipple()
+      })
+  },
+
+  spawnRipple(x: number, y: number) {
+    if (this.data.qcMode !== 'ripple') return
+    const ripples = this._qcRipples || []
+    ripples.push({ x, y, born: Date.now() })
+    this._qcRipples = ripples.slice(-14)
+    this.setData({ qcRippleCount: (this.data.qcRippleCount || 0) + 1 })
+  },
+
+  onQcPondTap(e: any) {
+    if (this.data.qcMode !== 'ripple') return
+    const touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0])
+    if (!touch) return
+    const rect = this._qcPondRect || { left: 0, top: 0 }
+    const clientX = touch.clientX !== undefined ? touch.clientX : touch.x
+    const clientY = touch.clientY !== undefined ? touch.clientY : touch.y
+    this.spawnRipple(clientX - rect.left, clientY - rect.top)
+  },
+
+  loopRipple() {
+    if (!this.data.qcOpen || this.data.qcMode !== 'ripple') return
+    const canvas = this._qcCanvas
+    const ctx = this._qcCtx
+    if (!canvas || !ctx) return
+    const w = this._qcPondW || 320
+    const h = this._qcPondH || 420
+    const now = Date.now()
+    const grad = ctx.createLinearGradient(0, 0, 0, h)
+    grad.addColorStop(0, '#DCEEFF')
+    grad.addColorStop(0.55, '#EAF6FF')
+    grad.addColorStop(1, '#F3F8FF')
+    ctx.fillStyle = grad
+    ctx.fillRect(0, 0, w, h)
+    const life = 1900
+    const ripples = (this._qcRipples || []).filter((r: any) => now - r.born < life)
+    this._qcRipples = ripples
+    const maxR = Math.min(w, h) * 0.42
+    ripples.forEach((r: any) => {
+      const t = Math.min(1, (now - r.born) / life)
+      const ease = 1 - Math.pow(1 - t, 3)
+      const alpha = 1 - t
+      const radius = Math.max(1, maxR * ease)
+      ctx.beginPath()
+      ctx.arc(r.x, r.y, radius, 0, Math.PI * 2)
+      ctx.strokeStyle = `rgba(46, 164, 158, ${(alpha * 0.85).toFixed(3)})`
+      ctx.lineWidth = 2.5
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.arc(r.x, r.y, Math.max(1, radius * 0.6), 0, Math.PI * 2)
+      ctx.strokeStyle = `rgba(255, 255, 255, ${(alpha * 0.9).toFixed(3)})`
+      ctx.lineWidth = 2
+      ctx.stroke()
+    })
+    const next = () => this.loopRipple()
+    this._qcRafId = canvas.requestAnimationFrame
+      ? canvas.requestAnimationFrame(next)
+      : setTimeout(next, 16)
+  },
+
+  stopRipple() {
+    if (this._qcRafId !== null && this._qcRafId !== undefined) {
+      if (!this._qcRafFallback && this._qcCanvas && this._qcCanvas.cancelAnimationFrame) {
+        this._qcCanvas.cancelAnimationFrame(this._qcRafId)
+      } else {
+        clearTimeout(this._qcRafId)
+      }
+    }
+    this._qcRafId = null
+    this._qcCanvas = null
+    this._qcCtx = null
+    this._qcRipples = []
+  },
+
+  qcStillWater() {
+    this._qcRipples = []
+    this.setData({ qcRippleCount: 0 })
+  },
+
+  initCloud() {
+    const lang = getLanguage()
+    const words = CLOUD_WORDS[lang] || CLOUD_WORDS.en
+    this._qcWords = words
+    this._qcCloudTimers = []
+    const lanes = [
+      { left: 6, dur: 15, delay: -2 },
+      { left: 36, dur: 18, delay: -8 },
+      { left: 62, dur: 14, delay: -5 },
+      { left: 18, dur: 20, delay: -12 },
+      { left: 50, dur: 16, delay: -1 },
+    ]
+    const now = Date.now()
+    const bubbles = lanes.map((lane, i) => ({
+      id: `${now}-${i}`,
+      word: words[i % words.length],
+      left: lane.left,
+      dur: lane.dur,
+      delay: lane.delay,
+      popped: false,
+    }))
+    this._qcWordIdx = lanes.length
+    const qtr = this.data.qtr || {}
+    this.setData({
+      qcBubbles: bubbles,
+      qcReleasedCount: 0,
+      qcReleasedLabel: String(qtr.releasedCount || 'Released: {count}').replace('{count}', '0'),
+    })
+  },
+
+  qcPopBubble(e: any) {
+    const idx = Number(e.currentTarget.dataset.idx)
+    const bubble = (this.data.qcBubbles || [])[idx]
+    if (!bubble || bubble.popped) return
+    const bubbles = this.data.qcBubbles.slice()
+    bubbles[idx] = { ...bubble, popped: true }
+    const released = (this.data.qcReleasedCount || 0) + 1
+    const qtr = this.data.qtr || {}
+    this.setData({
+      qcBubbles: bubbles,
+      qcReleasedCount: released,
+      qcReleasedLabel: String(qtr.releasedCount || 'Released: {count}').replace('{count}', String(released)),
+    })
+    const timer = setTimeout(() => {
+      if (!this.data.qcOpen || this.data.qcMode !== 'cloud') return
+      const words = this._qcWords || CLOUD_WORDS.en
+      const nextWord = words[(this._qcWordIdx || 0) % words.length]
+      this._qcWordIdx = (this._qcWordIdx || 0) + 1
+      const current = (this.data.qcBubbles || []).slice()
+      const target = current[idx]
+      if (target && target.popped) {
+        current[idx] = { ...target, id: `${Date.now()}-${idx}`, word: nextWord, popped: false }
+        this.setData({ qcBubbles: current })
+      }
+    }, 520)
+    if (!this._qcCloudTimers) this._qcCloudTimers = []
+    this._qcCloudTimers.push(timer)
+  },
+
+  stopQuietLoops() {
+    if (this._qcTimer) {
+      clearInterval(this._qcTimer)
+      this._qcTimer = null
+    }
+    this.stopRipple()
+    if (this._qcCloudTimers && this._qcCloudTimers.length) {
+      this._qcCloudTimers.forEach((t: any) => clearTimeout(t))
+    }
+    this._qcCloudTimers = []
   },
 
   noop() {},

@@ -1,4 +1,4 @@
-import type { AIAnalysis, JournalEntry } from '../models/types'
+import type { JournalEntry } from '../models/types'
 import { newId } from '../utils/id'
 import { isExpiredDelete } from '../utils/date'
 import { KEYS, RECYCLE_RETENTION_DAYS } from './keys'
@@ -18,7 +18,6 @@ export interface JournalRepository {
   purge(id: string): JournalEntry | null
   purgeExpired(retentionDays?: number): JournalEntry[]
   datesWithEntries(): string[]
-  saveAnalysis(id: string, analysis: AIAnalysis): JournalEntry | null
 }
 
 class LocalJournalRepository implements JournalRepository {
@@ -119,20 +118,6 @@ class LocalJournalRepository implements JournalRepository {
 
   datesWithEntries(): string[] {
     return Array.from(new Set(this.listActive().map((e) => e.date)))
-  }
-
-  saveAnalysis(id: string, analysis: AIAnalysis): JournalEntry | null {
-    const entry = this.get(id)
-    if (!entry) return null
-    entry.ai = analysis
-    // Analysis metadata is part of the page but must not bump updatedAt itself.
-    const entries = this.read()
-    const index = entries.findIndex((e) => e.id === id)
-    if (index >= 0) {
-      entries[index] = entry
-      this.write(entries)
-    }
-    return entry
   }
 }
 

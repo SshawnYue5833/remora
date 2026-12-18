@@ -1,4 +1,4 @@
-import type { AILanguagePreference, Lang } from '../../src/models/types'
+import type { Lang } from '../../src/models/types'
 import { authService } from '../../src/services/auth'
 import { journalRepo } from '../../src/services/journal'
 import { mediaService } from '../../src/services/media'
@@ -24,7 +24,6 @@ Page({
     photosCount: 0,
     favoritesCount: 0,
     languageLabel: '',
-    aiLanguageLabel: '',
     notifications: false,
     recycleCount: 0,
     storage: {
@@ -38,7 +37,6 @@ Page({
     version: APP_VERSION,
     versionLabel: '',
     recycleLabel: '',
-    aiLanguageAuto: 'auto',
   },
 
   onLoad() {
@@ -76,9 +74,6 @@ Page({
     const mediaShare = total > 0 ? Math.round((mediaUsage.bytes / total) * 100) : 0
     const settings = settingsRepo.get()
     const languageLabel = lang === 'zh-CN' ? tr.languages.zhCN : tr.languages.en
-    const aiLanguageLabel = settings.aiLanguage === 'auto'
-      ? tr.profile.aiLanguageAuto
-      : settings.aiLanguage === 'zh-CN' ? tr.languages.zhCN : tr.languages.en
 
     this.setData({
       tr,
@@ -89,9 +84,7 @@ Page({
       photosCount: countMedia(active, ['photo', 'handwriting']),
       favoritesCount: active.filter((entry) => entry.favorite).length,
       languageLabel,
-      aiLanguageLabel,
       notifications: !!settings.notifications,
-      aiLanguageAuto: settings.aiLanguage,
       recycleCount: journalRepo.listDeleted().length,
       storage: {
         total: formatBytes(total),
@@ -138,25 +131,6 @@ Page({
         if (next === getLanguage()) return
         setLanguage(next)
         this.refresh()
-      },
-    })
-  },
-
-  pickAILanguage() {
-    const tr = this.data.tr
-    const options = [tr.profile.aiLanguageAuto, tr.languages.zhCN, tr.languages.en]
-    wx.showActionSheet({
-      itemList: options,
-      success: (res: any) => {
-        const value: AILanguagePreference = res.tapIndex === 0
-          ? 'auto'
-          : res.tapIndex === 1 ? 'zh-CN' : 'en'
-        try {
-          settingsRepo.update({ aiLanguage: value })
-          this.refresh()
-        } catch (e) {
-          toastKey('errors.storageFailed')
-        }
       },
     })
   },

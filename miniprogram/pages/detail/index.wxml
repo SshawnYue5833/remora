@@ -23,10 +23,6 @@
         <image class="chip-mood" src="{{moodIcon}}" mode="aspectFit" />
         <text>{{moodLabel}}</text>
       </view>
-      <view wx:if="{{entry.ai}}" class="chip tone-lavender">
-        <image class="chip-ai" src="/assets/icons/sparkles.png" mode="aspectFit" />
-        <text>AI</text>
-      </view>
     </view>
 
     <text class="detail-title">{{entry.title || tr.common.untitled}}</text>

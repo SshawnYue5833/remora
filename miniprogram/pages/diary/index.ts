@@ -674,10 +674,6 @@ Page({
       })
   },
 
-  openSearch() {
-    wx.navigateTo({ url: '/pages/search/index' })
-  },
-
   goProfile() {
     wx.reLaunch({ url: '/pages/profile/index' })
   },

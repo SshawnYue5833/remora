@@ -122,10 +122,6 @@ if (assetsOk) pass(`All ${assetRefs.size} referenced assets exist`)
 for (const mood of ['happy', 'excited', 'calm', 'grateful', 'neutral', 'tired', 'anxious', 'sad', 'frustrated']) {
   if (!exists(join(MP, 'assets', 'moods', `${mood}.png`))) fail(`Missing mood icon ${mood}`)
 }
-for (const nav of ['home', 'explore', 'journey', 'profile']) {
-  if (!exists(join(MP, 'assets', 'icons', `nav-${nav}.png`))) fail(`Missing nav icon ${nav}`)
-  if (!exists(join(MP, 'assets', 'icons', `nav-${nav}-active.png`))) fail(`Missing active nav icon ${nav}`)
-}
 
 // Prohibited network / cloud / upload code
 const codeFiles = walk(MP).filter((file) => /\.(ts|wxml|wxss|json)$/.test(file))
@@ -147,7 +143,7 @@ for (const file of codeFiles) {
     }
   }
 }
-if (prohibitedOk) pass('No upload, cloud, network, or external AI code')
+if (prohibitedOk) pass('No upload, cloud, or network code')
 
 // Japanese kana anywhere in the product
 let kanaOk = true

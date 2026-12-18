@@ -36,10 +36,6 @@ export function startOfMonth(key: string): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-01`
 }
 
-export function isSameMonth(a: string, b: string): boolean {
-  return a.slice(0, 7) === b.slice(0, 7)
-}
-
 export interface MonthCell {
   key: string
   day: number
@@ -121,20 +117,6 @@ export function dateKeyFromTimestamp(ts: number): string {
   return dateKey(new Date(ts))
 }
 
-export function relativeDateLabel(key: string, lang: Lang): string {
-  const today = dateKey()
-  if (key === today) return DICTS[lang].common.today
-  if (key === addDays(today, -1)) return DICTS[lang].common.yesterday
-  return mediumDateLabel(key, lang)
-}
-
-export function greetingLabel(lang: Lang, now: Date = new Date()): string {
-  const hour = now.getHours()
-  if (hour < 12) return DICTS[lang].common.goodMorning
-  if (hour < 18) return DICTS[lang].common.goodAfternoon
-  return DICTS[lang].common.goodEvening
-}
-
 export function durationLabel(ms: number): string {
   const total = Math.max(0, Math.round((ms || 0) / 1000))
   const h = Math.floor(total / 3600)
@@ -155,12 +137,6 @@ export function formatBytes(bytes: number): string {
     unit += 1
   }
   return `${size >= 10 ? Math.round(size) : Math.round(size * 10) / 10} ${units[unit]}`
-}
-
-export function daysBetween(fromKey: string, toKey: string): number {
-  const a = parseKey(fromKey).getTime()
-  const b = parseKey(toKey).getTime()
-  return Math.round((b - a) / 86400000)
 }
 
 export function isExpiredDelete(deletedAt: number, retentionDays: number, now = Date.now()): boolean {

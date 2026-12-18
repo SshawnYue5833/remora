@@ -52,23 +52,6 @@
   align-items: center;
 }
 
-.ai-chip {
-  display: flex;
-  align-items: center;
-  padding: 4rpx 12rpx;
-  border-radius: 999rpx;
-  background: var(--lavender-soft);
-  border: 1rpx solid var(--lavender-line);
-  color: var(--lavender-deep);
-  font-size: 18rpx;
-  font-weight: 800;
-  letter-spacing: 0.5rpx;
-}
-.ai-icon {
-  width: 22rpx;
-  height: 22rpx;
-  margin-right: 4rpx;
-}
 .fav {
   width: 34rpx;
   height: 34rpx;

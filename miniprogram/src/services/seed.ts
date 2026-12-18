@@ -1,6 +1,5 @@
 import type { JournalEntry, Lang, MediaItem, MediaType, MoodId, MoodRecord } from '../models/types'
 import { addDays, dateKey, timestampFor } from '../utils/date'
-import { buildAnalysis } from './ai'
 import { mediaService } from './media'
 import { KEYS } from './keys'
 import { settingsRepo } from './settings'
@@ -27,8 +26,6 @@ interface SeedItem {
   tags: Pair[]
   favorite?: boolean
   media?: SeedMedia[]
-  ai?: boolean
-  outdated?: boolean
   deletedDaysAgo?: number
 }
 
@@ -43,7 +40,6 @@ const ITEMS: SeedItem[] = [
     mood: 'calm', intensity: 4,
     tags: [['morning', '晨间'], ['home', '家']],
     media: [{ kind: 'photo', asset: 'desk.jpg' }],
-    ai: true,
   },
   {
     id: 'seed-02', daysAgo: 0, time: '13:10',
@@ -56,7 +52,6 @@ const ITEMS: SeedItem[] = [
     tags: [['friends', '朋友'], ['food', '美食']],
     favorite: true,
     media: [{ kind: 'photo', asset: 'cafe.jpg' }],
-    ai: true,
   },
   {
     id: 'seed-03', daysAgo: 0, time: '21:20',
@@ -68,7 +63,6 @@ const ITEMS: SeedItem[] = [
     mood: 'grateful', intensity: 4,
     tags: [['books', '阅读'], ['evening', '夜晚']],
     media: [{ kind: 'photo', asset: 'desk.jpg' }, { kind: 'audio', useDemoAudio: true, durationMs: 6000 }],
-    ai: true, outdated: true,
   },
   {
     id: 'seed-04', daysAgo: 1, time: '08:35',
@@ -91,7 +85,6 @@ const ITEMS: SeedItem[] = [
     mood: 'excited', intensity: 5,
     tags: [['work', '工作'], ['courage', '勇气']],
     favorite: true,
-    ai: true,
   },
   {
     id: 'seed-06', daysAgo: 2, time: '11:20',
@@ -114,7 +107,6 @@ const ITEMS: SeedItem[] = [
     mood: 'happy', intensity: 4,
     tags: [['garden', '花园'], ['plants', '植物']],
     media: [{ kind: 'photo', asset: 'garden.jpg' }],
-    ai: true,
   },
   {
     id: 'seed-08', daysAgo: 4, time: '22:05',
@@ -126,7 +118,6 @@ const ITEMS: SeedItem[] = [
     mood: 'grateful', intensity: 4,
     tags: [['journaling', '手写'], ['evening', '夜晚']],
     media: [{ kind: 'handwriting', asset: 'handwriting.jpg' }],
-    ai: true,
   },
   {
     id: 'seed-09', daysAgo: 5, time: '20:15',
@@ -179,7 +170,6 @@ const ITEMS: SeedItem[] = [
     ],
     mood: 'frustrated', intensity: 4,
     tags: [['work', '工作'], ['deadline', '截止日']],
-    ai: true,
   },
   {
     id: 'seed-14', daysAgo: 10, time: '08:05',
@@ -238,7 +228,6 @@ const ITEMS: SeedItem[] = [
       { kind: 'photo', asset: 'picnic.jpg' },
       { kind: 'video', asset: 'picnic-video.mp4', thumb: 'picnic.jpg', durationMs: 4000 },
     ],
-    ai: true,
   },
   {
     id: 'seed-19', daysAgo: 365, time: '17:20',
@@ -251,7 +240,6 @@ const ITEMS: SeedItem[] = [
     tags: [['memory', '记忆'], ['sea', '海']],
     favorite: true,
     media: [{ kind: 'photo', asset: 'sea.jpg' }],
-    ai: true,
   },
   {
     id: 'seed-20', daysAgo: 366, time: '21:00',
@@ -349,7 +337,6 @@ export function seedDemo(language: Lang): void {
   ITEMS.forEach((item) => {
     const date = addDays(today, -item.daysAgo)
     const createdAt = timestampFor(date, item.time)
-    const updatedAt = item.outdated ? createdAt + 2 * 3600 * 1000 : createdAt
     const media = buildMedia(item.media, item.id, audioPath, createdAt)
     const entry: JournalEntry = {
       id: item.id,
@@ -357,19 +344,13 @@ export function seedDemo(language: Lang): void {
       body: item.body[langIndex],
       date,
       createdAt,
-      updatedAt,
+      updatedAt: createdAt,
       moodId: item.mood,
       moodIntensity: item.intensity,
       tags: item.tags.map((tag) => tag[langIndex]),
       favorite: !!item.favorite,
       media,
       deletedAt: item.deletedDaysAgo ? now - item.deletedDaysAgo * 86400000 : undefined,
-    }
-    if (item.ai) {
-      entry.ai = buildAnalysis(entry, language, {
-        createdAt: createdAt + 3600 * 1000,
-        entryUpdatedAt: item.outdated ? createdAt : updatedAt,
-      })
     }
     entries.push(entry)
   })
@@ -430,7 +411,6 @@ export function resetDemoData(language: Lang): void {
   removeValue(KEYS.entries)
   removeValue(KEYS.moods)
   removeValue(KEYS.draft)
-  removeValue(KEYS.chat)
   settingsRepo.update({ seeded: false })
   seedDemo(language)
 }

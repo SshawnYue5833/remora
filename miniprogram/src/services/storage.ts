@@ -28,7 +28,3 @@ export function storageBytes(): number {
     return 0
   }
 }
-
-export function clearAllKeys(keys: string[]): void {
-  keys.forEach(removeValue)
-}

@@ -45,21 +45,6 @@ export interface MediaItem {
   createdAt: number
 }
 
-export interface AIAnalysis {
-  status: 'completed'
-  language: Lang
-  summary: string
-  refinedText: string
-  suggestedMood?: MoodId
-  topics: string[]
-  keyEvents: string[]
-  reflectionQuestions: string[]
-  suggestion: string
-  createdAt: number
-  /** entry.updatedAt at the moment analysis was generated */
-  entryUpdatedAt: number
-}
-
 export interface JournalEntry {
   id: string
   title: string
@@ -74,7 +59,6 @@ export interface JournalEntry {
   tags: string[]
   favorite: boolean
   media: MediaItem[]
-  ai?: AIAnalysis
   deletedAt?: number
 }
 
@@ -82,7 +66,7 @@ export interface MoodRecord {
   id: string
   moodId: MoodId
   intensity: number
-  source: 'manual' | 'ai'
+  source: 'manual'
   /** Local calendar date, YYYY-MM-DD. */
   date: string
   recordedAt: number
@@ -95,12 +79,9 @@ export interface UserProfile {
   createdAt: number
 }
 
-export type AILanguagePreference = 'auto' | Lang
-
 export interface AppSettings {
   language: Lang | null
   notifications: boolean
-  aiLanguage: AILanguagePreference
   seeded: boolean
   version: number
 }
@@ -117,20 +98,4 @@ export interface JournalDraft {
   favorite: boolean
   media: MediaItem[]
   updatedAt: number
-}
-
-export interface ChatMessage {
-  id: string
-  role: 'user' | 'companion'
-  text: string
-  createdAt: number
-}
-
-export interface SearchFilters {
-  query: string
-  mood?: MoodId
-  favoriteOnly?: boolean
-  mediaTypes?: MediaType[]
-  from?: string
-  to?: string
 }

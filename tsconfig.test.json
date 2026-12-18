@@ -20,8 +20,6 @@
     "miniprogram/src/utils/date.ts",
     "miniprogram/src/utils/bus.ts",
     "miniprogram/src/domain/**/*.ts",
-    "miniprogram/src/services/ai.ts",
-    "miniprogram/src/services/companion.ts",
     "miniprogram/src/services/export.ts"
   ],
   "exclude": ["node_modules"]

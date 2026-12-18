@@ -1,14 +1,12 @@
 {
   "pages": [
     "pages/diary/index",
-    "pages/wellbeing/index",
     "pages/insights/index",
     "pages/profile/index",
     "pages/editor/index",
     "pages/detail/index",
     "pages/search/index",
     "pages/recycle/index",
-    "pages/companion/index",
     "pages/handwriting/index",
     "pages/privacy/index",
     "pages/welcome/index"

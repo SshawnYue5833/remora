@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": " ",
-  "usingComponents": {
-    "home-fab": "/components/home-fab/index",
-    "mood-selector": "/components/mood-selector/index",
-    "empty-state": "/components/empty-state/index"
-  }
-}

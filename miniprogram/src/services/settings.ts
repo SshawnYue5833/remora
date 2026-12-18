@@ -5,7 +5,6 @@ import { readValue, removeValue, writeValue } from './storage'
 const DEFAULTS: AppSettings = {
   language: null,
   notifications: false,
-  aiLanguage: 'auto',
   seeded: false,
   version: 1,
 }

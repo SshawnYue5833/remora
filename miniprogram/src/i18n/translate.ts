@@ -23,15 +23,6 @@ export function mapSystemLanguage(raw?: string): Lang {
   return 'zh-CN'
 }
 
-/** Small heuristic used by the mock AI and companion, never for UI language. */
-export function detectTextLanguage(text: string, fallback: Lang): Lang {
-  const cjk = (text.match(/[㐀-鿿]/g) || []).length
-  const latin = (text.match(/[A-Za-z]/g) || []).length
-  if (cjk === 0 && latin === 0) return fallback
-  if (cjk > 0 && cjk >= latin * 0.35) return 'zh-CN'
-  return 'en'
-}
-
 export function fill(template: string, params: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (match, name) =>
     params[name] === undefined ? match : String(params[name]),

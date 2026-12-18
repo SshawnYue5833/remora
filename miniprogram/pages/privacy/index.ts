@@ -48,13 +48,6 @@ Page({
           tone: 'blue',
         },
         {
-          key: 'ai',
-          title: tr.privacy.aiTitle,
-          body: tr.privacy.aiBody,
-          icon: '/assets/icons/sparkles.png',
-          tone: 'lavender',
-        },
-        {
           key: 'permission',
           title: tr.privacy.permissionTitle,
           body: tr.privacy.permissionBody,

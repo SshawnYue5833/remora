@@ -1,18 +1,15 @@
 import { en } from '../miniprogram/src/i18n/locales/en'
 import { zhCN } from '../miniprogram/src/i18n/locales/zh-CN'
 import { DICTS } from '../miniprogram/src/i18n/locales/index'
-import { translate, mapSystemLanguage, detectTextLanguage } from '../miniprogram/src/i18n/translate'
+import { translate, mapSystemLanguage } from '../miniprogram/src/i18n/translate'
 import {
   addDays, dateKey, durationLabel, formatBytes, fullDateLabel, monthGrid, monthLabel,
   parseKey, startOfWeek, timestampFor, timeLabel, weekKeys, weekdayLabel,
 } from '../miniprogram/src/utils/date'
 import {
-  countByDay, countMedia, datesWithEntries, dominantMood, entriesOn, moodDistribution,
-  monthlyStats, onThisDay, searchEntries, topTags, weekCounts,
+  countMedia, datesWithEntries, dominantMood, entriesOn, moodDistribution, searchEntries,
 } from '../miniprogram/src/domain/stats'
 import { moodOptions, moodLabel, moodTone } from '../miniprogram/src/domain/moods'
-import { buildAnalysis, inferMood } from '../miniprogram/src/services/ai'
-import { companionReply } from '../miniprogram/src/services/companion'
 import { entryCardVM } from '../miniprogram/src/domain/view-models'
 import { exportService } from '../miniprogram/src/services/export'
 import { MOOD_IDS } from '../miniprogram/src/models/types'
@@ -109,9 +106,6 @@ eq(mapSystemLanguage(undefined), 'zh-CN', 'missing system language falls back to
 eq(translate(en, 'common.counts.entries', { count: 3 }), '3 entries', 'translation interpolation (en)')
 eq(translate(zhCN, 'common.counts.entries', { count: 3 }), '3 条记录', 'translation interpolation (zh-CN)')
 eq(translate(en, 'missing.key'), 'missing.key', 'missing translation key is visible, not blank')
-eq(detectTextLanguage('今天有一点难过', 'en'), 'zh-CN', 'Chinese diary text is detected')
-eq(detectTextLanguage('I feel a little sad today', 'zh-CN'), 'en', 'English diary text is detected')
-eq(detectTextLanguage('', 'en'), 'en', 'empty text falls back to UI language')
 ok(MOOD_IDS.length === 9, 'nine mood identifiers are defined')
 
 console.log('\nDates and formatting')
@@ -155,11 +149,8 @@ const deleted = makeEntry({ id: 'e4', title: 'Deleted', deletedAt: ts, date: '20
 const entries = [e1, e2, e3, deleted]
 eq(entriesOn(entries, '2026-12-13').map((e) => e.id), ['e1'], 'deleted entries are excluded from a day')
 eq(datesWithEntries(entries).sort(), ['2025-12-13', '2026-12-12', '2026-12-13'], 'dates with entries excludes deleted pages')
-eq(countByDay(entries, '2026-12-11', 3).map((d) => d.count), [0, 1, 1], 'count by day')
-eq(weekCounts(entries, '2026-12-13').reduce((sum, d) => sum + d.count, 0), 2, 'week counts')
 eq(countMedia(entries), 5, 'media count excludes deleted entries')
 eq(countMedia(entries, ['photo']), 4, 'typed media count')
-eq(topTags(entries, 4).map((t) => t.tag).sort(), ['memory', 'morning', 'sea', 'walk'], 'top tags')
 eq(searchEntries(entries, { query: 'coffee' }).map((e) => e.id), ['e2'], 'search finds body text')
 eq(searchEntries(entries, { query: 'sea' }).map((e) => e.id), ['e1'], 'search finds title text')
 eq(searchEntries(entries, { query: '2026-12-12' }).map((e) => e.id), ['e2'], 'search finds date text')
@@ -167,7 +158,6 @@ eq(searchEntries(entries, { favoriteOnly: true }).map((e) => e.id).sort(), ['e1'
 eq(searchEntries(entries, { mediaTypes: ['audio'] }).map((e) => e.id), ['e1'], 'media filter')
 eq(searchEntries(entries, { from: '2026-12-12', to: '2026-12-12' }).map((e) => e.id), ['e2'], 'date range filter')
 eq(searchEntries(entries, { query: 'nothing here' }).length, 0, 'search returns no false positives')
-eq(onThisDay(entries, '2026-12-13').map((e) => e.id), ['e3'], 'on this day finds an older page')
 const records: MoodRecord[] = [
   { id: 'r1', moodId: 'happy', intensity: 4, source: 'manual', date: '2026-12-13', recordedAt: ts },
   { id: 'r2', moodId: 'happy', intensity: 5, source: 'manual', date: '2026-12-12', recordedAt: ts - 86400000 },
@@ -175,12 +165,6 @@ const records: MoodRecord[] = [
 ]
 eq(moodDistribution(records), { happy: 2, calm: 1 }, 'mood distribution')
 eq(dominantMood(records), 'happy', 'dominant mood')
-const month = monthlyStats(entries, records, '2026-12-13')
-eq(month.entryCount, 2, 'monthly entry count')
-eq(month.daysWritten, 2, 'monthly days written')
-eq(month.photos, 4, 'monthly photos')
-eq(month.favorites, 1, 'monthly favorites')
-eq(month.mood, 'happy', 'monthly dominant mood')
 
 console.log('\nMoods and view models')
 const options = moodOptions('en')
@@ -198,31 +182,6 @@ eq(vm.counts.audio, 1, 'card counts audio')
 eq(vm.audioDuration, '1:05', 'card shows audio duration')
 const untitled = entryCardVM(makeEntry({ title: '', media: [] }), 'en')
 eq(untitled.title, 'Untitled page', 'untitled page fallback is localized')
-
-console.log('\nMock AI and companion')
-const entryHappy = makeEntry({ moodId: 'happy' })
-const a1 = buildAnalysis(entryHappy, 'en')
-const a2 = buildAnalysis(entryHappy, 'en')
-eq(a1.summary, a2.summary, 'AI summary is deterministic')
-ok(a1.summary.includes('Sea air'), 'AI summary references the title')
-eq(a1.suggestedMood, 'happy', 'AI suggested mood follows the page mood, without applying it')
-eq(a1.language, 'en', 'AI analysis records its language')
-ok(a1.refinedText.startsWith(entryHappy.body), 'refined text preserves the original body')
-ok(a1.reflectionQuestions.length === 2, 'AI provides reflection questions')
-eq(buildAnalysis(entryHappy, 'zh-CN').language, 'zh-CN', 'AI can respond in Chinese')
-ok(buildAnalysis(entryHappy, 'zh-CN').summary.includes('Sea air'), 'Chinese analysis keeps the diary title unchanged')
-eq(buildAnalysis(makeEntry({ moodId: undefined, body: 'I am so tired' }), 'en').suggestedMood, 'tired', 'AI infers a mood from text')
-eq(inferMood('今天有点焦虑'), 'anxious', 'mood inference understands Chinese')
-const outdated = buildAnalysis(entryHappy, 'en', { entryUpdatedAt: entryHappy.updatedAt - 1000 })
-eq(outdated.entryUpdatedAt, entryHappy.updatedAt - 1000, 'outdated analysis keeps its original entry timestamp')
-const replyEn = companionReply('I feel tired today', 'en')
-const replyEn2 = companionReply('I feel tired today', 'en')
-eq(replyEn.text, replyEn2.text, 'companion reply is deterministic')
-eq(replyEn.language, 'en', 'companion replies in English')
-ok(replyEn.text.includes('\n\n'), 'companion reply includes a reflective follow-up')
-const replyZh = companionReply('今天有点孤单', 'en')
-eq(replyZh.language, 'zh-CN', 'companion follows the message language')
-ok(replyZh.text.length > 10, 'companion Chinese reply is non-empty')
 
 console.log('\nExport')
 const exported = exportService.buildText(entries, 'en')

@@ -10,10 +10,6 @@
       <text>{{entry.stamp}}</text>
     </view>
     <view class="top-badges">
-      <view wx:if="{{entry.hasAI}}" class="ai-chip">
-        <image class="ai-icon" src="/assets/icons/sparkles.png" mode="aspectFit" />
-        <text>AI</text>
-      </view>
       <image wx:if="{{entry.favorite}}" class="fav" src="/assets/icons/heart-filled.png" mode="aspectFit" />
     </view>
   </view>

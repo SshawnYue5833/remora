@@ -1,10 +1,10 @@
-import type { AIAnalysis, JournalDraft, JournalEntry, Lang, MediaItem, MoodId } from '../../src/models/types'
+import type { JournalDraft, JournalEntry, Lang, MediaItem, MoodId } from '../../src/models/types'
 import { authService } from '../../src/services/auth'
 import { journalRepo } from '../../src/services/journal'
 import { mediaService } from '../../src/services/media'
 import { settingsRepo } from '../../src/services/settings'
 import { speechService } from '../../src/services/speech'
-import { getLanguage, dict, setNavigationTitle, t } from '../../src/i18n/index'
+import { getLanguage, dict, setNavigationTitle } from '../../src/i18n/index'
 import {
   dateKey, durationLabel, mediumDateLabel, timeKey, timeLabel, timestampFor,
 } from '../../src/utils/date'
@@ -12,7 +12,7 @@ import { newId } from '../../src/utils/id'
 import { pickPhotos, pickVideo, previewMedia, previewVideo } from '../../src/utils/media-ui'
 import { createAudioController } from '../../src/utils/audio'
 import {
-  confirmDanger, handleMediaError, haptic, isCancelError, permissionHelp, toast, toastKey,
+  confirmDanger, handleMediaError, haptic, toastKey,
 } from '../../src/utils/ui'
 
 const MAX_VIDEO_BYTES = 50 * 1024 * 1024
@@ -47,7 +47,6 @@ Page({
     saving: false,
     dirty: false,
     draftState: '',
-    ai: null as AIAnalysis | null,
   },
 
   onLoad(options: any) {
@@ -155,7 +154,6 @@ Page({
       location: entry.location || '',
       favorite: !!entry.favorite,
       media: entry.media || [],
-      ai: entry.ai || null,
     })
     this.updateAudio()
     setNavigationTitle('editor.editTitle')
@@ -585,7 +583,6 @@ Page({
     }
     this.setData({ saving: true })
     try {
-      const previous = this.data.editingId ? journalRepo.get(this.data.editingId) : null
       const timestamp = timestampFor(this.data.date, this.data.time)
       const entry: JournalEntry = {
         id: this.data.editingId || newId('entry'),
@@ -600,7 +597,6 @@ Page({
         tags: Array.from(new Set(this.data.tags.map((tag) => String(tag).trim()).filter(Boolean))),
         favorite: this.data.favorite,
         media: this.data.media,
-        ai: previous ? previous.ai : this.data.ai || undefined,
       }
       journalRepo.save(entry)
       ;(this._removedMedia || []).forEach((item: MediaItem) => mediaService.remove(item))

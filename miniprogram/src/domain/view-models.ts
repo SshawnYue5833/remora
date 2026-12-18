@@ -19,8 +19,6 @@ export interface EntryCardVM {
   moodTone: string
   palette: number
   favorite: boolean
-  hasAI: boolean
-  aiOutdated: boolean
   thumbs: EntryThumb[]
   extra: number
   counts: { video: number; audio: number; handwriting: number }
@@ -63,8 +61,6 @@ export function entryCardVM(
     moodTone: moodTone(entry.moodId),
     palette: cardPalette(entry.id),
     favorite: entry.favorite,
-    hasAI: !!entry.ai,
-    aiOutdated: !!entry.ai && entry.ai.entryUpdatedAt !== entry.updatedAt,
     thumbs,
     extra: Math.max(0, visual.length - thumbs.length),
     counts: {

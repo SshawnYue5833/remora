@@ -1,15 +1,13 @@
-import type { AIAnalysis, JournalEntry, MediaItem } from '../../src/models/types'
+import type { JournalEntry, MediaItem } from '../../src/models/types'
 import { authService } from '../../src/services/auth'
 import { journalRepo } from '../../src/services/journal'
 import { mediaService } from '../../src/services/media'
-import { settingsRepo } from '../../src/services/settings'
-import { aiService } from '../../src/services/ai'
-import { getLanguage, dict, t } from '../../src/i18n/index'
+import { getLanguage, dict } from '../../src/i18n/index'
 import { fullDateLabel, timeLabel, durationLabel } from '../../src/utils/date'
 import { moodLabel, moodTone } from '../../src/domain/moods'
 import { previewMedia } from '../../src/utils/media-ui'
 import { createAudioController } from '../../src/utils/audio'
-import { confirmDanger, modal, toastKey } from '../../src/utils/ui'
+import { confirmDanger, toastKey } from '../../src/utils/ui'
 
 Page({
   data: {
@@ -17,11 +15,6 @@ Page({
     lang: 'zh-CN',
     entryId: '',
     entry: null as JournalEntry | null,
-    ai: null as AIAnalysis | null,
-    aiOutdated: false,
-    aiSuggestedLabel: '',
-    aiSuggestedTone: 'blue',
-    aiSuggestedIcon: '',
     dateLabel: '',
     timeLabel: '',
     moodLabel: '',
@@ -31,7 +24,6 @@ Page({
     videoItems: [] as any[],
     audioItems: [] as any[],
     audioPlayingId: '',
-    generating: false,
     ready: false,
   },
 
@@ -74,7 +66,6 @@ Page({
       setTimeout(() => wx.navigateBack({ delta: 1, fail: () => wx.reLaunch({ url: '/pages/diary/index' }) }), 350)
       return
     }
-    const ai = entry.ai || null
     const media: any[] = (entry.media || []).map((item: MediaItem) => ({
       ...item,
       missing: !mediaService.exists(item),
@@ -83,16 +74,10 @@ Page({
     const photos = media.filter((m) => m.type === 'photo' || m.type === 'handwriting')
     const videos = media.filter((m) => m.type === 'video')
     const audios = media.filter((m) => m.type === 'audio')
-    const suggested = ai && ai.suggestedMood ? ai.suggestedMood : ''
     this.setData({
       tr: dict(),
       lang,
       entry,
-      ai,
-      aiOutdated: !!(ai && ai.entryUpdatedAt !== entry.updatedAt),
-      aiSuggestedLabel: suggested ? moodLabel(suggested, lang) : '',
-      aiSuggestedTone: suggested ? moodTone(suggested) : 'blue',
-      aiSuggestedIcon: suggested ? `/assets/moods/${suggested}.png` : '',
       dateLabel: fullDateLabel(entry.date, lang),
       timeLabel: timeLabel(entry.createdAt, lang),
       moodLabel: entry.moodId ? moodLabel(entry.moodId, lang) : '',
@@ -103,7 +88,6 @@ Page({
       audioItems: audios,
       ready: true,
     })
-    wx.setNavigationBarTitle({ title: entry.title ? entry.title.slice(0, 14) : t('detail.title') })
   },
 
   toggleFavorite() {
@@ -131,51 +115,6 @@ Page({
       setTimeout(() => {
         wx.navigateBack({ delta: 1, fail: () => wx.reLaunch({ url: '/pages/diary/index' }) })
       }, 350)
-    })
-  },
-
-  async generateAI() {
-    if (this.data.generating) return
-    const entry = journalRepo.get(this.data.entryId)
-    if (!entry) return
-    this.setData({ generating: true })
-    try {
-      const preference = settingsRepo.get().aiLanguage
-      const analysis = await aiService.analyze(entry, {
-        language: preference,
-        uiLanguage: getLanguage(),
-      })
-      const saved = journalRepo.saveAnalysis(entry.id, analysis)
-      if (!saved) throw new Error('entry missing')
-      this.setData({ generating: false })
-      this.loadEntry()
-    } catch (e) {
-      console.error('[detail] ai failed', e)
-      this.setData({ generating: false })
-      toastKey('detail.aiFailed')
-    }
-  },
-
-  applyRefined() {
-    const tr = this.data.tr
-    const ai = this.data.ai
-    if (!ai) return
-    modal({
-      title: tr.detail.aiApplyTitle,
-      content: tr.detail.aiApplyBody,
-      confirmText: tr.detail.aiApply,
-      cancelText: tr.common.cancel,
-    }).then((ok) => {
-      if (!ok) return
-      const entry = journalRepo.get(this.data.entryId)
-      if (!entry) return
-      try {
-        journalRepo.save({ ...entry, body: ai.refinedText, updatedAt: Date.now() })
-        toastKey('detail.aiApplied')
-        this.loadEntry()
-      } catch (e) {
-        toastKey('errors.storageFailed')
-      }
     })
   },
 
